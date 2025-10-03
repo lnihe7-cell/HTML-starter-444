@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdmitHub - College Admissions Community</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #f5f5f5;
+        }
+
+        /* Color Scheme */
+        :root {
+            --space-cadet: #25344F;
+            --slate-gray: #617891;
+            --tan: #D5B893;
+            --coffee: #6F4D38;
+            --caput-mortuum: #632024;
+            --light-bg: #f5f5f5;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--space-cadet);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--tan);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--tan);
+        }
+
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--space-cadet) 0%, var(--slate-gray) 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--tan);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background: var(--tan);
+            color: var(--space-cadet);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--tan);
+            color: var(--tan);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Tab Navigation */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e0e0e0;
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--slate-gray);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            color: var(--space-cadet);
+            border-bottom-color: var(--caput-mortuum);
+        }
+
+        /* Content Views */
+        .view {
+            display: none;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        /* Search Bar */
+        .search-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            background: var(--light-bg);
+            border: 1px solid #e0e0e0;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover {
+            background: var(--tan);
+            color: white;
+            border-color: var(--tan);
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--slate-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .user-info h3 {
+            font-size: 1rem;
+            color: var(--space-cadet);
+        }
+
+        .user-info p {
+            font-size: 0.85rem;
+            color: var(--slate-gray);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--caput-mortuum);
+            color: white;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .badge.verified {
+            background: var(--coffee);
+        }
+
+        .card-content {
+            margin-bottom: 1rem;
+        }
+
+        .card-content h4 {
+            color: var(--space-cadet);
+            margin-bottom: 0.5rem;
+        }
+
+        .stats {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: var(--slate-gray);
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        /* Profile View */
+        .profile-header {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .profile-top {
+            display: flex;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--slate-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .profile-info h2 {
+            color: var(--space-cadet);
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .profile-stat {
+            text-align: center;
+        }
+
+        .profile-stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--caput-mortuum);
+        }
+
+        .profile-stat-label {
+            font-size: 0.9rem;
+            color: var(--slate-gray);
+        }
+
+        /* Bottom Nav (Mobile) */
+        .bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 1rem;
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+            justify-content: space-around;
+        }
+
+        .bottom-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+            color: var(--slate-gray);
+            text-decoration: none;
+            font-size: 0.75rem;
+        }
+
+        .bottom-nav-item.active {
+            color: var(--caput-mortuum);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .bottom-nav {
+                display: flex;
+            }
+
+            .container {
+                padding: 1rem;
+                padding-bottom: 5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">AdmitHub</div>
+        <div class="nav-links">
+            <a href="#" onclick="showView('home')">Home</a>
+            <a href="#" onclick="showView('essays')">Essays</a>
+            <a href="#" onclick="showView('forums')">Forums</a>
+            <a href="#" onclick="showView('profile')">Profile</a>
+            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+            </svg>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>Your College Journey Starts Here</h1>
+        <p>Connect with mentors, share essays, and get accepted together</p>
+        <div class="cta-buttons">
+            <button class="btn btn-primary">Join the Community</button>
+            <button class="btn btn-secondary">Browse Essays</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Home View -->
+        <div id="home" class="view active">
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab(this, 'popular')">Popular</button>
+                <button class="tab" onclick="switchTab(this, 'recommended')">Recommended</button>
+                <button class="tab" onclick="switchTab(this, 'recent')">Recent Activity</button>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="avatar">SJ</div>
+                        <div class="user-info">
+                            <h3>Sarah Johnson</h3>
+                            <p>Harvard '27 • Computer Science</p>
+                            <span class="badge verified">✓ Verified Student</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h4>How I Got Into Harvard: My Essay Strategy</h4>
+                        <p>Sharing my complete application journey including 3 successful essays, timeline, and lessons learned...</p>
+                    </div>
+                    <div class="stats">
+                        <span class="stat-item">❤️ 234</span>
+                        <span class="stat-item">💬 45</span>
+                        <span class="stat-item">🔖 89</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="avatar">MC</div>
+                        <div class="user-info">
+                            <h3>Marcus Chen</h3>
+                            <p>Stanford Alumni • Engineering</p>
+                            <span class="badge">Alumni Mentor</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h4>Live Q&A: Stanford Admissions Tips</h4>
+                        <p>Join me this Friday at 7pm EST for a live session about what Stanford really looks for in applicants...</p>
+                    </div>
+                    <div class="stats">
+                        <span class="stat-item">👥 156 RSVPs</span>
+                        <span class="stat-item">📅 Tomorrow</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="avatar">EK</div>
+                        <div class="user-info">
+                            <h3>Emily Kim</h3>
+                            <p>MIT '26 • Physics</p>
+                            <span class="badge verified">✓ Verified Student</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h4>My Common App Essay (Accepted to MIT & Caltech)</h4>
+                        <p>Sharing my final draft with annotations about what worked. Feel free to ask questions!</p>
+                    </div>
+                    <div class="stats">
+                        <span class="stat-item">❤️ 412</span>
+                        <span class="stat-item">💬 78</span>
+                        <span class="stat-item">🔖 203</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="avatar">JR</div>
+                        <div class="user-info">
+                            <h3>James Rodriguez</h3>
+                            <p>Yale '28 • Pre-Med</p>
+                            <span class="badge verified">✓ Accepted Student</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h4>International Student Guide to US Admissions</h4>
+                        <p>Complete breakdown of my application process from Mexico including financial aid tips...</p>
+                    </div>
+                    <div class="stats">
+                        <span class="stat-item">❤️ 189</span>
+                        <span class="stat-item">💬 34</span>
+                        <span class="stat-item">🔖 67</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Essays Library View -->
+        <div id="essays" class="view">
+            <div class="search-section">
+                <h2 style="color: var(--space-cadet); margin-bottom: 1rem;">Essay Library</h2>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search essays by school, major, or keyword...">
+                    <button class="btn btn-primary">Search</button>
+                </div>
+                <div class="filters">
+                    <button class="filter-btn">All Schools</button>
+                    <button class="filter-btn">Ivy League</button>
+                    <button class="filter-btn">UC System</button>
+                    <button class="filter-btn">Liberal Arts</button>
+                    <button class="filter-btn">STEM Focused</button>
+                </div>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="avatar">AP</div>
+                        <div class="user-info">
+                            <h3>Anonymous Penguin</h3>
+                            <p>Princeton '27</p>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h4>Common App Essay: "The Robotics Lab"</h4>
+                        <p><strong>Stats:</strong> SAT 1540, GPA 3.95<br>
+                        <strong>Accepted:</strong> Princeton, Cornell, Carnegie Mellon</p>
+                    </div>
+                    <div class="stats">
+                        <span class="stat-item">👁️ 1.2k views</span>
+                        <span class="stat-item">❤️ 345</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="avatar">LM</div>
+                        <div class="user-info">
+                            <h3>Lisa Martinez</h3>
+                            <p>Columbia '26</p>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h4>Supplemental: "Why Columbia?"</h4>
+                        <p><strong>Stats:</strong> ACT 35, GPA 4.0<br>
+                        <strong>Major:</strong> Political Science</p>
+                    </div>
+                    <div class="stats">
+                        <span class="stat-item">👁️ 890 views</span>
+                        <span class="stat-item">❤️ 267</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="avatar">DW</div>
+                        <div class="user-info">
+                            <h3>David Wu</h3>
+                            <p>Berkeley '27</p>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h4>UC PIQ #1: "Leadership in Community"</h4>
+                        <p><strong>Stats:</strong> Test-optional, GPA 4.2<br>
+                        <strong>Accepted:</strong> All UCs applied</p>
+                    </div>
+                    <div class="stats">
+                        <span class="stat-item">👁️ 2.1k views</span>
+                        <span class="stat-item">❤️ 512</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Forums View -->
+        <div id="forums" class="view">
+            <div class="search-section">
+                <h2 style="color: var(--space-cadet); margin-bottom: 1rem;">Discussion Forums</h2>
+                <div class="tabs">
+                    <button class="tab active">All Topics</button>
+                    <button class="tab">Essays</button>
+                    <button class="tab">Testing</button>
+                    <button class="tab">Financial Aid</button>
+                    <button class="tab">International</button>
+                </div>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="avatar">TK</div>
+                        <div class="user-info">
+                            <h3>Taylor Kim</h3>
+                            <p>Applicant '29</p>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h4>Should I retake SAT if I have 1480?</h4>
+                        <p>Applying to T20 schools, GPA is 3.9, worried my SAT might be too low...</p>
+                    </div>
+                    <div class="stats">
+                        <span class="stat-item">💬 23 replies</span>
+                        <span class="stat-item">🕐 2h ago</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="avatar">AN</div>
+                        <div class="user-info">
+                            <h3>Alex Nguyen</h3>
+                            <p>Applicant '29</p>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h4>Common App Essay Draft - Would Love Feedback!</h4>
+                        <p>I've been working on my essay about my immigrant experience. Any current students willing to review?</p>
+                    </div>
+                    <div class="stats">
+                        <span class="stat-item">💬 15 replies</span>
+                        <span class="stat-item">🕐 5h ago</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="avatar">RP</div>
+                        <div class="user-info">
+                            <h3>Rachel Park</h3>
+                            <p>Stanford '27</p>
+                            <span class="badge verified">✓ Verified</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h4>AMA: Just finished my first year at Stanford</h4>
+                        <p>Happy to answer questions about academics, campus life, or the application process!</p>
+                    </div>
+                    <div class="stats">
+                        <span class="stat-item">💬 67 replies</span>
+                        <span class="stat-item">🕐 1d ago</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile View -->
+        <div id="profile" class="view">
+            <div class="profile-header">
+                <div class="profile-top">
+                    <div class="profile-avatar">JD</div>
+                    <div style="flex: 1;">
+                        <h2>John Doe</h2>
+                        <p style="color: var(--slate-gray); margin-bottom: 0.5rem;">Duke '27 • Economics</p>
+                        <span class="badge verified">✓ Verified Student</span>
+                        <div class="profile-stats">
+                            <div class="profile-stat">
+                                <div class="profile-stat-value">12</div>
+                                <div class="profile-stat-label">Essays Shared</div>
+                            </div>
+                            <div class="profile-stat">
+                                <div class="profile-stat-value">156</div>
+                                <div class="profile-stat-label">Helpful Votes</div>
+                            </div>
+                            <div class="profile-stat">
+                                <div class="profile-stat-value">28</div>
+                                <div class="profile-stat-label">Connections</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="color: var(--space-cadet); margin-bottom: 1rem;">My Application Profile</h3>
+            <div class="card">
+                <h4 style="color: var(--space-cadet); margin-bottom: 1rem;">Test Scores & Stats</h4>
+                <p><strong>SAT:</strong> 1520 (Math: 780, Verbal: 740)</p>
+                <p><strong>GPA:</strong> 3.92 / 4.0 (Unweighted)</p>
+                <p><strong>AP Scores:</strong> 5 in Calc BC, 5 in Physics, 4 in English Lit</p>
+                <p style="margin-top: 1rem;"><strong>Accepted:</strong> Duke, UNC Chapel Hill, Emory</p>
+                <p><strong>Waitlisted:</strong> Vanderbilt</p>
+            </div>
+
+            <h3 style="color: var(--space-cadet); margin: 2rem 0 1rem 0;">My Shared Essays</h3>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-content">
+                        <h4>Common App: "Economics in My Neighborhood"</h4>
+                        <p>My personal statement about observing gentrification...</p>
+                    </div>
+                    <div class="stats">
+                        <span class="stat-item">👁️ 456 views</span>
+                        <span class="stat-item">❤️ 89</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <h4>Duke Supplemental: "Why Duke?"</h4>
+                        <p>Breaking down what made my Duke essay successful...</p>
+                    </div>
+                    <div class="stats">
+                        <span class="stat-item">👁️ 234 views</span>
+                        <span class="stat-item">❤️ 56</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation (Mobile) -->
+    <div class="bottom-nav">
+        <a href="#" class="bottom-nav-item active" onclick="showView('home')">
+            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+            </svg>
+            Home
+        </a>
+        <a href="#" class="bottom-nav-item" onclick="showView('essays')">
+            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+            Essays
+        </a>
+        <a href="#" class="bottom-nav-item" onclick="showView('forums')">
+            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+            </svg>
+            Forums
+        </a>
+        <a href="#" class="bottom-nav-item" onclick="showView('profile')">
+            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+            </svg>
+            Profile
+        </a>
+    </div>
+
+    <script>
+        function showView(viewId) {
+            const views = document.querySelectorAll('.view');
+            views.forEach(view => view.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+
+            const navItems = document.querySelectorAll('.bottom-nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            event.target.closest('.bottom-nav-item')?.classList.add('active');
+        }
+
+        function switchTab(tabElement, tabName) {
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            tabElement.classList.add('active');
+        }
+    </script>
+</body>
+</html>
