@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📝 SAT Entrance Exam - University of Roblox</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            color: white;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timer {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #FFD700;
+            margin: 1rem 0;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+        }
+
+        .question-card {
+            background: white;
+            color: #333;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .question-number {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .question-category {
+            background: #667eea;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            color: #2a2a2a;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .option {
+            background: #f5f5f5;
+            border: 3px solid transparent;
+            padding: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .option:hover {
+            background: #e8e8e8;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            border-color: #667eea;
+            background: #e8f0ff;
+        }
+
+        .option.correct {
+            border-color: #4CAF50;
+            background: #e8f5e9;
+        }
+
+        .option.incorrect {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .results-screen {
+            display: none;
+            text-align: center;
+            background: white;
+            color: #333;
+            border-radius: 15px;
+            padding: 3rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .score-display {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #667eea;
+            margin: 1rem 0;
+        }
+
+        .score-message {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .retake-cost {
+            background: #FFD700;
+            color: #333;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            font-weight: bold;
+            margin-top: 1rem;
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.3);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-fill {
+            background: #FFD700;
+            height: 100%;
+            transition: width 0.3s;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            .stats {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📝 SAT Entrance Examination</h1>
+            <p>University of Roblox Admissions Test</p>
+            <div class="timer" id="timer">Time: 15:00</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress"></div>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <strong>Question:</strong> <span id="current-q">1</span>/<span id="total-q">10</span>
+                </div>
+                <div class="stat-item">
+                    <strong>💎 Gems:</strong> <span id="gems">50</span>
+                </div>
+                <div class="stat-item">
+                    <strong>Score:</strong> <span id="score">0</span>/1600
+                </div>
+            </div>
+        </div>
+
+        <div id="test-container">
+            <div class="question-card" id="question-card">
+                <!-- Questions will be loaded here -->
+            </div>
+            <button class="btn" id="next-btn" onclick="nextQuestion()">Next Question →</button>
+        </div>
+
+        <div class="results-screen" id="results">
+            <h2>🎉 Test Complete!</h2>
+            <div class="score-display" id="final-score">0</div>
+            <div class="score-message" id="score-message"></div>
+            <div id="acceptance-message"></div>
+            <div class="action-buttons">
+                <button class="btn" onclick="goToAcceptance()">View Acceptance Letter 📧</button>
+                <button class="btn" onclick="retakeTest()" style="background: #f44336;">🔄 Retake Test (Cost: 25 💎)</button>
+            </div>
+            <div class="retake-cost" id="retake-info"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentQuestion = 0;
+        let score = 0;
+        let correctAnswers = 0;
+        let userAnswers = [];
+        let selectedOption = null;
+        let timeRemaining = 900; // 15 minutes
+        let timerInterval;
+        let gems = parseInt(localStorage.getItem('gems') || '50');
+
+        // Comprehensive SAT Question Bank
+        const questionBank = [
+            // Math Questions
+            {
+                category: 'Math',
+                text: 'If 2x + 5 = 13, what is the value of x?',
+                options: ['x = 4', 'x = 6', 'x = 8', 'x = 9'],
+                correct: 0
+            },
+            {
+                category: 'Math',
+                text: 'A rectangle has a length of 12 units and a width of 5 units. What is its area?',
+                options: ['17 square units', '34 square units', '60 square units', '70 square units'],
+                correct: 2
+            },
+            {
+                category: 'Math',
+                text: 'If f(x) = 3x² - 2x + 1, what is f(2)?',
+                options: ['9', '11', '13', '15'],
+                correct: 0
+            },
+            {
+                category: 'Math',
+                text: 'What is 30% of 80?',
+                options: ['18', '20', '24', '28'],
+                correct: 2
+            },
+            {
+                category: 'Math',
+                text: 'In a right triangle, if one leg is 3 and the other is 4, what is the hypotenuse?',
+                options: ['5', '6', '7', '8'],
+                correct: 0
+            },
+
+            // Reading Questions
+            {
+                category: 'Reading',
+                text: 'Which word is closest in meaning to "ameliorate"?',
+                options: ['Worsen', 'Improve', 'Maintain', 'Destroy'],
+                correct: 1
+            },
+            {
+                category: 'Reading',
+                text: 'In the sentence "The dog, which had been barking all night, finally quieted down," the clause "which had been barking all night" is:',
+                options: ['Essential', 'Non-essential', 'Independent', 'Fragmentary'],
+                correct: 1
+            },
+            {
+                category: 'Reading',
+                text: 'Which transition word best shows contrast?',
+                options: ['Furthermore', 'However', 'Therefore', 'Additionally'],
+                correct: 1
+            },
+
+            // Writing & Language
+            {
+                category: 'Writing',
+                text: 'Which sentence is grammatically correct?',
+                options: [
+                    'Between you and I, this is a secret.',
+                    'Between you and me, this is a secret.',
+                    'Between you and myself, this is a secret.',
+                    'Between yourself and I, this is a secret.'
+                ],
+                correct: 1
+            },
+            {
+                category: 'Writing',
+                text: 'Choose the sentence with correct subject-verb agreement:',
+                options: [
+                    'The team are winning.',
+                    'The team is winning.',
+                    'The teams is winning.',
+                    'The team were winning.'
+                ],
+                correct: 1
+            },
+
+            // Science Reasoning
+            {
+                category: 'Science',
+                text: 'What is the primary function of mitochondria in a cell?',
+                options: [
+                    'Protein synthesis',
+                    'Energy production',
+                    'DNA replication',
+                    'Waste removal'
+                ],
+                correct: 1
+            },
+            {
+                category: 'Science',
+                text: 'In chemistry, what does pH measure?',
+                options: [
+                    'Temperature',
+                    'Acidity/Alkalinity',
+                    'Density',
+                    'Viscosity'
+                ],
+                correct: 1
+            },
+
+            // History/Social Studies
+            {
+                category: 'History',
+                text: 'Which document begins with "We the People"?',
+                options: [
+                    'Declaration of Independence',
+                    'U.S. Constitution',
+                    'Bill of Rights',
+                    'Emancipation Proclamation'
+                ],
+                correct: 1
+            },
+            {
+                category: 'History',
+                text: 'What economic system is characterized by private ownership and free markets?',
+                options: ['Socialism', 'Communism', 'Capitalism', 'Feudalism'],
+                correct: 2
+            },
+
+            // Critical Thinking
+            {
+                category: 'Logic',
+                text: 'If all roses are flowers, and some flowers fade quickly, which statement must be true?',
+                options: [
+                    'All roses fade quickly',
+                    'Some roses are not flowers',
+                    'Some flowers are roses',
+                    'No roses fade quickly'
+                ],
+                correct: 2
+            },
+            {
+                category: 'Logic',
+                text: 'What comes next in the sequence: 2, 6, 12, 20, 30, ?',
+                options: ['38', '40', '42', '44'],
+                correct: 2
+            }
+        ];
+
+        // Shuffle and select 10 random questions
+        let selectedQuestions = [];
+
+        function initializeTest() {
+            // Shuffle question bank
+            const shuffled = [...questionBank].sort(() => Math.random() - 0.5);
+            selectedQuestions = shuffled.slice(0, 10);
+            
+            document.getElementById('total-q').textContent = selectedQuestions.length;
+            document.getElementById('gems').textContent = gems;
+            
+            loadQuestion();
+            startTimer();
+        }
+
+        function loadQuestion() {
+            const question = selectedQuestions[currentQuestion];
+            const card = document.getElementById('question-card');
+            
+            card.innerHTML = `
+                <div class="question-header">
+                    <div class="question-number">Question ${currentQuestion + 1}</div>
+                    <div class="question-category">${question.category}</div>
+                </div>
+                <div class="question-text">${question.text}</div>
+                <div class="options" id="options">
+                    ${question.options.map((option, index) => `
+                        <div class="option" onclick="selectOption(${index})" data-index="${index}">
+                            ${String.fromCharCode(65 + index)}. ${option}
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            document.getElementById('current-q').textContent = currentQuestion + 1;
+            updateProgress();
+            selectedOption = null;
+            document.getElementById('next-btn').disabled = true;
+        }
+
+        function selectOption(index) {
+            const options = document.querySelectorAll('.option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            options[index].classList.add('selected');
+            selectedOption = index;
+            document.getElementById('next-btn').disabled = false;
+        }
+
+        function nextQuestion() {
+            if (selectedOption === null) return;
+            
+            const question = selectedQuestions[currentQuestion];
+            userAnswers[currentQuestion] = selectedOption;
+            
+            // Check if answer is correct
+            if (selectedOption === question.correct) {
+                correctAnswers++;
+            }
+            
+            currentQuestion++;
+            
+            if (currentQuestion < selectedQuestions.length) {
+                loadQuestion();
+            } else {
+                finishTest();
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / selectedQuestions.length) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                const minutes = Math.floor(timeRemaining / 60);
+                const seconds = timeRemaining % 60;
+                document.getElementById('timer').textContent = 
+                    `Time: ${minutes}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    finishTest();
+                }
+            }, 1000);
+        }
+
+        function finishTest() {
+            clearInterval(timerInterval);
+            
+            // Calculate SAT score (200-1600 scale)
+            const baseScore = 400; // Minimum score
+            const maxAdditional = 1200;
+            const earnedPoints = (correctAnswers / selectedQuestions.length) * maxAdditional;
+            score = Math.round(baseScore + earnedPoints);
+            
+            // Save score
+            localStorage.setItem('satScore', score);
+            localStorage.setItem('satCorrect', correctAnswers);
+            localStorage.setItem('satTotal', selectedQuestions.length);
+            
+            // Show results
+            document.getElementById('test-container').style.display = 'none';
+            document.getElementById('results').style.display = 'block';
+            document.getElementById('final-score').textContent = score;
+            
+            // Determine message and acceptance
+            let message = '';
+            let accepted = false;
+            
+            if (score >= 1500) {
+                message = '🎉 EXCEPTIONAL! Ivy League Level!';
+                accepted = true;
+                localStorage.setItem('tier', 'elite');
+            } else if (score >= 1350) {
+                message = '⭐ EXCELLENT! Top University Material!';
+                accepted = true;
+                localStorage.setItem('tier', 'prestigious');
+            } else if (score >= 1200) {
+                message = '👏 GREAT JOB! Strong University Candidate!';
+                accepted = true;
+                localStorage.setItem('tier', 'competitive');
+            } else if (score >= 1000) {
+                message = '✓ GOOD! You qualify for admission!';
+                accepted = true;
+                localStorage.setItem('tier', 'standard');
+            } else {
+                message = '📚 Keep studying! Retake recommended.';
+                accepted = false;
+                localStorage.setItem('tier', 'needs-improvement');
+            }
+            
+            document.getElementById('score-message').textContent = message;
+            
+            if (accepted) {
+                document.getElementById('acceptance-message').innerHTML = `
+                    <div style="background: #4CAF50; color: white; padding: 1rem; border-radius: 10px; margin: 1rem 0;">
+                        <h3>✅ ACCEPTED!</h3>
+                        <p>You scored ${correctAnswers}/${selectedQuestions.length} correct</p>
+                        <p>You are admitted to University of Roblox!</p>
+                    </div>
+                `;
+                localStorage.setItem('accepted', 'true');
+            } else {
+                document.getElementById('acceptance-message').innerHTML = `
+                    <div style="background: #ff9800; color: white; padding: 1rem; border-radius: 10px; margin: 1rem 0;">
+                        <h3>⚠️ Score Below Admission Threshold</h3>
+                        <p>You scored ${correctAnswers}/${selectedQuestions.length} correct</p>
+                        <p>Retake the test or study more to improve!</p>
+                    </div>
+                `;
+                localStorage.setItem('accepted', 'false');
+            }
+            
+            document.getElementById('retake-info').innerHTML = `
+                You have ${gems} 💎 gems. Each retake costs 25 💎.
+                ${gems < 25 ? '<br><strong>❌ Not enough gems! Complete activities to earn more.</strong>' : ''}
+            `;
+        }
+
+        function retakeTest() {
+            if (gems < 25) {
+                alert('❌ Not enough gems! Complete campus activities to earn more gems.');
+                return;
+            }
+            
+            if (confirm('Spend 25 💎 to retake the SAT test?')) {
+                gems -= 25;
+                localStorage.setItem('gems', gems);
+                window.location.reload();
+            }
+        }
+
+        function goToAcceptance() {
+            if (localStorage.getItem('accepted') === 'true') {
+                window.location.href = 'acceptance.html';
+            } else {
+                alert('You must achieve a passing score to view your acceptance letter!');
+            }
+        }
+
+        // Initialize test on page load
+        initializeTest();
+    </script>
+</body>
+</html>

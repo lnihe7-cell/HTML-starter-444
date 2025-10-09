@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Community Study Sets - Share & Learn</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e8e8e8;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            background: rgba(0,0,0,0.3);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            border: 2px solid #d4af37;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: #d4af37;
+            margin-bottom: 0.5rem;
+        }
+
+        .back-btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(0,0,0,0.4);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .stat-card {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            color: #bbb;
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.2);
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #d4af37, #b8942c);
+            color: #1a1a1a;
+            border-color: #d4af37;
+        }
+
+        .tab-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .section {
+            background: rgba(0,0,0,0.4);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 2px solid rgba(212,175,55,0.3);
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #d4af37;
+            margin-bottom: 1.5rem;
+        }
+
+        .communities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .community-card {
+            background: linear-gradient(135deg, rgba(76,175,80,0.2), rgba(33,150,243,0.2));
+            border: 2px solid #4CAF50;
+            border-radius: 12px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .community-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(76,175,80,0.3);
+        }
+
+        .community-icon {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .community-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #4CAF50;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .community-stats {
+            font-size: 0.9rem;
+            color: #bbb;
+            text-align: center;
+        }
+
+        .study-sets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .study-set-card {
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .study-set-card:hover {
+            border-color: #d4af37;
+            box-shadow: 0 8px 25px rgba(212,175,55,0.2);
+        }
+
+        .study-set-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .study-set-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #d4af37;
+            margin-bottom: 0.5rem;
+        }
+
+        .study-set-author {
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .study-set-info {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .info-badge {
+            background: rgba(76,175,80,0.2);
+            color: #4CAF50;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+        }
+
+        .info-badge.locked {
+            background: rgba(244,67,54,0.2);
+            color: #f44336;
+        }
+
+        .study-set-description {
+            color: #ccc;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .study-set-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-locked {
+            background: rgba(244,67,54,0.3);
+            color: #f44336;
+            cursor: not-allowed;
+        }
+
+        .btn:hover:not(.btn-locked) {
+            transform: scale(1.05);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            color: #d4af37;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 0.8rem;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #d4af37;
+        }
+
+        .flashcard-builder {
+            background: rgba(0,0,0,0.2);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .flashcard-item {
+            background: rgba(255,255,255,0.05);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid #4CAF50;
+        }
+
+        .flashcard-item input {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 0.5rem;
+            color: white;
+            width: 100%;
+            border-radius: 5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .remove-btn {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .comments-section {
+            background: rgba(0,0,0,0.3);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+
+        .comment-card {
+            background: rgba(255,255,255,0.05);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 3px solid #2196F3;
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .comment-author {
+            font-weight: bold;
+            color: #2196F3;
+        }
+
+        .comment-date {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .comment-text {
+            color: #ccc;
+            line-height: 1.5;
+            margin-bottom: 0.8rem;
+        }
+
+        .comment-actions {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .vote-btn {
+            background: none;
+            border: none;
+            color: #888;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .vote-btn:hover {
+            color: #4CAF50;
+        }
+
+        .vote-btn.upvoted {
+            color: #4CAF50;
+        }
+
+        .vote-btn.downvoted {
+            color: #f44336;
+        }
+
+        .flag-btn {
+            background: none;
+            border: none;
+            color: #f44336;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 2px solid #d4af37;
+        }
+
+        .close-btn {
+            float: right;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #f44336;
+        }
+
+        .reward-notice {
+            background: rgba(76,175,80,0.2);
+            border: 2px solid #4CAF50;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="library.html" class="back-btn">← Back to Library</a>
+
+        <div class="header">
+            <h1>📚 Community Study Sets</h1>
+            <p>Upload, share, and study together. Earn XP when others learn from your work!</p>
+        </div>
+
+        <!-- Player Stats -->
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-value" id="total-xp">0</div>
+                <div class="stat-label">Total XP Earned</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="sets-created">0</div>
+                <div class="stat-label">Study Sets Created</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="sets-unlocked">0</div>
+                <div class="stat-label">Sets Unlocked</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="total-studies">0</div>
+                <div class="stat-label">Times Studied by Others</div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('browse')">🔍 Browse Communities</button>
+            <button class="tab-btn" onclick="switchTab('upload')">📤 Upload Study Set</button>
+            <button class="tab-btn" onclick="switchTab('my-sets')">📚 My Study Sets</button>
+        </div>
+
+        <!-- Browse Communities Section -->
+        <div id="browse-section" class="section active">
+            <h2 class="section-title">Choose a Community</h2>
+            <div class="communities-grid" id="communities-grid">
+                <!-- Populated by JavaScript -->
+            </div>
+
+            <div id="community-sets" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h2 class="section-title" id="community-title" style="margin: 0;"></h2>
+                    <button class="btn btn-secondary" onclick="backToCommunities()">← Back to Communities</button>
+                </div>
+                <div class="study-sets-grid" id="sets-grid">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload Study Set Section -->
+        <div id="upload-section" class="section">
+            <h2 class="section-title">📤 Create New Study Set</h2>
+            
+            <div class="reward-notice">
+                <strong>💰 Earn Rewards!</strong><br>
+                +300 XP when your set is approved<br>
+                +50 XP every time someone studies your set<br>
+                +150 XP bonus when 10 people study your set
+            </div>
+
+            <form id="upload-form">
+                <div class="form-group">
+                    <label class="form-label">Study Set Title *</label>
+                    <input type="text" id="set-title" class="form-input" required placeholder="e.g., SAT Vocabulary - Words 1-100">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Community *</label>
+                    <select id="set-community" class="form-select" required>
+                        <option value="">Choose a community...</option>
+                        <option value="sat">SAT Prep</option>
+                        <option value="ap-bio">AP Biology</option>
+                        <option value="ap-chem">AP Chemistry</option>
+                        <option value="ap-calc">AP Calculus</option>
+                        <option value="ap-hist">AP History</option>
+                        <option value="ap-eng">AP English</option>
+                        <option value="vocab">Vocabulary Building</option>
+                        <option value="math">Mathematics</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Description *</label>
+                    <textarea id="set-description" class="form-textarea" required placeholder="Describe what this study set covers..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Flashcards (minimum 10)</label>
+                    <div class="flashcard-builder" id="flashcard-builder">
+                        <!-- Flashcards added here -->
+                    </div>
+                    <button type="button" class="btn btn-secondary" onclick="addFlashcard()">+ Add Flashcard</button>
+                </div>
+
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 0.5rem;">
+                        <input type="checkbox" id="consent" required>
+                        <span>I confirm this content is accurate and appropriate for sharing</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">📤 Submit for Approval (+300 XP)</button>
+            </form>
+        </div>
+
+        <!-- My Study Sets Section -->
+        <div id="my-sets-section" class="section">
+            <h2 class="section-title">📚 My Uploaded Study Sets</h2>
+            <div class="study-sets-grid" id="my-sets-grid">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Study Set Modal -->
+    <div id="study-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeStudyModal()">&times;</span>
+            <h2 id="modal-title" style="color: #d4af37; margin-bottom: 1rem;"></h2>
+            <div id="modal-flashcards" style="margin-bottom: 2rem;">
+                <!-- Flashcards displayed here -->
+            </div>
+            
+            <div class="comments-section">
+                <h3 style="color: #d4af37; margin-bottom: 1rem;">💬 Comments & Corrections</h3>
+                <div id="comments-list">
+                    <!-- Comments displayed here -->
+                </div>
+                
+                <div style="margin-top: 1rem;">
+                    <textarea id="new-comment" class="form-textarea" placeholder="Add a comment or report incorrect information..."></textarea>
+                    <button class="btn btn-primary" onclick="addComment()" style="margin-top: 0.5rem; width: 100%;">Post Comment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="study-sets.js"></script>
+    <script src="daily-events.js"></script>
+</body>
+</html>

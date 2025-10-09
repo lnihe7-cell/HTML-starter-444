@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏅 Recent Acceptees Wall</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 2rem;
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-btn {
+            background: white;
+            color: #6366f1;
+            border: 2px solid #6366f1;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+            margin-bottom: 2rem;
+        }
+
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 1rem;
+            border-bottom: 3px solid #6366f1;
+            padding-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: #6366f1;
+        }
+
+        textarea.form-input {
+            min-height: 120px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .story-card {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid #6366f1;
+            position: relative;
+        }
+
+        .story-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .story-info {
+            flex: 1;
+        }
+
+        .story-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #1e40af;
+        }
+
+        .story-school {
+            font-size: 1.1rem;
+            color: #3b82f6;
+            margin-top: 0.3rem;
+        }
+
+        .story-year {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-top: 0.2rem;
+        }
+
+        .story-advice {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-style: italic;
+            color: #334155;
+            border-left: 3px solid #fbbf24;
+        }
+
+        .story-stats {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .flag-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .flag-btn:hover {
+            background: #dc2626;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-select {
+            padding: 0.6rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .consent-box {
+            background: #fef3c7;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid #f59e0b;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .status-approved {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .no-stories {
+            text-align: center;
+            padding: 3rem;
+            color: #64748b;
+            font-size: 1.2rem;
+        }
+
+        .moderation-notice {
+            background: #dbeafe;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            color: #1e40af;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-btn">← Back to Campus</a>
+
+        <div class="header">
+            <h1>🏅 Recent Acceptees Wall</h1>
+            <p>Celebrate success stories and get inspired by recent admits!</p>
+        </div>
+
+        <!-- Submit Your Story Section -->
+        <div class="section">
+            <h2 class="section-title">📝 Share Your Success Story</h2>
+            
+            <div class="moderation-notice">
+                ℹ️ All submissions are reviewed by moderators before appearing publicly. We verify information and ensure content is appropriate and helpful.
+            </div>
+
+            <div class="consent-box">
+                <strong>⚠️ Privacy & Consent Notice:</strong>
+                <p style="margin-top: 0.5rem;">By submitting, you consent to share your story publicly. Only first name, school, year, and advice will be displayed. We do NOT collect personal contact information.</p>
+            </div>
+
+            <form id="story-form">
+                <div class="form-group">
+                    <label class="form-label">First Name Only *</label>
+                    <input type="text" id="first-name" class="form-input" required maxlength="20" placeholder="e.g., Sarah">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">University Accepted To *</label>
+                    <input type="text" id="university" class="form-input" required placeholder="e.g., Stanford University">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Admission Year *</label>
+                    <select id="year" class="form-select" required>
+                        <option value="">Select Year</option>
+                        <option value="2025">Class of 2025</option>
+                        <option value="2024">Class of 2024</option>
+                        <option value="2023">Class of 2023</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Your Best Advice (Max 200 characters) *</label>
+                    <textarea id="advice" class="form-input" required maxlength="200" placeholder="Share one piece of advice that helped you succeed..."></textarea>
+                    <div style="text-align: right; font-size: 0.9rem; color: #666;" id="advice-count">0/200</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">SAT/ACT Score (Optional - helps others benchmark)</label>
+                    <input type="text" id="test-score" class="form-input" placeholder="e.g., SAT 1450 or ACT 32">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Intended Major (Optional)</label>
+                    <input type="text" id="major" class="form-input" placeholder="e.g., Computer Science">
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="consent" required>
+                    <label for="consent">I consent to sharing this information publicly and confirm it is accurate *</label>
+                </div>
+
+                <button type="submit" class="btn">📤 Submit Story (Pending Approval)</button>
+            </form>
+        </div>
+
+        <!-- Filter and View Stories -->
+        <div class="section">
+            <h2 class="section-title">🎓 Success Stories</h2>
+
+            <div class="filter-bar">
+                <select id="filter-year" class="filter-select" onchange="filterStories()">
+                    <option value="">All Years</option>
+                    <option value="2025">Class of 2025</option>
+                    <option value="2024">Class of 2024</option>
+                    <option value="2023">Class of 2023</option>
+                </select>
+
+                <select id="filter-university" class="filter-select" onchange="filterStories()">
+                    <option value="">All Universities</option>
+                </select>
+
+                <select id="sort-by" class="filter-select" onchange="filterStories()">
+                    <option value="recent">Most Recent</option>
+                    <option value="oldest">Oldest First</option>
+                </select>
+            </div>
+
+            <div id="stories-container"></div>
+        </div>
+    </div>
+
+    <script src="acceptees-wall.js"></script>
+</body>
+</html>

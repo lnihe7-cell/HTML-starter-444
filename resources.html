@@ -1,0 +1,2924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏛️ University of Roblox (U RBLX) - Student Resources</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #f5f5f5;
+            background-image: url('https://tr.rbxcdn.com/e8d0b5d0e30abe8f5ae63f8b913ab001/420/420/Image/Png');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            background-blend-mode: overlay;
+        }
+
+        /* Color Scheme */
+        :root {
+            --space-cadet: #25344F;
+            --slate-gray: #617891;
+            --tan: #D5B893;
+            --coffee: #6F4D38;
+            --caput-mortuum: #632024;
+            --light-bg: #f5f5f5;
+            --roblox-blue: #00A2FF;
+            --roblox-green: #00B06F;
+            --roblox-brick: #8B4513;
+            --roblox-stone: #D3D3D3;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, var(--roblox-blue) 0%, #1E88E5 100%);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--tan);
+        }
+
+        /* Header Section */
+        .page-header {
+            background: linear-gradient(135deg, rgba(37, 52, 79, 0.9) 0%, rgba(97, 120, 145, 0.9) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--tan);
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Resource Cards */
+        .resource-section {
+            margin-bottom: 3rem;
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--roblox-blue);
+            padding-bottom: 0.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            color: var(--space-cadet);
+            margin-left: 0.5rem;
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .resource-card {
+            background: var(--light-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #e0e0e0;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        .resource-card-header {
+            background: var(--roblox-blue);
+            color: white;
+            padding: 1rem;
+        }
+
+        .resource-card-header h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .resource-card-header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .resource-card-body {
+            padding: 1rem;
+        }
+
+        .resource-card-body p {
+            margin-bottom: 1rem;
+            color: #555;
+        }
+
+        .resource-link {
+            display: inline-block;
+            background: var(--roblox-blue);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .resource-link:hover {
+            background: #0088cc;
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--tan);
+            color: var(--space-cadet);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--space-cadet);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+            margin-top: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .resource-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="logo">🏛️ University of Roblox</a>
+        <div class="nav-links">
+            <a href="index.html">Campus</a>
+            <a href="#" class="active">Resources</a>
+            <a href="#">Classes</a>
+            <a href="#">Library</a>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="page-header">
+        <h1>🎓 Real College Journey Resources</h1>
+        <p>Helping U RBLX students succeed in their real-world college applications, financial planning, and academic journey.</p>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- AP Courses -->
+        <section class="resource-section">
+            <div class="section-header">
+                <h2>🎓 AP Courses</h2>
+            </div>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>AP Calculus (AB & BC)</h3>
+                        <p>Master calculus concepts and prepare for the exam</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Comprehensive resources for derivatives, integrals, series, and more with practice problems.</p>
+                        <div>
+                            <span class="tag">Math</span>
+                            <span class="tag">Calculus</span>
+                        </div>
+                        <div class="resource-links">
+                            <a href="https://www.khanacademy.org/math/ap-calculus-ab" class="resource-link" target="_blank">Khan Academy AB</a>
+                            <a href="https://www.khanacademy.org/math/ap-calculus-bc" class="resource-link" target="_blank">Khan Academy BC</a>
+                            <a href="https://ocw.mit.edu/courses/mathematics/18-01sc-single-variable-calculus-fall-2010/" class="resource-link" target="_blank">MIT OpenCourseWare</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>AP Physics (1, 2, C)</h3>
+                        <p>Master mechanics, electricity, magnetism & more</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Comprehensive physics resources covering kinematics, dynamics, circuits, and advanced topics.</p>
+                        <div>
+                            <span class="tag">Science</span>
+                            <span class="tag">Physics</span>
+                        </div>
+                        <div class="resource-links">
+                            <a href="https://www.khanacademy.org/science/physics" class="resource-link" target="_blank">Khan Academy</a>
+                            <a href="https://www.youtube.com/user/flippingphysics" class="resource-link" target="_blank">Flipping Physics</a>
+                            <a href="https://apclassroom.collegeboard.org/" class="resource-link" target="_blank">AP Classroom</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>AP Chemistry</h3>
+                        <p>Master chemical principles and lab techniques</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Resources for atomic structure, thermodynamics, kinetics, equilibrium, and lab experiments.</p>
+                        <div>
+                            <span class="tag">Science</span>
+                            <span class="tag">Chemistry</span>
+                        </div>
+                        <div class="resource-links">
+                            <a href="https://www.khanacademy.org/science/ap-chemistry" class="resource-link" target="_blank">Khan Academy</a>
+                            <a href="https://www.youtube.com/@ChemReview101" class="resource-link" target="_blank">ChemReview 101</a>
+                            <a href="https://apclassroom.collegeboard.org/" class="resource-link" target="_blank">AP Classroom</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>AP Biology</h3>
+                        <p>Explore molecular biology, evolution & ecology</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Comprehensive resources covering cells, genetics, evolution, and ecological relationships.</p>
+                        <div>
+                            <span class="tag">Science</span>
+                            <span class="tag">Biology</span>
+                        </div>
+                        <div class="resource-links">
+                            <a href="https://www.khanacademy.org/science/ap-biology" class="resource-link" target="_blank">Khan Academy</a>
+                            <a href="https://www.youtube.com/user/bozemanbiology" class="resource-link" target="_blank">Bozeman Science</a>
+                            <a href="https://apclassroom.collegeboard.org/" class="resource-link" target="_blank">AP Classroom</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>AP Computer Science A</h3>
+                        <p>Learn Java programming and algorithms</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Resources for Java programming, data structures, algorithms, and object-oriented design.</p>
+                        <div>
+                            <span class="tag">CS</span>
+                            <span class="tag">Java</span>
+                        </div>
+                        <div class="resource-links">
+                            <a href="https://www.khanacademy.org/computing/computer-programming" class="resource-link" target="_blank">Khan Academy</a>
+                            <a href="https://codingbat.com/java" class="resource-link" target="_blank">CodingBat</a>
+                            <a href="https://apclassroom.collegeboard.org/" class="resource-link" target="_blank">AP Classroom</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>AP English Language & Literature</h3>
+                        <p>Master rhetorical analysis and literary criticism</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Resources for rhetorical analysis, literary criticism, essay writing, and close reading skills.</p>
+                        <div>
+                            <span class="tag">English</span>
+                            <span class="tag">Writing</span>
+                        </div>
+                        <div class="resource-links">
+                            <a href="https://www.khanacademy.org/humanities/ap-english-language" class="resource-link" target="_blank">Khan Academy Lang</a>
+                            <a href="https://www.khanacademy.org/humanities/ap-english-literature" class="resource-link" target="_blank">Khan Academy Lit</a>
+                            <a href="https://owl.purdue.edu/" class="resource-link" target="_blank">Purdue OWL</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>AP History & Social Sciences</h3>
+                        <p>US, World, and European History resources</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Comprehensive resources for historical analysis, document-based questions, and essay writing.</p>
+                        <div>
+                            <span class="tag">History</span>
+                            <span class="tag">Social Sciences</span>
+                        </div>
+                        <div class="resource-links">
+                            <a href="https://www.khanacademy.org/humanities/ap-us-history" class="resource-link" target="_blank">AP US History</a>
+                            <a href="https://www.khanacademy.org/humanities/ap-world-history" class="resource-link" target="_blank">AP World History</a>
+                            <a href="https://www.youtube.com/user/crashcourse" class="resource-link" target="_blank">CrashCourse</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>AP Economics & Government</h3>
+                        <p>Micro/Macro Economics and US Government</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Resources for economic principles, market analysis, government systems, and policy evaluation.</p>
+                        <div>
+                            <span class="tag">Economics</span>
+                            <span class="tag">Government</span>
+                        </div>
+                        <div class="resource-links">
+                            <a href="https://www.khanacademy.org/economics-finance-domain" class="resource-link" target="_blank">Khan Academy Econ</a>
+                            <a href="https://www.khanacademy.org/humanities/ap-us-government-and-politics" class="resource-link" target="_blank">Khan Academy Gov</a>
+                            <a href="https://www.youtube.com/user/jacobclifford" class="resource-link" target="_blank">Jacob Clifford</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SAT Prep -->
+        <section class="resource-section">
+            <div class="section-header">
+                <h2>📚 SAT Prep Resources</h2>
+            </div>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>Official SAT Practice Tests</h3>
+                        <p>College Board authorized materials</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Access official full-length SAT practice tests with answer keys and detailed explanations.</p>
+                        <div>
+                            <span class="tag">Official</span>
+                            <span class="tag">Practice Tests</span>
+                        </div>
+                        <a href="https://collegereadiness.collegeboard.org/sat/practice/full-length-practice-tests" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>Khan Academy SAT Prep</h3>
+                        <p>Personalized practice program</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Free personalized SAT practice with thousands of questions, videos, and lessons.</p>
+                        <div>
+                            <span class="tag">Free</span>
+                            <span class="tag">Personalized</span>
+                        </div>
+                        <a href="https://www.khanacademy.org/test-prep/sat" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>SAT Reading & Writing</h3>
+                        <p>Targeted practice for verbal sections</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Resources focused on reading comprehension, grammar rules, and essay writing strategies.</p>
+                        <div>
+                            <span class="tag">Reading</span>
+                            <span class="tag">Writing</span>
+                        </div>
+                        <div class="resource-links">
+                            <a href="https://www.khanacademy.org/test-prep/sat/sat-reading-writing-practice" class="resource-link" target="_blank">Khan Academy</a>
+                            <a href="https://apps.apple.com/us/app/sat-daily-practice/id1277521061" class="resource-link" target="_blank">Daily Practice App</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>SAT Math</h3>
+                        <p>Comprehensive math section preparation</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Resources for algebra, problem solving, data analysis, and advanced math concepts.</p>
+                        <div>
+                            <span class="tag">Math</span>
+                            <span class="tag">Practice</span>
+                        </div>
+                        <div class="resource-links">
+                            <a href="https://www.khanacademy.org/test-prep/sat/sat-math-practice" class="resource-link" target="_blank">Khan Academy</a>
+                            <a href="https://www.youtube.com/user/patrickJMT" class="resource-link" target="_blank">PatrickJMT</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Academic Challenges -->
+        <section class="resource-section">
+            <div class="section-header">
+                <h2>🏆 Academic Challenges</h2>
+            </div>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>Academic Competitions</h3>
+                        <p>National contests and olympiads</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Directory of prestigious academic competitions in science, math, writing, and more to boost your college applications.</p>
+                        <div>
+                            <span class="tag">Competitions</span>
+                            <span class="tag">Awards</span>
+                        </div>
+                        <a href="https://www.cogito.org/competitions/" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>U RBLX Weekly Challenges</h3>
+                        <p>Earn Credits through academic challenges</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Complete weekly academic challenges in our game to earn Credits and unlock special campus privileges!</p>
+                        <div>
+                            <span class="tag">In-Game</span>
+                            <span class="tag">Credits</span>
+                        </div>
+                        <a href="#" class="resource-link">Join Challenge</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>AP FRQ Practice</h3>
+                        <p>Subject-specific free response questions</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Practice with authentic AP exam free response questions across all subjects with detailed scoring rubrics.</p>
+                        <div>
+                            <span class="tag">AP Exams</span>
+                            <span class="tag">FRQs</span>
+                        </div>
+                        <a href="https://apcentral.collegeboard.org/" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>SAT Challenge Mode</h3>
+                        <p>Timed practice with leaderboards</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Compete with other U RBLX students in timed SAT practice sessions and earn bonus Credits!</p>
+                        <div>
+                            <span class="tag">Competition</span>
+                            <span class="tag">SAT</span>
+                        </div>
+                        <a href="#" class="resource-link">Start Challenge</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- In-Game Economy & Upgrades -->
+        <section class="resource-section">
+            <div class="section-header">
+                <h2>💰 Premium Campus Experience</h2>
+            </div>
+            <div class="resource-grid">
+                <div class="resource-card premium-card">
+                    <div class="resource-card-header">
+                        <h3>Luxury Dorm Upgrades</h3>
+                        <p>Premium living spaces with Robux</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Upgrade your basic dorm to luxury suites with premium furniture, private bathrooms, and stunning campus views.</p>
+                        <div>
+                            <span class="tag">Robux</span>
+                            <span class="tag">Premium</span>
+                        </div>
+                        <a href="#" class="resource-link">Upgrade Now (250 Robux)</a>
+                    </div>
+                </div>
+
+                <div class="resource-card premium-card">
+                    <div class="resource-card-header">
+                        <h3>VIP Study Lounges</h3>
+                        <p>Exclusive access to quiet study spaces</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Get 24/7 access to VIP study lounges with premium computers, free printing, and complimentary refreshments.</p>
+                        <div>
+                            <span class="tag">Robux</span>
+                            <span class="tag">Academic</span>
+                        </div>
+                        <a href="#" class="resource-link">Purchase Access (150 Robux)</a>
+                    </div>
+                </div>
+
+                <div class="resource-card premium-card">
+                    <div class="resource-card-header">
+                        <h3>Campus Transportation</h3>
+                        <p>Premium vehicles for campus travel</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Skip the walking and travel in style with exclusive hoverboards, golf carts, and luxury vehicles around campus.</p>
+                        <div>
+                            <span class="tag">Robux</span>
+                            <span class="tag">Vehicles</span>
+                        </div>
+                        <a href="#" class="resource-link">Buy Vehicle (100-500 Robux)</a>
+                    </div>
+                </div>
+
+                <div class="resource-card premium-card">
+                    <div class="resource-card-header">
+                        <h3>Academic Boosters</h3>
+                        <p>Increase Credits earned in classes</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Purchase academic boosters to earn 2x Credits in classes and complete assignments faster!</p>
+                        <div>
+                            <span class="tag">Robux</span>
+                            <span class="tag">Boosters</span>
+                        </div>
+                        <a href="#" class="resource-link">Buy Booster (75 Robux)</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Math & Logic Resources -->
+        <section class="resource-section">
+            <div class="section-header">
+                <h2>🔢 Math & Logic Resources</h2>
+            </div>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>Khan Academy</h3>
+                        <p>Everything from Algebra → Calculus → Statistics → Logic</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Comprehensive free math courses with video lessons, interactive exercises, and practice tests for all levels.</p>
+                        <div>
+                            <span class="tag">Math</span>
+                            <span class="tag">Free</span>
+                        </div>
+                        <a href="https://www.khanacademy.org/" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>Art of Problem Solving (AoPS)</h3>
+                        <p>Advanced math, Olympiad prep</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Challenging math problems and resources for gifted students and those preparing for math competitions.</p>
+                        <div>
+                            <span class="tag">Advanced</span>
+                            <span class="tag">Competitions</span>
+                        </div>
+                        <a href="https://artofproblemsolving.com/" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>MIT OpenCourseWare – Math</h3>
+                        <p>College-level math for self-learners</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Free access to MIT's undergraduate and graduate-level math courses, including lecture notes and assignments.</p>
+                        <div>
+                            <span class="tag">College-level</span>
+                            <span class="tag">MIT</span>
+                        </div>
+                        <a href="https://ocw.mit.edu/courses/mathematics/" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>Brilliant.org</h3>
+                        <p>Interactive problem solving</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Learn math and logic through interactive puzzles and challenges with free sections available for students.</p>
+                        <div>
+                            <span class="tag">Interactive</span>
+                            <span class="tag">Problem-solving</span>
+                        </div>
+                        <a href="https://brilliant.org/" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Science Resources -->
+        <section class="resource-section">
+            <div class="section-header">
+                <h2>🔬 Science Resources</h2>
+            </div>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>Khan Academy – Science</h3>
+                        <p>Physics, Chemistry, Biology, Organic Chemistry</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Free comprehensive science courses with video lessons, interactive exercises, and practice tests.</p>
+                        <div>
+                            <span class="tag">Science</span>
+                            <span class="tag">Free</span>
+                        </div>
+                        <a href="https://www.khanacademy.org/science" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>MIT OpenCourseWare – Physics & Chemistry</h3>
+                        <p>College-level science courses</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Free access to MIT's undergraduate and graduate-level physics and chemistry courses.</p>
+                        <div>
+                            <span class="tag">College-level</span>
+                            <span class="tag">MIT</span>
+                        </div>
+                        <a href="https://ocw.mit.edu/courses/physics/" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>HHMI BioInteractive</h3>
+                        <p>Free interactive biology lessons and videos</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>High-quality biology resources including animations, videos, and interactive activities for students.</p>
+                        <div>
+                            <span class="tag">Biology</span>
+                            <span class="tag">Interactive</span>
+                        </div>
+                        <a href="https://www.biointeractive.org/" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>MIT Neuroscience</h3>
+                        <p>Neuroscience & Neuroengineering courses</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Specialized courses in brain science and cognitive sciences from MIT's OpenCourseWare platform.</p>
+                        <div>
+                            <span class="tag">Neuroscience</span>
+                            <span class="tag">Brain</span>
+                        </div>
+                        <a href="https://ocw.mit.edu/courses/brain-and-cognitive-sciences/" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Computer Science & Engineering -->
+        <section class="resource-section">
+            <div class="section-header">
+                <h2>💻 Computer Science & Engineering</h2>
+            </div>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>CS50 – Harvard Intro to CS</h3>
+                        <p>World-renowned computer science introduction</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Harvard's introduction to computer science course covering programming fundamentals, algorithms, and web development.</p>
+                        <div>
+                            <span class="tag">CS</span>
+                            <span class="tag">Harvard</span>
+                        </div>
+                        <a href="https://cs50.harvard.edu/x/" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>MIT OpenCourseWare – Computer Science</h3>
+                        <p>College-level CS & AI courses</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Free access to MIT's undergraduate and graduate-level computer science and artificial intelligence courses.</p>
+                        <div>
+                            <span class="tag">College-level</span>
+                            <span class="tag">MIT</span>
+                        </div>
+                        <a href="https://ocw.mit.edu/courses/electrical-engineering-and-computer-science/" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>Codecademy</h3>
+                        <p>Learn Python, Java, Web Development</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Interactive coding platform with free courses in various programming languages and web development.</p>
+                        <div>
+                            <span class="tag">Coding</span>
+                            <span class="tag">Interactive</span>
+                        </div>
+                        <a href="https://www.codecademy.com/" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>freeCodeCamp</h3>
+                        <p>Web development, data analysis, Python</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Free coding bootcamp with certifications in web development, data science, and more.</p>
+                        <div>
+                            <span class="tag">Web Dev</span>
+                            <span class="tag">Certifications</span>
+                        </div>
+                        <a href="https://www.freecodecamp.org/" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Humanities & Social Sciences -->
+        <section class="resource-section">
+            <div class="section-header">
+                <h2>📜 Humanities & Social Sciences</h2>
+            </div>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>Khan Academy – History & Economics</h3>
+                        <p>Comprehensive humanities courses</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Free courses covering world history, US history, art history, economics, and more with videos and practice exercises.</p>
+                        <div>
+                            <span class="tag">History</span>
+                            <span class="tag">Economics</span>
+                        </div>
+                        <a href="https://www.khanacademy.org/humanities" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>MIT OpenCourseWare – Humanities</h3>
+                        <p>Philosophy, Political Science, Economics</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Free access to MIT's undergraduate and graduate-level courses in various humanities and social science fields.</p>
+                        <div>
+                            <span class="tag">College-level</span>
+                            <span class="tag">MIT</span>
+                        </div>
+                        <a href="https://ocw.mit.edu/courses/anthropology-and-archaeology/" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>Stanford Online Free Courses</h3>
+                        <p>Philosophy, history, ethics</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Free courses from Stanford University covering various humanities subjects and ethical considerations.</p>
+                        <div>
+                            <span class="tag">Stanford</span>
+                            <span class="tag">Ethics</span>
+                        </div>
+                        <a href="https://online.stanford.edu/free-courses" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>CrashCourse (YouTube)</h3>
+                        <p>Short, fun overviews of various subjects</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Engaging video series covering history, economics, literature, and many other subjects in an accessible format.</p>
+                        <div>
+                            <span class="tag">Videos</span>
+                            <span class="tag">Overview</span>
+                        </div>
+                        <a href="https://www.youtube.com/user/crashcourse" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Languages -->
+        <section class="resource-section">
+            <div class="section-header">
+                <h2>🗣️ Languages</h2>
+            </div>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>Duolingo</h3>
+                        <p>40+ languages, gamified learning</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Free language learning app with game-like lessons in dozens of languages for beginners to intermediate learners.</p>
+                        <div>
+                            <span class="tag">Languages</span>
+                            <span class="tag">Gamified</span>
+                        </div>
+                        <a href="https://www.duolingo.com/" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>HelloTalk</h3>
+                        <p>Practice speaking with native speakers</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Language exchange app that connects you with native speakers around the world for conversation practice.</p>
+                        <div>
+                            <span class="tag">Speaking</span>
+                            <span class="tag">Exchange</span>
+                        </div>
+                        <a href="https://www.hellotalk.com/" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>Open Culture Free Language Lessons</h3>
+                        <p>MP3s & textbooks for language learning</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Collection of free language learning resources including audio lessons, textbooks, and courses for various languages.</p>
+                        <div>
+                            <span class="tag">Free</span>
+                            <span class="tag">Audio</span>
+                        </div>
+                        <a href="https://www.openculture.com/freelanguagelessons" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>FSI Language Courses</h3>
+                        <p>PDFs & audio for full immersion</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Comprehensive language courses developed by the Foreign Service Institute, available for free with audio and textbooks.</p>
+                        <div>
+                            <span class="tag">Immersion</span>
+                            <span class="tag">Complete</span>
+                        </div>
+                        <a href="https://www.fsi-language-courses.net/" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Arts & Creativity -->
+        <section class="resource-section">
+            <div class="section-header">
+                <h2>🎨 Arts & Creativity</h2>
+            </div>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>Kadenze</h3>
+                        <p>Free creative arts courses</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Online platform offering courses in music, visual arts, design, and other creative fields from top universities and institutions.</p>
+                        <div>
+                            <span class="tag">Arts</span>
+                            <span class="tag">Design</span>
+                        </div>
+                        <a href="https://www.kadenze.com/" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>MoMA Online Courses</h3>
+                        <p>Art history & modern art free courses</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Free courses from the Museum of Modern Art covering art history, contemporary art, and creative practices.</p>
+                        <div>
+                            <span class="tag">Art History</span>
+                            <span class="tag">MoMA</span>
+                        </div>
+                        <a href="https://www.moma.org/learn/online" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>YouTube Art Tutorials</h3>
+                        <p>Drawing, music production, creative writing</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Thousands of free tutorials on YouTube covering various creative arts, from drawing and painting to music production.</p>
+                        <div>
+                            <span class="tag">Tutorials</span>
+                            <span class="tag">Free</span>
+                        </div>
+                        <a href="https://www.youtube.com/results?search_query=art+tutorials" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Test Prep & College Readiness -->
+        <section class="resource-section">
+            <div class="section-header">
+                <h2>📝 Test Prep & College Readiness</h2>
+            </div>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>Khan Academy SAT / LSAT / AP Prep</h3>
+                        <p>Official College Board partner</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Free, comprehensive test preparation for standardized tests including SAT, LSAT, and AP exams with practice questions.</p>
+                        <div>
+                            <span class="tag">Test Prep</span>
+                            <span class="tag">Official</span>
+                        </div>
+                        <a href="https://www.khanacademy.org/test-prep" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>ACT Academy</h3>
+                        <p>Free online ACT prep</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Official ACT test preparation platform with practice questions, full-length tests, and personalized learning plans.</p>
+                        <div>
+                            <span class="tag">ACT</span>
+                            <span class="tag">Official</span>
+                        </div>
+                        <a href="https://academy.act.org/" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>Big Future</h3>
+                        <p>College Planning</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>College Board's comprehensive college planning tool to help students explore colleges, majors, careers, and scholarships.</p>
+                        <div>
+                            <span class="tag">Planning</span>
+                            <span class="tag">College Board</span>
+                        </div>
+                        <a href="https://bigfuture.collegeboard.org/" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Research Tools -->
+        <section class="resource-section">
+            <div class="section-header">
+                <h2>🔍 Research Tools</h2>
+            </div>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>Google Scholar</h3>
+                        <p>Academic papers search engine</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Search engine for scholarly literature across disciplines, including articles, theses, books, and conference papers.</p>
+                        <div>
+                            <span class="tag">Research</span>
+                            <span class="tag">Academic</span>
+                        </div>
+                        <a href="https://scholar.google.com/" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>Semantic Scholar</h3>
+                        <p>AI-assisted academic research</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>AI-powered search engine for academic papers that helps you discover relevant research more efficiently.</p>
+                        <div>
+                            <span class="tag">AI</span>
+                            <span class="tag">Papers</span>
+                        </div>
+                        <a href="https://www.semanticscholar.org/" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>Zotero</h3>
+                        <p>Reference manager for research papers</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Free tool to collect, organize, cite, and share research sources with automatic citation generation.</p>
+                        <div>
+                            <span class="tag">Citations</span>
+                            <span class="tag">Organization</span>
+                        </div>
+                        <a href="https://www.zotero.org/" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>Connected Papers</h3>
+                        <p>Explore relationships between research papers</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Visual tool that helps researchers and students find and explore papers relevant to their field of work.</p>
+                        <div>
+                            <span class="tag">Visual</span>
+                            <span class="tag">Discovery</span>
+                        </div>
+                        <a href="https://www.connectedpapers.com/" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skill & Productivity Tools -->
+        <section class="resource-section">
+            <div class="section-header">
+                <h2>⚙️ Skill & Productivity Tools</h2>
+            </div>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>Notion</h3>
+                        <p>Notes, projects, database tracking</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>All-in-one workspace for notes, tasks, wikis, and databases with powerful organization features for students.</p>
+                        <div>
+                            <span class="tag">Organization</span>
+                            <span class="tag">Notes</span>
+                        </div>
+                        <a href="https://www.notion.so/" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>Trello</h3>
+                        <p>Task management & project boards</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Visual project management tool that helps students organize tasks, assignments, and group projects.</p>
+                        <div>
+                            <span class="tag">Projects</span>
+                            <span class="tag">Tasks</span>
+                        </div>
+                        <a href="https://trello.com/" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>Forest App</h3>
+                        <p>Focus & productivity gamified</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Stay focused by planting virtual trees that grow while you work and die if you leave the app to check social media.</p>
+                        <div>
+                            <span class="tag">Focus</span>
+                            <span class="tag">Gamified</span>
+                        </div>
+                        <a href="https://www.forestapp.cc/" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>Grammarly</h3>
+                        <p>Writing assistant (free version)</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>AI-powered writing assistant that helps students improve grammar, clarity, and writing style in essays and assignments.</p>
+                        <div>
+                            <span class="tag">Writing</span>
+                            <span class="tag">Grammar</span>
+                        </div>
+                        <a href="https://www.grammarly.com/" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- College Application Resources -->
+        <section class="resource-section">
+            <div class="section-header">
+                <h2>📝 College Application Resources</h2>
+            </div>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>Common App Guide</h3>
+                        <p>Complete walkthrough of the Common Application</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Learn how to navigate the Common Application platform, understand each section, and maximize your chances of acceptance.</p>
+                        <div>
+                            <span class="tag">Application</span>
+                            <span class="tag">Guide</span>
+                        </div>
+                        <a href="https://www.commonapp.org/apply" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>Essay Writing Workshop</h3>
+                        <p>Tips and examples for standout college essays</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Discover strategies for writing compelling personal statements and supplemental essays that showcase your unique qualities.</p>
+                        <div>
+                            <span class="tag">Essays</span>
+                            <span class="tag">Writing</span>
+                        </div>
+                        <a href="https://www.collegeessayguy.com/" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>College Search Tool</h3>
+                        <p>Find the perfect college match for you</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Use this comprehensive search tool to filter colleges by location, major, size, cost, and more to find your ideal school.</p>
+                        <div>
+                            <span class="tag">Search</span>
+                            <span class="tag">Comparison</span>
+                        </div>
+                        <a href="https://bigfuture.collegeboard.org/" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Financial Aid Resources -->
+        <section class="resource-section">
+            <div class="section-header">
+                <h2>💰 Financial Aid & Scholarships</h2>
+            </div>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>FAFSA Guide</h3>
+                        <p>Step-by-step instructions for federal aid</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Everything you need to know about completing the Free Application for Federal Student Aid to maximize your financial assistance.</p>
+                        <div>
+                            <span class="tag">Financial Aid</span>
+                            <span class="tag">Federal</span>
+                        </div>
+                        <a href="https://studentaid.gov/h/apply-for-aid/fafsa" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>Scholarship Database</h3>
+                        <p>Find scholarships matched to your profile</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Search thousands of scholarships based on your background, interests, and academic achievements to help fund your education.</p>
+                        <div>
+                            <span class="tag">Scholarships</span>
+                            <span class="tag">Free Money</span>
+                        </div>
+                        <a href="https://www.fastweb.com/" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <h3>Financial Literacy 101</h3>
+                        <p>Learn to manage college costs and student loans</p>
+                    </div>
+                    <div class="resource-card-body">
+                        <p>Essential information about budgeting for college, understanding loan terms, and developing smart financial habits for students.</p>
+                        <div>
+                            <span class="tag">Budgeting</span>
+                            <span class="tag">Loans</span>
+                        </div>
+                        <a href="https://www.consumerfinance.gov/consumer-tools/student-loans/" class="resource-link" target="_blank">Visit Resource</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2023 University of Roblox (U RBLX) - Student Resources</p>
+        <p>These resources are provided to help real students with their college journey. All links direct to legitimate educational resources.</p>
+    </footer>
+</body>
+</html>
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Quick Navigation */
+        .quick-nav {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .quick-nav ul {
+            list-style-type: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .quick-nav li a {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--light-bg);
+            border-radius: 6px;
+            color: var(--space-cadet);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .quick-nav li a:hover {
+            background: var(--tan);
+            color: var(--space-cadet);
+            transform: translateY(-2px);
+        }
+        
+        /* Resource Cards */
+        .resource-section {
+            margin-bottom: 3rem;
+        }
+        
+        .resource-section h2 {
+            font-size: 1.8rem;
+            color: var(--space-cadet);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--tan);
+        }
+        
+        .resource-section h3 {
+            font-size: 1.4rem;
+            color: var(--slate-gray);
+            margin: 1.5rem 0 0.75rem;
+        }
+        
+        .resource-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .resource-card h4 {
+            font-size: 1.2rem;
+            color: var(--coffee);
+            margin-bottom: 0.5rem;
+        }
+        
+        .resource-card p {
+            color: #555;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        
+        .resource-link {
+            display: inline-block;
+            color: var(--space-cadet);
+            font-weight: 500;
+            text-decoration: none;
+            padding: 0.3rem 0;
+            border-bottom: 2px solid var(--tan);
+            transition: color 0.2s;
+        }
+        
+        .resource-link:hover {
+            color: var(--coffee);
+        }
+        
+        /* Schema Display */
+        .schema-container {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+        
+        .schema-code {
+            font-family: 'Courier New', monospace;
+            color: #333;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+        
+        /* Feature Cards */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .feature-card h4 {
+            font-size: 1.2rem;
+            color: var(--coffee);
+            margin-bottom: 0.75rem;
+        }
+        
+        .feature-card p {
+            color: #555;
+            line-height: 1.5;
+        }
+        
+        /* Legal Section */
+        .legal-section {
+            background: #f0f4f8;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border-left: 4px solid var(--roblox-blue);
+        }
+        
+        .legal-section h3 {
+            color: var(--space-cadet);
+        }
+        
+        .legal-list {
+            list-style-type: none;
+            margin: 1rem 0;
+        }
+        
+        .legal-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .legal-list li:last-child {
+            border-bottom: none;
+        }
+        
+        /* Game Elements */
+        .game-map {
+            background: #e9f5ff;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .game-map img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .college-tier {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .college-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            width: calc(33.333% - 1rem);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .college-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .college-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .college-card .difficulty {
+            position: absolute;
+            top: 0;
+            right: 0;
+            padding: 0.25rem 0.5rem;
+            font-size: 0.8rem;
+            color: white;
+            border-bottom-left-radius: 8px;
+        }
+        
+        .easy {
+            background: #4CAF50;
+        }
+        
+        .medium {
+            background: #FF9800;
+        }
+        
+        .hard {
+            background: #F44336;
+        }
+        
+        .points-system {
+            background: #f0f8ff;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .activity-list {
+            list-style-type: none;
+            margin: 1rem 0;
+        }
+        
+        .activity-list li {
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.5rem;
+            background: white;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .activity-list .points {
+            background: var(--roblox-blue);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--space-cadet);
+            color: white;
+            padding: 2rem;
+            margin-top: 3rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">🎓 CollegeCircle</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="resources.html" class="active">Game Concept</a>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <h1>CollegeCircle: The College Adventure</h1>
+        <p>A Roblox game where players navigate through college campuses, earn points through academic activities, and compete to get into prestigious universities</p>
+    </header>
+
+    <div class="container">
+        <div class="quick-nav">
+            <h3>Quick Navigation</h3>
+            <ul>
+                <li><a href="#game-concept">Game Concept</a></li>
+                <li><a href="#college-map">College Map</a></li>
+                <li><a href="#point-system">Point System</a></li>
+                <li><a href="#features">Game Features</a></li>
+                <li><a href="#tech-notes">Tech Notes</a></li>
+            </ul>
+        </div>
+
+        <section id="game-concept" class="resource-section">
+            <h2>Game Concept Overview</h2>
+            <p>CollegeCircle is an educational Roblox game that simulates the college application and attendance experience. Players start at a central hub and work to gain admission to increasingly prestigious colleges by earning points through academic activities.</p>
+            
+            <div class="resource-card">
+                <h4>Core Gameplay Loop</h4>
+                <p>1. Complete academic activities (SAT study, forum posts, classes) to earn points</p>
+                <p>2. Use points to apply to colleges of varying prestige levels</p>
+                <p>3. Gain admission based on point totals and complete college-specific challenges</p>
+                <p>4. Unlock new areas, activities, and cosmetic rewards as you progress</p>
+                <p>5. Compete with friends to get into the most prestigious universities</p>
+            </div>
+        </section>
+
+        <section id="college-map" class="resource-section">
+            <h2>College Campus Map</h2>
+            <p>The game features multiple college campuses of varying prestige levels, both in America and overseas. The more prestigious the college, the more points needed for admission.</p>
+            
+            <div class="game-map">
+                <h3>Campus World Map</h3>
+                <p>Players navigate between different college campuses through a central hub area. Each campus has unique architecture, NPCs, and challenges.</p>
+            </div>
+            
+            <h3>College Tiers</h3>
+            <div class="college-tier">
+                <div class="college-card">
+                    <span class="difficulty easy">Easy</span>
+                    <h4>Community Colleges</h4>
+                    <p>Entry-level campuses requiring minimal points (500-1000)</p>
+                    <p>Perfect starting point for new players</p>
+                </div>
+                
+                <div class="college-card">
+                    <span class="difficulty medium">Medium</span>
+                    <h4>State Universities</h4>
+                    <p>Mid-tier campuses requiring moderate points (2000-5000)</p>
+                    <p>Offer specialized programs and activities</p>
+                </div>
+                
+                <div class="college-card">
+                    <span class="difficulty hard">Hard</span>
+                    <h4>Ivy League</h4>
+                    <p>Elite campuses requiring significant points (10,000+)</p>
+                    <p>Exclusive rewards and prestigious titles</p>
+                </div>
+            </div>
+            
+            <div class="college-tier">
+                <div class="college-card">
+                    <span class="difficulty medium">Medium</span>
+                    <h4>European Universities</h4>
+                    <p>International campuses with unique architecture</p>
+                    <p>Special academic challenges and cultural activities</p>
+                </div>
+                
+                <div class="college-card">
+                    <span class="difficulty hard">Hard</span>
+                    <h4>Asian Elite Schools</h4>
+                    <p>Highly competitive campuses with rigorous requirements</p>
+                    <p>Specialized STEM and technology programs</p>
+                </div>
+                
+                <div class="college-card">
+                    <span class="difficulty hard">Hard</span>
+                    <h4>Secret Campus</h4>
+                    <p>Hidden ultra-prestigious campus unlocked by special achievements</p>
+                    <p>Exclusive cosmetics and game-changing abilities</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="point-system" class="resource-section">
+            <h2>Point System & Activities</h2>
+            <p>Players earn points through various academic activities that simulate real college preparation:</p>
+            
+            <div class="points-system">
+                <h3>Academic Activities</h3>
+                <ul class="activity-list">
+                    <li>
+                        <span>Complete SAT practice questions</span>
+                        <span class="points">+10 points each</span>
+                    </li>
+                    <li>
+                        <span>Take full SAT practice test</span>
+                        <span class="points">+500 points</span>
+                    </li>
+                    <li>
+                        <span>Post helpful content on forums</span>
+                        <span class="points">+25 points</span>
+                    </li>
+                    <li>
+                        <span>Attend virtual lectures</span>
+                        <span class="points">+100 points</span>
+                    </li>
+                    <li>
+                        <span>Complete essay writing challenges</span>
+                        <span class="points">+200 points</span>
+                    </li>
+                    <li>
+                        <span>Help other players with tutoring</span>
+                        <span class="points">+50 points</span>
+                    </li>
+                </ul>
+                
+                <h3>Premium Features</h3>
+                <ul class="activity-list">
+                    <li>
+                        <span>Hire NPC tutors (Robux purchase)</span>
+                        <span class="points">2x point multiplier</span>
+                    </li>
+                    <li>
+                        <span>Premium study materials</span>
+                        <span class="points">+1000 points</span>
+                    </li>
+                    <li>
+                        <span>VIP campus tours</span>
+                        <span class="points">Early campus access</span>
+                    </li>
+                    <li>
+                        <span>Exclusive dormitory items</span>
+                        <span class="points">Cosmetic rewards</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="features" class="resource-section">
+            <h2>Key Game Features</h2>
+            <p>CollegeCircle offers these engaging gameplay elements:</p>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>Interactive Campus Exploration</h4>
+                    <p>Fully walkable 3D campuses with buildings, classrooms, and hidden secrets to discover.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>Admissions Office</h4>
+                    <p>Central hub where players can check their point totals and apply to colleges when they meet requirements.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>Study Hall</h4>
+                    <p>Area where players can complete SAT practice questions, take tests, and earn points through academic activities.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>Student Forums</h4>
+                    <p>In-game message boards where players can post helpful tips, ask questions, and earn points for quality contributions.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>Dormitory Customization</h4>
+                    <p>Players can customize their dorm rooms with furniture, decorations, and academic achievements.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>Multiplayer Events</h4>
+                    <p>Regular academic competitions, college fairs, and special events where players can earn bonus points.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>Leaderboards</h4>
+                    <p>Competitive rankings showing top students at each college and overall point leaders.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>Achievement System</h4>
+                    <p>Badges and rewards for completing academic milestones and college-specific challenges.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>Social Clubs</h4>
+                    <p>Join academic clubs, sports teams, and social groups to earn additional points and exclusive rewards.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>Parent Dashboard</h4>
+                    <p>Optional feature allowing parents to monitor educational progress and approve in-game purchases.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tech-notes" class="resource-section">
+            <h2>Roblox Development Notes</h2>
+            <p>Technical implementation details for the CollegeCircle game:</p>
+            
+            <div class="resource-card">
+                <h4>Development Platform</h4>
+                <p>Built in Roblox Studio using Lua scripting with modular code organization.</p>
+            </div>
+            
+            <div class="resource-card">
+                <h4>Player Data Storage</h4>
+                <p>Use DataStoreService to save player points, college admission status, and customization choices.</p>
+            </div>
+            
+            <div class="resource-card">
+                <h4>Campus Design</h4>
+                <p>Each campus will be a separate place connected via teleportation system to maintain performance.</p>
+            </div>
+            
+            <div class="resource-card">
+                <h4>Point System Implementation</h4>
+                <p>Server-side validation for all point transactions to prevent exploits, with regular data backups.</p>
+            </div>
+            
+            <div class="resource-card">
+                <h4>Forum Moderation</h4>
+                <p>Implement TextService:FilterStringAsync for all user-generated content with additional human moderation.</p>
+            </div>
+            
+            <div class="resource-card">
+                <h4>Monetization</h4>
+                <p>Developer Products for tutors and study materials, Game Passes for VIP access and cosmetic items.</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 CollegeCircle - A Roblox Educational Experience</p>
+        <p>All college data sourced from official, publicly available information.</p>
+    </footer>
+</body>
+</html>
+
+        /* Navigation */
+        nav {
+            background: var(--space-cadet);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--tan);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--tan);
+        }
+
+        /* Header Section */
+        .page-header {
+            background: linear-gradient(135deg, var(--space-cadet) 0%, var(--slate-gray) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--tan);
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Quick Navigation */
+        .quick-nav {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .quick-nav ul {
+            list-style-type: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .quick-nav li a {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--light-bg);
+            border-radius: 6px;
+            color: var(--space-cadet);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .quick-nav li a:hover {
+            background: var(--tan);
+            color: var(--space-cadet);
+            transform: translateY(-2px);
+        }
+        
+        /* Resource Cards */
+        .resource-section {
+            margin-bottom: 3rem;
+        }
+        
+        .resource-section h2 {
+            font-size: 1.8rem;
+            color: var(--space-cadet);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--tan);
+        }
+        
+        .resource-section h3 {
+            font-size: 1.4rem;
+            color: var(--slate-gray);
+            margin: 1.5rem 0 0.75rem;
+        }
+        
+        .resource-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .resource-card h4 {
+            font-size: 1.2rem;
+            color: var(--coffee);
+            margin-bottom: 0.5rem;
+        }
+        
+        .resource-card p {
+            color: #555;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        
+        .resource-link {
+            display: inline-block;
+            color: var(--space-cadet);
+            font-weight: 500;
+            text-decoration: none;
+            padding: 0.3rem 0;
+            border-bottom: 2px solid var(--tan);
+            transition: color 0.2s;
+        }
+        
+        .resource-link:hover {
+            color: var(--coffee);
+        }
+        
+        /* Schema Display */
+        .schema-container {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+        
+        .schema-code {
+            font-family: 'Courier New', monospace;
+            color: #333;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+        
+        /* Feature Cards */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .feature-card h4 {
+            font-size: 1.2rem;
+            color: var(--coffee);
+            margin-bottom: 0.75rem;
+        }
+        
+        .feature-card p {
+            color: #555;
+            line-height: 1.5;
+        }
+        
+        /* Legal Section */
+        .legal-section {
+            background: #f0f4f8;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border-left: 4px solid var(--roblox-blue);
+        }
+        
+        .legal-section h3 {
+            color: var(--space-cadet);
+        }
+        
+        .legal-list {
+            list-style-type: none;
+            margin: 1rem 0;
+        }
+        
+        .legal-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .legal-list li:last-child {
+            border-bottom: none;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--space-cadet);
+            color: white;
+            padding: 2rem;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .quick-nav h3 {
+            color: var(--space-cadet);
+            margin-bottom: 1rem;
+        }
+
+        .quick-nav-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .quick-nav-btn {
+            padding: 0.5rem 1rem;
+            background: var(--light-bg);
+            border: 2px solid var(--tan);
+            border-radius: 20px;
+            color: var(--space-cadet);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .quick-nav-btn:hover {
+            background: var(--tan);
+            color: white;
+        }
+
+        /* Resource Category Section */
+        .resource-category {
+            margin-bottom: 3rem;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--tan);
+        }
+
+        .category-header .spacer {
+            flex: 1;
+        }
+
+        .discuss-link {
+            color: var(--caput-mortuum);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .category-icon {
+            font-size: 2rem;
+        }
+
+        .category-header h2 {
+            color: var(--space-cadet);
+            font-size: 1.8rem;
+        }
+
+        /* Resource Cards Grid */
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .resource-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border-left: 4px solid var(--tan);
+        }
+
+        .resource-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+
+        .resource-card h3 {
+            color: var(--space-cadet);
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .resource-card p {
+            color: var(--slate-gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .resource-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--caput-mortuum);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: gap 0.3s;
+        }
+
+        .resource-link:hover {
+            gap: 0.75rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--coffee);
+            color: white;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        .badge.official {
+            background: var(--caput-mortuum);
+        }
+
+        .badge.free {
+            background: #28a745;
+        }
+
+        /* Featured Resource Banner */
+        .featured-banner {
+            background: linear-gradient(135deg, var(--coffee) 0%, var(--caput-mortuum) 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .featured-banner h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .featured-banner p {
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .featured-link {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: white;
+            color: var(--caput-mortuum);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .featured-link:hover {
+            transform: scale(1.05);
+        }
+
+        /* Search Bar */
+        .resource-search {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .resource-search input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .resource-search input:focus {
+            outline: none;
+            border-color: var(--tan);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .resource-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-nav-links {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">🎓 CollegeCircle</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="resources.html" class="active">Resources</a>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <h1>CollegeCircle Resources Hub</h1>
+        <p>Authoritative data sources and development guidelines for the CollegeCircle Roblox game</p>
+    </header>
+
+    <div class="container">
+        <div class="quick-nav">
+            <h3>Quick Navigation</h3>
+            <ul>
+                <li><a href="#data-sources">Data Sources</a></li>
+                <li><a href="#schemas">Data Schemas</a></li>
+                <li><a href="#features">Product Features</a></li>
+                <li><a href="#tech-notes">Tech Notes</a></li>
+                <li><a href="#legal">Legal Guidelines</a></li>
+            </ul>
+        </div>
+
+        <section id="data-sources" class="resource-section">
+            <h2>Authoritative Data Sources</h2>
+            <p>Use these sources for accurate college information and free preparation content. Always link back to official sites and provide proper attribution.</p>
+            
+            <h3>Official College Stats & Institutional Data</h3>
+            <div class="resource-card">
+                <h4>NCES College Navigator</h4>
+                <p>The official source for comprehensive college statistics and institutional data from the National Center for Education Statistics.</p>
+                <span class="resource-link">nces.ed.gov/collegenavigator</span>
+            </div>
+            
+            <div class="resource-card">
+                <h4>IPEDS (Federal Institutional Data)</h4>
+                <p>Integrated Postsecondary Education Data System provides detailed institutional data for all colleges and universities.</p>
+                <span class="resource-link">nces.ed.gov/ipeds</span>
+            </div>
+            
+            <div class="resource-card">
+                <h4>U.S. Department of Education — College Scorecard</h4>
+                <p>Official government tool for comparing colleges based on cost, graduation rate, and post-graduation earnings.</p>
+                <span class="resource-link">collegescorecard.ed.gov</span>
+            </div>
+            
+            <h3>Admissions & School Pages</h3>
+            <div class="resource-card">
+                <h4>Official College Websites</h4>
+                <p>Always link to official college admissions pages for contact information, majors, and application deadlines.</p>
+                <p>Example format: <span class="resource-link">[college-name].edu/admissions</span></p>
+            </div>
+            
+            <h3>Standardized Test Prep Resources</h3>
+            <div class="resource-card">
+                <h4>College Board (Official SAT)</h4>
+                <p>Official source for SAT registration, practice tests, and score reporting.</p>
+                <span class="resource-link">collegeboard.org</span>
+            </div>
+            
+            <div class="resource-card">
+                <h4>Khan Academy SAT Practice</h4>
+                <p>Free, official SAT practice partner with personalized study plans and full-length practice tests.</p>
+                <span class="resource-link">khanacademy.org/test-prep/sat</span>
+            </div>
+            
+            <div class="resource-card">
+                <h4>ACT.org (Official ACT)</h4>
+                <p>Official source for ACT registration, practice materials, and score reporting.</p>
+                <span class="resource-link">act.org</span>
+            </div>
+            
+            <div class="resource-card">
+                <h4>ACT Academy</h4>
+                <p>Free learning resources and practice tests for the ACT exam.</p>
+                <span class="resource-link">academy.act.org</span>
+            </div>
+            
+            <h3>Transparency & Rankings</h3>
+            <div class="resource-card">
+                <h4>U.S. News Rankings</h4>
+                <p>Use for inspiration only; commercial license may apply. Always attribute when referencing.</p>
+                <span class="resource-link">usnews.com</span>
+            </div>
+            
+            <div class="resource-card">
+                <h4>Common Data Set (CDS)</h4>
+                <p>Standardized information published by colleges about admissions, enrollment, and more.</p>
+                <p>Search: "<span class="resource-link">[college name] Common Data Set</span>"</p>
+            </div>
+            
+            <h3>Alumni & Networking</h3>
+            <div class="resource-card">
+                <h4>LinkedIn College Pages</h4>
+                <p>Use public alumni profiles for networking and career outcome information. Do not scrape data.</p>
+                <span class="resource-link">linkedin.com/school/[school]/people</span>
+            </div>
+            
+            <div class="resource-card">
+                <h4>Official Alumni Directories</h4>
+                <p>Many colleges maintain official alumni directories that can be accessed with permission.</p>
+                <p>Search: "<span class="resource-link">[school] alumni directory</span>"</p>
+            </div>
+            
+            <h3>Legal & Privacy Guidance</h3>
+            <div class="resource-card">
+                <h4>COPPA Overview</h4>
+                <p>Important guidelines for products directed at children under 13.</p>
+                <span class="resource-link">ftc.gov (search COPPA)</span>
+            </div>
+            
+            <div class="resource-card">
+                <h4>Roblox Community Standards & Developer Hub</h4>
+                <p>Guidelines for chat filters, allowed content, and monetization rules on the Roblox platform.</p>
+                <span class="resource-link">developer.roblox.com</span> and <span class="resource-link">roblox.com/about/rules</span>
+            </div>
+        <section id="schemas" class="resource-section">
+            <h2>Data Schemas</h2>
+            <p>Below are the recommended JSON-style models for core objects in the CollegeCircle application. These schemas provide a structured approach to storing and managing college-related data.</p>
+            
+            <h3>College Record</h3>
+            <div class="schema-container">
+                <pre class="schema-code">{
+  "college_id": "string",
+  "name": "string",
+  "type": "public|private|community",
+  "location": {"city":"", "state":"", "country":""},
+  "acceptance_rate": 0.0,
+  "average_SAT": {"25":0,"75":0,"median":0},
+  "average_ACT": {"25":0,"75":0,"median":0},
+  "tuition_in_state": 0,
+  "tuition_out_of_state": 0,
+  "majors": ["string"],
+  "admissions_contact": {"office_email":"", "phone":"", "apply_url":""},
+  "website": "",
+  "short_description": "",
+  "logo_url": ""
+}</pre>
+            </div>
+            
+            <h3>Admissions Officer</h3>
+            <p>Only include publicly available information:</p>
+            <div class="schema-container">
+                <pre class="schema-code">{
+  "name": "string",
+  "role": "Regional Recruiter|Director|Officer",
+  "institution": "college_id",
+  "public_profile_url": "",
+  "bio": "short public bio only",
+  "events": [{"date":"YYYY-MM-DD","url":""}]
+}</pre>
+            </div>
+            
+            <h3>Recent Acceptee</h3>
+            <p>User-submitted data that must be stored with explicit consent:</p>
+            <div class="schema-container">
+                <pre class="schema-code">{
+  "user_id": "roblox_user_id",
+  "display_name": "string",
+  "school_applied_to": "college_id",
+  "decision": "accepted|waitlisted|rejected",
+  "term": "Fall 2026",
+  "optional_bio": "user-provided",
+  "consent_timestamp": "ISO date"
+}</pre>
+            </div>
+            
+            <h3>SAT/ACT Prep Module</h3>
+            <div class="schema-container">
+                <pre class="schema-code">{
+  "module_id": "string",
+  "title": "Algebra fundamentals",
+  "type": "lesson|practice|timed_test",
+  "difficulty": "easy|medium|hard",
+  "content": { "text_blocks":[], "questions":[{"q":"", "choices":[], "answer":""}] },
+  "external_resources": ["url to practice test or video"]
+}</pre>
+            </div>
+        </section>
+
+        <section id="features" class="resource-section">
+            <h2>Key Product Features & UX Ideas</h2>
+            <p>Prioritize these impactful features for the CollegeCircle Roblox game:</p>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>Interactive Campus Hubs</h4>
+                    <p>Walkable mini-campus for each college with clickable hotspots showing stats and short video/audio blurbs.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>Admissions Office Kiosk</h4>
+                    <p>Shows official admissions contact info, deadlines, and FAQs. Include a "Request Info" flow that sends templated emails via the user's parent/guardian outside Roblox.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>Verified Alumni Interviews</h4>
+                    <p>Short, consented clips or chat logs from alumni (must have explicit permission). Use official alumni pages to recruit contributors.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>Recent Acceptees Wall</h4>
+                    <p>User-submitted success stories with verification/consent; build moderation & verification flow.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>SAT/ACT Micro-lessons</h4>
+                    <p>Short lessons + practice questions, with timed test mode. Link to Khan Academy and College Board for full practice tests.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>Application Simulator</h4>
+                    <p>Practice filling mock Common App sections, get AI-generated feedback (careful with data retention).</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>Events Calendar & Virtual Fairs</h4>
+                    <p>List official college webinars, virtual visits (only link to official event pages).</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>Mentor Chat / Office Hours</h4>
+                    <p>Scheduled group sessions with volunteer alumni/admissions (must sign written consent; do not impersonate officials).</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>Progress Tracking & Badges</h4>
+                    <p>Gamify prep: mastery badges for practice tests, essay drafts, interview sims.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>Parental/Guardian Dashboard</h4>
+                    <p>For minors, let guardians monitor progress and approve any data sharing.</p>
+                </div>
+            </div>
+        <section id="tech-notes" class="resource-section">
+            <h2>Roblox-Specific Tech Notes & Best Practices</h2>
+            <p>Follow these technical guidelines when developing the CollegeCircle game on Roblox:</p>
+            
+            <div class="resource-card">
+                <h4>Development Platform</h4>
+                <p>Use Roblox Studio with Lua programming language. Organize code with modules for data and UI components.</p>
+            </div>
+            
+            <div class="resource-card">
+                <h4>Persistent Data</h4>
+                <p>Use DataStoreService for user progression and MessagingService for cross-server events. Respect DataStore limits and avoid storing sensitive PII.</p>
+            </div>
+            
+            <div class="resource-card">
+                <h4>Chat & Content Filtering</h4>
+                <p>ALWAYS use Roblox's text filtering APIs for user-generated content (TextService: FilterStringAsync).</p>
+            </div>
+            
+            <div class="resource-card">
+                <h4>Moderation</h4>
+                <p>Build an admin review flow for all user-submitted profiles and stories before publishing.</p>
+            </div>
+            
+            <div class="resource-card">
+                <h4>Monetization</h4>
+                <p>Use Game Passes / Developer Products for optional premium features (practice exams review, 1:1 mock interview tokens). Follow Roblox monetization policy.</p>
+            </div>
+            
+            <div class="resource-card">
+                <h4>Performance</h4>
+                <p>Keep campus maps lightweight; stream in content when needed (use ContentProvider:PreloadAsync carefully).</p>
+            </div>
+            
+            <div class="resource-card">
+                <h4>Cross-platform</h4>
+                <p>Test on mobile/PC/console; GUIs scale differently across devices.</p>
+            </div>
+            
+            <div class="resource-card">
+                <h4>Third-party Links</h4>
+                <p>Roblox does not allow external clickable links in-game. Instead, show the resource name and instruct the user how to find it externally (e.g., "Search: Khan Academy SAT").</p>
+            </div>
+        </section>
+
+        <section id="legal" class="resource-section">
+            <h2>Legal, Privacy & Ethical Guidelines</h2>
+            <p>Adhere to these important legal and ethical requirements:</p>
+            
+            <div class="legal-section">
+                <h3>COPPA Compliance</h3>
+                <ul class="legal-list">
+                    <li>Roblox has many users under 13. Minimize data collection.</li>
+                    <li>Disable public profiles for minors.</li>
+                    <li>Require parental consent before collecting any personal information.</li>
+                    <li>Do not ask for birthdate unless necessary; if you do, handle per COPPA rules.</li>
+                </ul>
+            </div>
+            
+            <div class="legal-section">
+                <h3>FERPA / Student Records</h3>
+                <ul class="legal-list">
+                    <li>Do not publish any private student information.</li>
+                    <li>Only use publicly available information about colleges and admissions.</li>
+                    <li>Get explicit consent for any user-submitted success stories.</li>
+                </ul>
+            </div>
+            
+            <div class="legal-section">
+                <h3>Data Privacy</h3>
+                <ul class="legal-list">
+                    <li>Implement a clear privacy policy accessible within the game.</li>
+                    <li>Only collect information necessary for the game's functionality.</li>
+                    <li>Provide options to delete user data upon request.</li>
+                    <li>For minors, implement parental controls and consent mechanisms.</li>
+                </ul>
+            </div>
+            
+            <div class="legal-section">
+                <h3>Content Guidelines</h3>
+                <ul class="legal-list">
+                    <li>Follow Roblox Community Standards for all content.</li>
+                    <li>Implement robust moderation for user-generated content.</li>
+                    <li>Ensure all educational content is accurate and properly sourced.</li>
+                    <li>Attribute information to original sources when appropriate.</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 CollegeCircle - A Roblox Educational Experience</p>
+        <p>All college data sourced from official, publicly available information.</p>
+    </footer>
+</body>
+</html>
+        
+            
+            
+            
+    </nav>
+
+    <!-- Header Section -->
+    <div class="page-header">
+        <h1>📚 Resource Hub</h1>
+        <p>Trusted, verified resources from official organizations to help you navigate your college journey</p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Quick Navigation -->
+        <div class="quick-nav">
+            <h3>Quick Jump to:</h3>
+            <div class="quick-nav-links">
+                <a href="#admissions" class="quick-nav-btn">🏫 Admissions</a>
+                <a href="#essays" class="quick-nav-btn">✍️ Essays</a>
+                <a href="#guidance" class="quick-nav-btn">📚 Guidance</a>
+                <a href="#financial" class="quick-nav-btn">💸 Financial Aid</a>
+                <a href="#community" class="quick-nav-btn">🎤 Communities</a>
+                <a href="#data" class="quick-nav-btn">📊 Data & Research</a>
+            </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="resource-search">
+            <input type="text" placeholder="🔍 Search resources by keyword, school, or topic...">
+        </div>
+
+        <!-- Featured Resource -->
+        <div class="featured-banner">
+            <h3>🌟 Featured: NACAC Official Admissions Guide</h3>
+            <p>The most comprehensive, trusted guide to the college admission process from the National Association for College Admission Counseling</p>
+            <a href="https://www.nacacnet.org/nacacs-guide-to-the-college-admission-process/" target="_blank" class="featured-link">View Official Guide →</a>
+        </div>
+
+        <!-- Official Admissions Organizations -->
+        <div id="admissions" class="resource-category">
+            <div class="category-header">
+                <span class="category-icon">🏫</span>
+                <h2>Official Admissions Organizations</h2>
+                <span class="spacer"></span>
+                <a href="index.html#forums" class="discuss-link">Discuss in Forums →</a>
+            </div>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <h3>NACAC Resources Library<span class="badge official">OFFICIAL</span></h3>
+                    <p>Counselor and student resources covering applications, essays, timelines, and best practices.</p>
+                    <a href="https://www.nacacnet.org/resources/" target="_blank" class="resource-link">
+                        Explore Resources →
+                    </a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>Common App Student Resources<span class="badge official">OFFICIAL</span></h3>
+                    <p>Guides for filling out Common App with deadlines, FAQs, and step-by-step help.</p>
+                    <a href="https://www.commonapp.org/apply/first-time-students" target="_blank" class="resource-link">
+                        Get Started →
+                    </a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>Coalition for College Planning Tools<span class="badge official">OFFICIAL</span></h3>
+                    <p>Timeline and planning tools to organize applications and stay on track.</p>
+                    <a href="https://www.coalitionforcollegeaccess.org/students" target="_blank" class="resource-link">
+                        Plan Your Journey →
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Essays & Applications -->
+        <div id="essays" class="resource-category">
+            <div class="category-header">
+                <span class="category-icon">✍️</span>
+                <h2>Essays & Applications</h2>
+                <span class="spacer"></span>
+                <a href="index.html#forums" class="discuss-link">Discuss in Forums →</a>
+            </div>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <h3>College Essay Guy<span class="badge free">FREE</span></h3>
+                    <p>Essay brainstorming exercises, structure guides, and sample essays.</p>
+                    <a href="https://www.collegeessayguy.com/college-admissions" target="_blank" class="resource-link">
+                        Start Writing →
+                    </a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>College Board BigFuture: Essays<span class="badge official">OFFICIAL</span></h3>
+                    <p>Essay tips from the official College Board resource hub.</p>
+                    <a href="https://bigfuture.collegeboard.org/get-in/essays" target="_blank" class="resource-link">
+                        Read Tips →
+                    </a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>Johns Hopkins - Essays That Worked</h3>
+                    <p>Real, accepted essays plus commentary from admissions on why they worked.</p>
+                    <a href="https://apply.jhu.edu/application-process/essays-that-worked/" target="_blank" class="resource-link">
+                        View Essays →
+                    </a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>Tufts University - Essays That Worked</h3>
+                    <p>Successful essays with admissions annotations explaining what stood out.</p>
+                    <a href="https://admissions.tufts.edu/apply/advice/essays-that-worked/" target="_blank" class="resource-link">
+                        View Essays →
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- General Admissions Guidance -->
+        <div id="guidance" class="resource-category">
+            <div class="category-header">
+                <span class="category-icon">📚</span>
+                <h2>General Admissions Guidance</h2>
+                <span class="spacer"></span>
+                <a href="index.html#forums" class="discuss-link">Discuss in Forums →</a>
+            </div>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <h3>Khan Academy College Admissions<span class="badge free">FREE</span></h3>
+                    <p>Video and text guides on essays, interviews, testing, and planning.</p>
+                    <a href="https://www.khanacademy.org/college-careers-more/college-admissions" target="_blank" class="resource-link">
+                        Watch Guides →
+                    </a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>Harvard College Admissions FAQ<span class="badge official">OFFICIAL</span></h3>
+                    <p>Transparent answers direct from Harvard's admissions office.</p>
+                    <a href="https://college.harvard.edu/admissions/admissions-faq" target="_blank" class="resource-link">
+                        Read FAQs →
+                    </a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>MIT Admissions Blogs<span class="badge official">OFFICIAL</span></h3>
+                    <p>Authentic posts by current MIT students on admissions and student life.</p>
+                    <a href="https://mitadmissions.org/blogs/" target="_blank" class="resource-link">
+                        Read Blogs →
+                    </a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>UC System Application Guide<span class="badge official">OFFICIAL</span></h3>
+                    <p>Transparent UC application guide, PIQs, and requirements.</p>
+                    <a href="https://admission.universityofcalifornia.edu/admission-requirements/" target="_blank" class="resource-link">
+                        Learn More →
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Financial Aid & Scholarships -->
+        <div id="financial" class="resource-category">
+            <div class="category-header">
+                <span class="category-icon">💸</span>
+                <h2>Financial Aid & Scholarships</h2>
+                <span class="spacer"></span>
+                <a href="index.html#forums" class="discuss-link">Discuss in Forums →</a>
+            </div>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <h3>Federal Student Aid (FAFSA)<span class="badge official">OFFICIAL</span></h3>
+                    <p>U.S. government site for FAFSA, grants, loans, and aid eligibility.</p>
+                    <a href="https://studentaid.gov/" target="_blank" class="resource-link">
+                        Apply for Aid →
+                    </a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>College Board BigFuture Scholarships<span class="badge free">FREE</span></h3>
+                    <p>Scholarship search tool matching thousands of opportunities to your profile.</p>
+                    <a href="https://bigfuture.collegeboard.org/pay-for-college/scholarship-search" target="_blank" class="resource-link">
+                        Search Scholarships →
+                    </a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>Fastweb Scholarship Database<span class="badge free">FREE</span></h3>
+                    <p>Large, trusted free scholarship database with personalized matching.</p>
+                    <a href="https://www.fastweb.com/" target="_blank" class="resource-link">
+                        Find Scholarships →
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student & Alumni Communities -->
+        <div id="community" class="resource-category">
+            <div class="category-header">
+                <span class="category-icon">🎤</span>
+                <h2>Student & Alumni Communities</h2>
+                <span class="spacer"></span>
+                <a href="index.html#forums" class="discuss-link">Discuss in Forums →</a>
+            </div>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <h3>College Confidential Forums</h3>
+                    <p>Large community with essay sharing, results, discussions, and peer advice.</p>
+                    <a href="https://www.collegeconfidential.com/" target="_blank" class="resource-link">
+                        Join Community →
+                    </a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>Reddit - r/ApplyingToCollege</h3>
+                    <p>Peer-driven Q&A with essay reviews, application advice, and decision reactions.</p>
+                    <a href="https://www.reddit.com/r/ApplyingToCollege/" target="_blank" class="resource-link">
+                        Browse Subreddit →
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data & Transparency -->
+        <div id="data" class="resource-category">
+            <div class="category-header">
+                <span class="category-icon">📊</span>
+                <h2>Data & Research</h2>
+                <span class="spacer"></span>
+                <a href="index.html#forums" class="discuss-link">Discuss in Forums →</a>
+            </div>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <h3>IPEDS - National Education Statistics<span class="badge official">OFFICIAL</span></h3>
+                    <p>Official data on every U.S. college: enrollment, demographics, and outcomes.</p>
+                    <a href="https://nces.ed.gov/ipeds/" target="_blank" class="resource-link">
+                        View Data →
+                    </a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>Common Data Set Initiative<span class="badge official">OFFICIAL</span></h3>
+                    <p>Standardized college data on admissions stats, test scores, and class profiles.</p>
+                    <a href="https://commondataset.org/" target="_blank" class="resource-link">
+                        Access Data Sets →
+                    </a>
+                </div>
+
+                <div class="resource-card">
+                    <h3>College Scorecard<span class="badge official">OFFICIAL</span></h3>
+                    <p>Government tool showing costs, grad rates, debt, and post-grad earnings.</p>
+                    <a href="https://collegescorecard.ed.gov/" target="_blank" class="resource-link">
+                        Compare Schools →
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom CTA -->
+        <div class="featured-banner" style="margin-top: 3rem;">
+            <h3>💡 Have a resource to recommend?</h3>
+            <p>Help us build the most comprehensive college admissions resource hub. Suggest verified, free resources from trusted organizations.</p>
+            <a href="index.html#forums" class="featured-link">Suggest a Resource →</a>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scroll for quick nav
+        document.querySelectorAll('.quick-nav-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(btn.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Simple search filter (can be enhanced)
+        const searchInput = document.querySelector('.resource-search input');
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.resource-card');
+            
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

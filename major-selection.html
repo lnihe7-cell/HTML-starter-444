@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎓 Major Selection - University of Roblox</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .selection-options {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .option-card {
+            flex: 1;
+            min-width: 250px;
+            background: white;
+            color: #333;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .option-card:hover {
+            transform: translateY(-10px);
+            border-color: #d4af37;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .option-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .option-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .option-desc {
+            color: #666;
+        }
+
+        .majors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .major-card {
+            background: white;
+            color: #333;
+            border-radius: 15px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+            position: relative;
+        }
+
+        .major-card.locked {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .major-card:not(.locked):hover {
+            transform: translateY(-5px);
+            border-color: #667eea;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .major-card.selected {
+            border-color: #4CAF50;
+            background: #e8f5e9;
+        }
+
+        .major-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .major-icon {
+            font-size: 2.5rem;
+        }
+
+        .difficulty-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .difficulty-easy { background: #4CAF50; }
+        .difficulty-medium { background: #ff9800; }
+        .difficulty-hard { background: #f44336; }
+        .difficulty-elite { background: #9C27B0; }
+
+        .major-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #1a1a2e;
+        }
+
+        .major-desc {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .requirements {
+            background: #f5f5f5;
+            padding: 0.8rem;
+            border-radius: 8px;
+            margin-bottom: 0.8rem;
+        }
+
+        .req-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.3rem;
+            font-size: 0.85rem;
+        }
+
+        .ap-list {
+            display: flex;
+            gap: 0.3rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+
+        .ap-tag {
+            background: #667eea;
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 10px;
+            font-size: 0.7rem;
+        }
+
+        .lock-icon {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.5rem;
+        }
+
+        .selection-panel {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            color: #333;
+            padding: 1.5rem;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+            transform: translateY(100%);
+            transition: transform 0.3s;
+            z-index: 1000;
+        }
+
+        .selection-panel.show {
+            transform: translateY(0);
+        }
+
+        .panel-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            color: #333;
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            .majors-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Choose Your Academic Path</h1>
+            <p>Select your major and minor to begin your journey at U RBLX</p>
+            <div style="margin-top: 1rem; padding: 1rem; background: rgba(255,255,255,0.2); border-radius: 10px;">
+                <strong>Your SAT Score: <span id="sat-score">-</span></strong><br>
+                <span style="font-size: 0.9rem;">Higher scores unlock more competitive majors!</span>
+            </div>
+        </div>
+
+        <div class="selection-options">
+            <div class="option-card" onclick="showMode('choose')">
+                <div class="option-icon">🎯</div>
+                <div class="option-title">Choose Major</div>
+                <div class="option-desc">Browse and select from available majors based on your interests</div>
+            </div>
+            <div class="option-card" onclick="showMode('test')">
+                <div class="option-icon">📝</div>
+                <div class="option-title">Take Placement Test</div>
+                <div class="option-desc">Take a test to discover which major suits you best</div>
+            </div>
+        </div>
+
+        <div id="majors-container" style="display: none;">
+            <h2 style="margin: 2rem 0 1rem 0; text-align: center;">Available Majors</h2>
+            <div class="majors-grid" id="majors-grid"></div>
+        </div>
+    </div>
+
+    <div class="selection-panel" id="selection-panel">
+        <div class="panel-content">
+            <div>
+                <strong>Selected Major:</strong> <span id="selected-major">None</span><br>
+                <strong>Selected Minor:</strong> <span id="selected-minor">None</span>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn btn-secondary" onclick="confirmSelection()">✓ Confirm Selection</button>
+                <button class="btn" style="background: #f44336; color: white;" onclick="clearSelection()">✗ Clear</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="test-modal">
+        <div class="modal-content">
+            <h2 style="text-align: center; margin-bottom: 1.5rem;">🧪 Major Placement Test</h2>
+            <div id="test-content"></div>
+        </div>
+    </div>
+
+    <script>
+        const satScore = parseInt(localStorage.getItem('satScore') || '0');
+        document.getElementById('sat-score').textContent = satScore;
+
+        let selectedMajor = null;
+        let selectedMinor = null;
+        let selectingType = 'major'; // 'major' or 'minor'
+
+        const majors = [
+            {
+                id: 'engineering',
+                icon: '⚙️',
+                name: 'Engineering',
+                difficulty: 'elite',
+                minScore: 1400,
+                description: 'Design and build innovative solutions to complex problems',
+                requiredAPs: ['AP Calculus BC', 'AP Physics C', 'AP Chemistry'],
+                extracurriculars: ['Robotics Club', 'Math Team', 'Science Fair'],
+                unlockLevels: [
+                    { score: 1400, content: 'Basic Engineering Principles' },
+                    { score: 1500, content: 'Advanced Design & CAD' },
+                    { score: 1550, content: 'Research Opportunities' }
+                ]
+            },
+            {
+                id: 'medicine',
+                icon: '🏥',
+                name: 'Pre-Medicine',
+                difficulty: 'elite',
+                minScore: 1450,
+                description: 'Prepare for medical school and healthcare careers',
+                requiredAPs: ['AP Biology', 'AP Chemistry', 'AP Calculus AB'],
+                extracurriculars: ['Volunteer at Hospital', 'Health Club', 'Research'],
+                unlockLevels: [
+                    { score: 1450, content: 'Basic Medical Sciences' },
+                    { score: 1520, content: 'Clinical Exposure' },
+                    { score: 1570, content: 'Research & Publishing' }
+                ]
+            },
+            {
+                id: 'cs',
+                icon: '💻',
+                name: 'Computer Science',
+                difficulty: 'hard',
+                minScore: 1300,
+                description: 'Master programming, algorithms, and software development',
+                requiredAPs: ['AP Computer Science A', 'AP Calculus AB', 'AP Statistics'],
+                extracurriculars: ['Coding Club', 'Hackathons', 'App Development'],
+                unlockLevels: [
+                    { score: 1300, content: 'Programming Fundamentals' },
+                    { score: 1400, content: 'Data Structures & Algorithms' },
+                    { score: 1500, content: 'AI & Machine Learning' }
+                ]
+            },
+            {
+                id: 'business',
+                icon: '💼',
+                name: 'Business Administration',
+                difficulty: 'medium',
+                minScore: 1200,
+                description: 'Learn entrepreneurship, management, and finance',
+                requiredAPs: ['AP Economics', 'AP Statistics', 'AP Calculus AB'],
+                extracurriculars: ['DECA', 'Student Government', 'Investment Club'],
+                unlockLevels: [
+                    { score: 1200, content: 'Business Basics' },
+                    { score: 1350, content: 'Marketing & Finance' },
+                    { score: 1450, content: 'Entrepreneurship Track' }
+                ]
+            },
+            {
+                id: 'biology',
+                icon: '🧬',
+                name: 'Biology',
+                difficulty: 'medium',
+                minScore: 1150,
+                description: 'Study living organisms and life sciences',
+                requiredAPs: ['AP Biology', 'AP Chemistry'],
+                extracurriculars: ['Science Club', 'Lab Assistant', 'Research'],
+                unlockLevels: [
+                    { score: 1150, content: 'General Biology' },
+                    { score: 1300, content: 'Molecular Biology' },
+                    { score: 1400, content: 'Research Specialization' }
+                ]
+            },
+            {
+                id: 'psychology',
+                icon: '🧠',
+                name: 'Psychology',
+                difficulty: 'medium',
+                minScore: 1100,
+                description: 'Understand human behavior and mental processes',
+                requiredAPs: ['AP Psychology', 'AP Biology', 'AP Statistics'],
+                extracurriculars: ['Mental Health Awareness', 'Peer Counseling'],
+                unlockLevels: [
+                    { score: 1100, content: 'Intro to Psychology' },
+                    { score: 1250, content: 'Clinical Psychology' },
+                    { score: 1400, content: 'Research Methods' }
+                ]
+            },
+            {
+                id: 'english',
+                icon: '📚',
+                name: 'English Literature',
+                difficulty: 'easy',
+                minScore: 1000,
+                description: 'Analyze literature and develop writing skills',
+                requiredAPs: ['AP English Lit', 'AP English Lang'],
+                extracurriculars: ['Writing Club', 'Literary Magazine', 'Debate'],
+                unlockLevels: [
+                    { score: 1000, content: 'Literature Survey' },
+                    { score: 1200, content: 'Creative Writing' },
+                    { score: 1350, content: 'Publishing Opportunities' }
+                ]
+            },
+            {
+                id: 'history',
+                icon: '🏛️',
+                name: 'History',
+                difficulty: 'easy',
+                minScore: 1000,
+                description: 'Study past civilizations and historical events',
+                requiredAPs: ['AP US History', 'AP World History'],
+                extracurriculars: ['History Club', 'Model UN', 'Debate'],
+                unlockLevels: [
+                    { score: 1000, content: 'Historical Analysis' },
+                    { score: 1200, content: 'Research Methods' },
+                    { score: 1350, content: 'Archival Studies' }
+                ]
+            },
+            {
+                id: 'art',
+                icon: '🎨',
+                name: 'Fine Arts',
+                difficulty: 'easy',
+                minScore: 900,
+                description: 'Express creativity through visual arts',
+                requiredAPs: ['AP Art History', 'AP Studio Art'],
+                extracurriculars: ['Art Club', 'Gallery Exhibitions'],
+                unlockLevels: [
+                    { score: 900, content: 'Fundamentals of Art' },
+                    { score: 1100, content: 'Advanced Techniques' },
+                    { score: 1300, content: 'Portfolio Development' }
+                ]
+            },
+            {
+                id: 'communications',
+                icon: '📢',
+                name: 'Communications',
+                difficulty: 'easy',
+                minScore: 950,
+                description: 'Master media, journalism, and public speaking',
+                requiredAPs: ['AP English Lang'],
+                extracurriculars: ['Newspaper', 'Speech & Debate', 'Broadcasting'],
+                unlockLevels: [
+                    { score: 950, content: 'Media Basics' },
+                    { score: 1150, content: 'Digital Media' },
+                    { score: 1300, content: 'Broadcasting' }
+                ]
+            },
+            {
+                id: 'math',
+                icon: '📐',
+                name: 'Mathematics',
+                difficulty: 'hard',
+                minScore: 1350,
+                description: 'Explore pure and applied mathematics',
+                requiredAPs: ['AP Calculus BC', 'AP Statistics'],
+                extracurriculars: ['Math Team', 'Math Olympiad'],
+                unlockLevels: [
+                    { score: 1350, content: 'Advanced Calculus' },
+                    { score: 1450, content: 'Abstract Algebra' },
+                    { score: 1550, content: 'Research Mathematics' }
+                ]
+            },
+            {
+                id: 'economics',
+                icon: '📊',
+                name: 'Economics',
+                difficulty: 'medium',
+                minScore: 1200,
+                description: 'Analyze markets, policy, and economic systems',
+                requiredAPs: ['AP Macro Economics', 'AP Micro Economics', 'AP Statistics'],
+                extracurriculars: ['Economics Club', 'Investment Club'],
+                unlockLevels: [
+                    { score: 1200, content: 'Economic Theory' },
+                    { score: 1350, content: 'Econometrics' },
+                    { score: 1450, content: 'Policy Analysis' }
+                ]
+            }
+        ];
+
+        function renderMajors() {
+            const grid = document.getElementById('majors-grid');
+            grid.innerHTML = '';
+
+            majors.forEach(major => {
+                const isLocked = satScore < major.minScore;
+                const card = document.createElement('div');
+                card.className = `major-card ${isLocked ? 'locked' : ''}`;
+                
+                if (!isLocked) {
+                    card.onclick = () => selectMajorCard(major);
+                }
+
+                const apTags = major.requiredAPs.map(ap => `<span class="ap-tag">${ap}</span>`).join('');
+                
+                card.innerHTML = `
+                    ${isLocked ? '<div class="lock-icon">🔒</div>' : ''}
+                    <div class="major-header">
+                        <div class="major-icon">${major.icon}</div>
+                        <div class="difficulty-badge difficulty-${major.difficulty}">
+                            ${major.difficulty.toUpperCase()}
+                        </div>
+                    </div>
+                    <div class="major-title">${major.name}</div>
+                    <div class="major-desc">${major.description}</div>
+                    <div class="requirements">
+                        <div class="req-item">
+                            <strong>Min SAT:</strong>
+                            <span style="color: ${isLocked ? '#f44336' : '#4CAF50'}">${major.minScore}</span>
+                        </div>
+                        <div class="req-item">
+                            <strong>Your Score:</strong>
+                            <span style="color: ${satScore >= major.minScore ? '#4CAF50' : '#f44336'}">${satScore}</span>
+                        </div>
+                        <div style="margin-top: 0.5rem;">
+                            <strong style="font-size: 0.85rem;">Required APs:</strong>
+                            <div class="ap-list">${apTags}</div>
+                        </div>
+                    </div>
+                    ${!isLocked ? `<button class="btn btn-primary" style="width: 100%; padding: 0.6rem;">Select as ${selectingType === 'major' ? 'Major' : 'Minor'}</button>` : '<div style="text-align: center; color: #f44336; font-weight: bold;">🔒 Locked - Improve SAT Score</div>'}
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        function selectMajorCard(major) {
+            if (selectingType === 'major') {
+                selectedMajor = major;
+                document.getElementById('selected-major').textContent = major.name;
+                localStorage.setItem('selectedMajor', JSON.stringify(major));
+                selectingType = 'minor';
+                alert(`✓ ${major.name} selected as your Major! Now choose a Minor (optional).`);
+            } else {
+                selectedMinor = major;
+                document.getElementById('selected-minor').textContent = major.name;
+                localStorage.setItem('selectedMinor', JSON.stringify(major));
+            }
+            
+            renderMajors();
+            document.getElementById('selection-panel').classList.add('show');
+        }
+
+        function showMode(mode) {
+            if (mode === 'choose') {
+                document.getElementById('majors-container').style.display = 'block';
+                renderMajors();
+            } else {
+                // Show placement test modal
+                document.getElementById('test-modal').classList.add('show');
+                startPlacementTest();
+            }
+        }
+
+        function startPlacementTest() {
+            document.getElementById('test-content').innerHTML = `
+                <p style="margin-bottom: 1.5rem;">Answer these questions to discover your ideal major!</p>
+                <div style="margin-bottom: 1rem;">
+                    <strong>1. What interests you most?</strong><br>
+                    <select id="q1" class="test-select" style="width: 100%; padding: 0.5rem; margin-top: 0.5rem;">
+                        <option value="">Choose...</option>
+                        <option value="stem">Science & Technology</option>
+                        <option value="business">Business & Economics</option>
+                        <option value="humanities">Literature & History</option>
+                        <option value="creative">Arts & Communications</option>
+                        <option value="health">Health & Medicine</option>
+                    </select>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <strong>2. What's your strongest skill?</strong><br>
+                    <select id="q2" class="test-select" style="width: 100%; padding: 0.5rem; margin-top: 0.5rem;">
+                        <option value="">Choose...</option>
+                        <option value="math">Mathematics</option>
+                        <option value="writing">Writing</option>
+                        <option value="problem-solving">Problem Solving</option>
+                        <option value="creativity">Creativity</option>
+                        <option value="leadership">Leadership</option>
+                    </select>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <strong>3. Preferred career path?</strong><br>
+                    <select id="q3" class="test-select" style="width: 100%; padding: 0.5rem; margin-top: 0.5rem;">
+                        <option value="">Choose...</option>
+                        <option value="tech">Technology Industry</option>
+                        <option value="healthcare">Healthcare</option>
+                        <option value="business">Business/Finance</option>
+                        <option value="education">Education/Research</option>
+                        <option value="media">Media/Arts</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" onclick="submitPlacementTest()">Get Recommendation</button>
+                <button class="btn" style="width: 100%; margin-top: 0.5rem; background: #f44336; color: white;" onclick="document.getElementById('test-modal').classList.remove('show')">Cancel</button>
+            `;
+        }
+
+        function submitPlacementTest() {
+            const q1 = document.getElementById('q1').value;
+            const q2 = document.getElementById('q2').value;
+            const q3 = document.getElementById('q3').value;
+
+            if (!q1 || !q2 || !q3) {
+                alert('Please answer all questions!');
+                return;
+            }
+
+            let recommendedMajor = null;
+
+            // Simple recommendation logic
+            if (q1 === 'stem' || q2 === 'math' || q3 === 'tech') {
+                recommendedMajor = majors.find(m => m.id === 'cs' && satScore >= m.minScore) || majors.find(m => m.id === 'math' && satScore >= m.minScore);
+            } else if (q1 === 'health' || q3 === 'healthcare') {
+                recommendedMajor = majors.find(m => m.id === 'medicine' && satScore >= m.minScore) || majors.find(m => m.id === 'biology' && satScore >= m.minScore);
+            } else if (q1 === 'business' || q3 === 'business') {
+                recommendedMajor = majors.find(m => m.id === 'business' && satScore >= m.minScore) || majors.find(m => m.id === 'economics' && satScore >= m.minScore);
+            } else if (q1 === 'humanities' || q2 === 'writing') {
+                recommendedMajor = majors.find(m => m.id === 'english' && satScore >= m.minScore) || majors.find(m => m.id === 'history' && satScore >= m.minScore);
+            } else {
+                recommendedMajor = majors.find(m => m.id === 'art' && satScore >= m.minScore) || majors.find(m => m.id === 'communications' && satScore >= m.minScore);
+            }
+
+            if (!recommendedMajor) {
+                recommendedMajor = majors.find(m => satScore >= m.minScore);
+            }
+
+            if (recommendedMajor) {
+                alert(`🎓 Recommended Major: ${recommendedMajor.name}!\n\nBased on your responses, this major aligns well with your interests and skills!`);
+                selectedMajor = recommendedMajor;
+                document.getElementById('selected-major').textContent = recommendedMajor.name;
+                localStorage.setItem('selectedMajor', JSON.stringify(recommendedMajor));
+                document.getElementById('test-modal').classList.remove('show');
+                document.getElementById('majors-container').style.display = 'block';
+                renderMajors();
+                document.getElementById('selection-panel').classList.add('show');
+            } else {
+                alert('Please improve your SAT score to unlock majors that match your interests!');
+            }
+        }
+
+        function clearSelection() {
+            selectedMajor = null;
+            selectedMinor = null;
+            selectingType = 'major';
+            document.getElementById('selected-major').textContent = 'None';
+            document.getElementById('selected-minor').textContent = 'None';
+            document.getElementById('selection-panel').classList.remove('show');
+            renderMajors();
+        }
+
+        function confirmSelection() {
+            if (!selectedMajor) {
+                alert('Please select a major first!');
+                return;
+            }
+
+            localStorage.setItem('majorConfirmed', 'true');
+            alert(`✓ Success!\n\nMajor: ${selectedMajor.name}\nMinor: ${selectedMinor ? selectedMinor.name : 'None'}\n\nYou can now access your major's coursework in the library!`);
+            window.location.href = 'index.html#campus';
+        }
+
+        // Initialize
+        if (localStorage.getItem('accepted') !== 'true') {
+            alert('Please complete the SAT test first!');
+            window.location.href = 'sat-test.html';
+        }
+    </script>
+</body>
+</html>

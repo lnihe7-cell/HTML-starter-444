@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏰 Gothic Library - University of Roblox</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e8e8e8;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        :root {
+            --gold: #d4af37;
+            --dark-gold: #b8942c;
+            --stone: #4a4a4a;
+            --dark-stone: #2a2a2a;
+            --parchment: #f4e8d0;
+            --dark-parchment: #d4c8b0;
+        }
+
+        /* Gothic Library Header */
+        .library-header {
+            background: linear-gradient(180deg, #0f0f1e 0%, #1a1a2e 100%);
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 4px solid var(--gold);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .library-header::before {
+            content: '🏰';
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .library-header h1 {
+            font-size: 3rem;
+            color: var(--gold);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            margin-bottom: 0.5rem;
+            font-family: 'Georgia', serif;
+            letter-spacing: 2px;
+        }
+
+        .library-header p {
+            font-size: 1.2rem;
+            color: #c0c0c0;
+            font-style: italic;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: rgba(26, 26, 46, 0.8);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            border-bottom: 2px solid var(--stone);
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        .stat-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Library Halls */
+        .library-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .hall-section {
+            background: linear-gradient(135deg, rgba(31, 31, 51, 0.9) 0%, rgba(21, 21, 41, 0.9) 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 3px solid var(--stone);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .hall-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .hall-title {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .hall-title::before,
+        .hall-title::after {
+            content: '📚';
+            font-size: 1.5rem;
+        }
+
+        /* Bookshelf */
+        .bookshelf {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Book Card */
+        .book-card {
+            background: linear-gradient(135deg, var(--parchment) 0%, var(--dark-parchment) 100%);
+            border: 3px solid var(--dark-gold);
+            border-radius: 10px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            color: #2a2a2a;
+        }
+
+        .book-card::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, var(--gold), var(--dark-gold));
+            border-radius: 10px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .book-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .book-card:hover::before {
+            opacity: 1;
+        }
+
+        .book-icon {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+        }
+
+        .book-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .book-subject {
+            font-size: 0.9rem;
+            color: #555;
+            text-align: center;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .book-description {
+            font-size: 0.85rem;
+            color: #444;
+            line-height: 1.4;
+            margin-bottom: 1rem;
+        }
+
+        .book-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .tag {
+            background: var(--dark-gold);
+            color: white;
+            padding: 0.3rem 0.6rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .book-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .resource-link {
+            background: #1a1a2e;
+            color: var(--gold);
+            padding: 0.6rem;
+            border-radius: 6px;
+            text-decoration: none;
+            text-align: center;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: 2px solid var(--gold);
+        }
+
+        .resource-link:hover {
+            background: var(--gold);
+            color: #1a1a2e;
+            transform: scale(1.05);
+        }
+
+        .study-button {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 0.5rem;
+            box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+        }
+
+        .study-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(76, 175, 80, 0.5);
+        }
+
+        /* Achievement Popup */
+        .achievement {
+            position: fixed;
+            top: 20px;
+            right: -400px;
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            color: #1a1a1a;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+            max-width: 350px;
+            z-index: 1000;
+            transition: right 0.5s ease;
+            border: 3px solid #1a1a2e;
+        }
+
+        .achievement.show {
+            right: 20px;
+        }
+
+        .achievement-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-desc {
+            font-size: 0.9rem;
+        }
+
+        /* Back Button */
+        .back-button {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--gold);
+            color: #1a1a2e;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .back-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            .library-header h1 {
+                font-size: 2rem;
+            }
+            
+            .stats-bar {
+                gap: 1rem;
+            }
+            
+            .bookshelf {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Library Header -->
+    <div class="library-header">
+        <h1>🏰 The Gothic Library of Knowledge</h1>
+        <p>Explore ancient tomes and unlock the secrets of academic excellence</p>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <span class="stat-icon">📚</span>
+            <span id="books-studied">0/50 Books Studied</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-icon">🎓</span>
+            <span id="xp-earned">0 XP</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-icon">🏆</span>
+            <span id="achievements">0 Achievements</span>
+        </div>
+    </div>
+
+    <div class="library-container">
+        <!-- AP Courses Hall -->
+        <div class="hall-section">
+            <h2 class="hall-title">Hall of Advanced Placement</h2>
+            <div class="bookshelf" id="ap-bookshelf"></div>
+        </div>
+
+        <!-- SAT Prep Hall -->
+        <div class="hall-section">
+            <h2 class="hall-title">Chamber of Test Mastery</h2>
+            <div class="bookshelf" id="sat-bookshelf"></div>
+        </div>
+
+        <!-- Math & Science Hall -->
+        <div class="hall-section">
+            <h2 class="hall-title">Tower of STEM Excellence</h2>
+            <div class="bookshelf" id="stem-bookshelf"></div>
+        </div>
+    </div>
+
+    <a href="index.html#campus" class="back-button">🏛️ Return to Campus</a>
+
+    <div id="achievement-popup" class="achievement">
+        <div class="achievement-title" id="achievement-title"></div>
+        <div class="achievement-desc" id="achievement-desc"></div>
+    </div>
+
+    <script>
+        let booksStudied = 0;
+        let xpEarned = 0;
+        let achievementsUnlocked = 0;
+
+        const apBooks = [
+            {
+                icon: '📐',
+                title: 'AP Calculus AB/BC',
+                subject: 'Mathematics',
+                description: 'Master derivatives, integrals, series and unlock the power of calculus!',
+                tags: ['Math', 'Calculus', 'AP'],
+                xp: 100,
+                links: [
+                    { name: 'Khan Academy AB', url: 'https://www.khanacademy.org/math/ap-calculus-ab' },
+                    { name: 'Khan Academy BC', url: 'https://www.khanacademy.org/math/ap-calculus-bc' },
+                    { name: 'MIT OpenCourseWare', url: 'https://ocw.mit.edu/courses/mathematics/18-01sc-single-variable-calculus-fall-2010/' }
+                ]
+            },
+            {
+                icon: '⚛️',
+                title: 'AP Physics',
+                subject: 'Science - Physics',
+                description: 'Explore mechanics, electricity, magnetism and the fundamental laws of the universe!',
+                tags: ['Science', 'Physics', 'AP'],
+                xp: 100,
+                links: [
+                    { name: 'Khan Academy Physics', url: 'https://www.khanacademy.org/science/physics' },
+                    { name: 'Flipping Physics', url: 'https://www.youtube.com/user/flippingphysics' },
+                    { name: 'AP Classroom', url: 'https://apclassroom.collegeboard.org/' }
+                ]
+            },
+            {
+                icon: '🧪',
+                title: 'AP Chemistry',
+                subject: 'Science - Chemistry',
+                description: 'Discover atomic structure, thermodynamics, kinetics and chemical reactions!',
+                tags: ['Science', 'Chemistry', 'AP'],
+                xp: 100,
+                links: [
+                    { name: 'Khan Academy Chemistry', url: 'https://www.khanacademy.org/science/ap-chemistry' },
+                    { name: 'ChemReview 101', url: 'https://www.youtube.com/@ChemReview101' },
+                    { name: 'AP Classroom', url: 'https://apclassroom.collegeboard.org/' }
+                ]
+            },
+            {
+                icon: '🧬',
+                title: 'AP Biology',
+                subject: 'Science - Biology',
+                description: 'Study cells, genetics, evolution and the fascinating web of life!',
+                tags: ['Science', 'Biology', 'AP'],
+                xp: 100,
+                links: [
+                    { name: 'Khan Academy Biology', url: 'https://www.khanacademy.org/science/ap-biology' },
+                    { name: 'Bozeman Science', url: 'https://www.youtube.com/user/bozemanbiology' },
+                    { name: 'AP Classroom', url: 'https://apclassroom.collegeboard.org/' }
+                ]
+            },
+            {
+                icon: '💻',
+                title: 'AP Computer Science A',
+                subject: 'Computer Science',
+                description: 'Learn Java programming, algorithms and data structures!',
+                tags: ['CS', 'Java', 'Programming'],
+                xp: 100,
+                links: [
+                    { name: 'Khan Academy CS', url: 'https://www.khanacademy.org/computing/computer-programming' },
+                    { name: 'CodingBat Java', url: 'https://codingbat.com/java' },
+                    { name: 'AP Classroom', url: 'https://apclassroom.collegeboard.org/' }
+                ]
+            },
+            {
+                icon: '📖',
+                title: 'AP English Lang & Lit',
+                subject: 'English',
+                description: 'Master rhetorical analysis, literary criticism and essay writing!',
+                tags: ['English', 'Writing', 'AP'],
+                xp: 100,
+                links: [
+                    { name: 'Khan Academy Lang', url: 'https://www.khanacademy.org/humanities/ap-english-language' },
+                    { name: 'Khan Academy Lit', url: 'https://www.khanacademy.org/humanities/ap-english-literature' },
+                    { name: 'Purdue OWL', url: 'https://owl.purdue.edu/' }
+                ]
+            },
+            {
+                icon: '🏛️',
+                title: 'AP History',
+                subject: 'Social Studies',
+                description: 'Explore US, World and European history through time!',
+                tags: ['History', 'Social Studies', 'AP'],
+                xp: 100,
+                links: [
+                    { name: 'AP US History', url: 'https://www.khanacademy.org/humanities/ap-us-history' },
+                    { name: 'AP World History', url: 'https://www.khanacademy.org/humanities/ap-world-history' },
+                    { name: 'CrashCourse', url: 'https://www.youtube.com/user/crashcourse' }
+                ]
+            },
+            {
+                icon: '💰',
+                title: 'AP Economics & Gov',
+                subject: 'Social Studies',
+                description: 'Understand economics and government systems!',
+                tags: ['Economics', 'Government', 'AP'],
+                xp: 100,
+                links: [
+                    { name: 'Khan Academy Econ', url: 'https://www.khanacademy.org/economics-finance-domain' },
+                    { name: 'Khan Academy Gov', url: 'https://www.khanacademy.org/humanities/ap-us-government-and-politics' },
+                    { name: 'Jacob Clifford', url: 'https://www.youtube.com/user/jacobclifford' }
+                ]
+            }
+        ];
+
+        const satBooks = [
+            {
+                icon: '📝',
+                title: 'Official SAT Practice',
+                subject: 'SAT Preparation',
+                description: 'Access official College Board practice tests with detailed explanations!',
+                tags: ['SAT', 'Official', 'Practice'],
+                xp: 75,
+                links: [
+                    { name: 'Practice Tests', url: 'https://collegereadiness.collegeboard.org/sat/practice/full-length-practice-tests' }
+                ]
+            },
+            {
+                icon: '🎯',
+                title: 'Khan Academy SAT',
+                subject: 'SAT Preparation',
+                description: 'Free personalized SAT prep with thousands of practice questions!',
+                tags: ['SAT', 'Free', 'Personalized'],
+                xp: 75,
+                links: [
+                    { name: 'Start Prep', url: 'https://www.khanacademy.org/test-prep/sat' }
+                ]
+            },
+            {
+                icon: '📚',
+                title: 'SAT Reading & Writing',
+                subject: 'SAT - Verbal',
+                description: 'Master reading comprehension and grammar for the SAT!',
+                tags: ['SAT', 'Reading', 'Writing'],
+                xp: 50,
+                links: [
+                    { name: 'Khan Academy', url: 'https://www.khanacademy.org/test-prep/sat/sat-reading-writing-practice' },
+                    { name: 'Daily Practice App', url: 'https://apps.apple.com/us/app/sat-daily-practice/id1277521061' }
+                ]
+            },
+            {
+                icon: '🔢',
+                title: 'SAT Math',
+                subject: 'SAT - Mathematics',
+                description: 'Conquer algebra, problem solving and advanced math concepts!',
+                tags: ['SAT', 'Math', 'Practice'],
+                xp: 50,
+                links: [
+                    { name: 'Khan Academy Math', url: 'https://www.khanacademy.org/test-prep/sat/sat-math-practice' },
+                    { name: 'PatrickJMT', url: 'https://www.youtube.com/user/patrickJMT' }
+                ]
+            }
+        ];
+
+        const stemBooks = [
+            {
+                icon: '∑',
+                title: 'Khan Academy Math',
+                subject: 'Mathematics',
+                description: 'From algebra to calculus, statistics and beyond!',
+                tags: ['Math', 'Free', 'Complete'],
+                xp: 80,
+                links: [
+                    { name: 'Start Learning', url: 'https://www.khanacademy.org/' }
+                ]
+            },
+            {
+                icon: '🧮',
+                title: 'Art of Problem Solving',
+                subject: 'Advanced Mathematics',
+                description: 'Challenge yourself with olympiad-level math problems!',
+                tags: ['Advanced', 'Olympiad', 'Math'],
+                xp: 120,
+                links: [
+                    { name: 'AoPS Online', url: 'https://artofproblemsolving.com/' }
+                ]
+            },
+            {
+                icon: '🎓',
+                title: 'MIT OpenCourseWare',
+                subject: 'College Mathematics',
+                description: 'Access MIT university courses for free!',
+                tags: ['College', 'MIT', 'Advanced'],
+                xp: 150,
+                links: [
+                    { name: 'Browse Courses', url: 'https://ocw.mit.edu/courses/mathematics/' }
+                ]
+            },
+            {
+                icon: '💡',
+                title: 'Brilliant.org',
+                subject: 'Interactive Learning',
+                description: 'Learn through interactive puzzles and challenges!',
+                tags: ['Interactive', 'Problem-Solving'],
+                xp: 90,
+                links: [
+                    { name: 'Explore', url: 'https://brilliant.org/' }
+                ]
+            },
+            {
+                icon: '🔬',
+                title: 'Science Resources',
+                subject: 'Physics & Chemistry',
+                description: 'Comprehensive science education from Khan Academy and MIT!',
+                tags: ['Science', 'Free', 'Complete'],
+                xp: 100,
+                links: [
+                    { name: 'Khan Academy Science', url: 'https://www.khanacademy.org/science' },
+                    { name: 'MIT Physics', url: 'https://ocw.mit.edu/courses/physics/' }
+                ]
+            },
+            {
+                icon: '🧬',
+                title: 'HHMI BioInteractive',
+                subject: 'Biology',
+                description: 'Interactive biology lessons and amazing videos!',
+                tags: ['Biology', 'Interactive', 'Visual'],
+                xp: 80,
+                links: [
+                    { name: 'Explore Biology', url: 'https://www.biointeractive.org/' }
+                ]
+            }
+        ];
+
+        function createBookCard(book, bookshelfId) {
+            const card = document.createElement('div');
+            card.className = 'book-card';
+            
+            const tagsHTML = book.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
+            const linksHTML = book.links.map(link => 
+                `<a href="${link.url}" target="_blank" class="resource-link">${link.name}</a>`
+            ).join('');
+            
+            card.innerHTML = `
+                <div class="book-icon">${book.icon}</div>
+                <div class="book-title">${book.title}</div>
+                <div class="book-subject">${book.subject}</div>
+                <div class="book-description">${book.description}</div>
+                <div class="book-tags">${tagsHTML}</div>
+                <div class="book-links">${linksHTML}</div>
+                <button class="study-button" onclick="studyBook('${book.title}', ${book.xp})">
+                    📖 Start Studying (+${book.xp} XP)
+                </button>
+            `;
+            
+            document.getElementById(bookshelfId).appendChild(card);
+        }
+
+        function studyBook(title, xp) {
+            booksStudied++;
+            xpEarned += xp;
+            
+            document.getElementById('books-studied').textContent = `${booksStudied}/50 Books Studied`;
+            document.getElementById('xp-earned').textContent = `${xpEarned} XP`;
+            
+            // Award exploration points
+            const explorationPoints = Math.floor(xp / 10);
+            let currentExpPoints = parseInt(localStorage.getItem('explorationPoints') || '0');
+            currentExpPoints += explorationPoints;
+            localStorage.setItem('explorationPoints', currentExpPoints);
+            
+            showAchievement(`📚 ${title}`, `Earned ${xp} XP + ${explorationPoints} Exploration Points!`);
+        
+        // Track progress
+        if (typeof window.updateProgress !== 'undefined') {
+            window.updateProgress.studyBook();
+        }
+
+        // Check for milestones
+            if (booksStudied === 1) {
+                achievementsUnlocked++;
+                setTimeout(() => showAchievement('🎉 First Steps!', 'You studied your first book!'), 2000);
+            }
+            if (booksStudied === 5) {
+                achievementsUnlocked++;
+                setTimeout(() => showAchievement('📚 Bookworm!', 'You studied 5 books!'), 2000);
+            }
+            if (booksStudied === 10) {
+                achievementsUnlocked++;
+                setTimeout(() => showAchievement('🏆 Scholar!', 'You studied 10 books!'), 2000);
+            }
+            if (xpEarned >= 500) {
+                achievementsUnlocked++;
+                setTimeout(() => showAchievement('⭐ XP Master!', 'Earned 500+ XP!'), 2000);
+            }
+            
+            document.getElementById('achievements').textContent = `${achievementsUnlocked} Achievements`;
+        }
+
+        function showAchievement(title, desc) {
+            const popup = document.getElementById('achievement-popup');
+            document.getElementById('achievement-title').textContent = title;
+            document.getElementById('achievement-desc').textContent = desc;
+            
+            popup.classList.add('show');
+            setTimeout(() => popup.classList.remove('show'), 3000);
+        }
+
+        // Populate bookshelves
+        apBooks.forEach(book => createBookCard(book, 'ap-bookshelf'));
+        satBooks.forEach(book => createBookCard(book, 'sat-bookshelf'));
+        stemBooks.forEach(book => createBookCard(book, 'stem-bookshelf'));
+
+        // Welcome message
+        setTimeout(() => {
+            showAchievement('🏰 Welcome to the Library!', 'Explore the halls and begin your journey to academic excellence!');
+        }, 500);
+    </script>
+    <script src="progress-dashboard.js"></script>
+</body>
+</html>

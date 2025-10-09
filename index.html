@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AdmitHub - College Admissions Community</title>
+    <title>🎓 University of Roblox (U RBLX) - Virtual Campus</title>
     <style>
         * {
             margin: 0;
@@ -12,23 +12,28 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-            background: #f5f5f5;
+            font-family: 'Roblox', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, var(--game-bg) 0%, #e8f5e8 100%);
+            min-height: 100vh;
         }
 
-        /* Color Scheme */
+        /* Roblox Color Scheme */
         :root {
-            --space-cadet: #25344F;
-            --slate-gray: #617891;
-            --tan: #D5B893;
-            --coffee: #6F4D38;
-            --caput-mortuum: #632024;
-            --light-bg: #f5f5f5;
+            --roblox-green: #00A2FF;
+            --roblox-blue: #1E88E5;
+            --roblox-dark: #2C3E50;
+            --roblox-orange: #FF6B35;
+            --roblox-gold: #FFD700;
+            --roblox-purple: #9C27B0;
+            --roblox-brick: #8B4513;
+            --roblox-stone: #D3D3D3;
+            --light-bg: #f8f9fa;
+            --game-bg: #e3f2fd;
         }
 
-        /* Navigation */
+        /* Roblox Navigation */
         nav {
-            background: var(--space-cadet);
+            background: linear-gradient(135deg, var(--roblox-blue) 0%, var(--roblox-green) 100%);
             padding: 1rem 2rem;
             display: flex;
             justify-content: space-between;
@@ -36,13 +41,44 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            border-bottom: 3px solid var(--roblox-gold);
         }
 
         .logo {
-            font-size: 1.5rem;
+            font-size: 1.8rem;
             font-weight: bold;
-            color: var(--tan);
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .currency-display {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: white;
+            font-weight: bold;
+        }
+
+        .coin {
+            background: var(--roblox-gold);
+            color: var(--roblox-dark);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .robux {
+            background: var(--roblox-orange);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
         }
 
         .nav-links {
@@ -68,24 +104,55 @@
             cursor: pointer;
         }
 
-        /* Hero Section */
+        /* Roblox Hero Section */
         .hero {
-            background: linear-gradient(135deg, var(--space-cadet) 0%, var(--slate-gray) 100%);
+            background: linear-gradient(135deg, var(--roblox-blue) 0%, var(--roblox-purple) 100%);
             color: white;
             padding: 4rem 2rem;
             text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            pointer-events: none;
         }
 
         .hero h1 {
-            font-size: 3rem;
+            font-size: 3.5rem;
             margin-bottom: 1rem;
-            color: var(--tan);
+            color: var(--roblox-gold);
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            position: relative;
+            z-index: 1;
         }
 
         .hero p {
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             margin-bottom: 2rem;
-            opacity: 0.9;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        .level-badge {
+            display: inline-block;
+            background: var(--roblox-gold);
+            color: var(--roblox-dark);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
         }
 
         .cta-buttons {
@@ -95,30 +162,323 @@
             flex-wrap: wrap;
         }
 
+        /* Roblox Game Buttons */
         .btn {
-            padding: 0.8rem 2rem;
+            padding: 1rem 2.5rem;
             border: none;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: 600;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
             cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
         }
 
         .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn:active {
+            transform: translateY(-1px) scale(1.02);
         }
 
         .btn-primary {
-            background: var(--tan);
-            color: var(--space-cadet);
+            background: linear-gradient(135deg, var(--roblox-green) 0%, var(--roblox-blue) 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,162,255,0.4);
         }
 
         .btn-secondary {
-            background: transparent;
-            border: 2px solid var(--tan);
-            color: var(--tan);
+            background: linear-gradient(135deg, var(--roblox-orange) 0%, #ff8a65 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255,107,53,0.4);
+        }
+
+        .btn-game {
+            background: linear-gradient(135deg, var(--roblox-purple) 0%, #ba68c8 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(156,39,176,0.4);
+        }
+
+        /* Achievement System */
+        .achievement {
+            background: linear-gradient(135deg, var(--roblox-gold) 0%, #ffeb3b 100%);
+            border: 3px solid var(--roblox-dark);
+            border-radius: 15px;
+            padding: 1rem;
+            margin: 0.5rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+            to { box-shadow: 0 4px 20px rgba(255,215,0,0.6); }
+        }
+
+        .achievement-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-title {
+            font-weight: bold;
+            color: var(--roblox-dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .achievement-desc {
+            font-size: 0.8rem;
+            color: var(--roblox-dark);
+            opacity: 0.8;
+        }
+
+        /* College Discovery System */
+        .college-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .college-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .college-card.locked {
+            opacity: 0.6;
+            filter: grayscale(50%);
+            cursor: not-allowed;
+        }
+
+        .college-card.unlocked {
+            border-color: var(--roblox-gold);
+            animation: unlockGlow 2s infinite alternate;
+        }
+
+        .college-card.prestige {
+            border-color: var(--roblox-purple);
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8f0ff 100%);
+        }
+
+        @keyframes unlockGlow {
+            from { box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+            to { box-shadow: 0 4px 20px rgba(255,215,0,0.3); }
+        }
+
+        .college-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .college-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--roblox-dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .college-level {
+            background: var(--roblox-blue);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .college-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .stat {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.3rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .stat-label {
+            color: var(--roblox-dark);
+            font-weight: 600;
+        }
+
+        .stat-value {
+            color: var(--roblox-blue);
+            font-weight: bold;
+        }
+
+        .prestige-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: linear-gradient(135deg, var(--roblox-purple), #ba68c8);
+            color: white;
+            padding: 0.3rem 0.6rem;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(156,39,176,0.3);
+        }
+
+        .unlock-requirement {
+            background: #ffebee;
+            border: 2px solid #f44336;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        .unlock-requirement h4 {
+            color: #d32f2f;
+            margin-bottom: 0.5rem;
+        }
+
+        .unlock-requirement p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .college-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .college-filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 0.6rem 1.2rem;
+            background: var(--light-bg);
+            border: 2px solid var(--roblox-blue);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            color: var(--roblox-dark);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--roblox-blue);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 0.5rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--roblox-green), var(--roblox-blue));
+            transition: width 0.3s;
+        }
+
+        .campus-preview {
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%);
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-left: 4px solid var(--roblox-blue);
+        }
+
+        .campus-preview h4 {
+            color: var(--roblox-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .campus-preview p {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .campus-collection {
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8f0ff 100%);
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-left: 4px solid var(--roblox-purple);
+        }
+
+        .campus-collection h4 {
+            color: var(--roblox-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .campus-item {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            margin: 0.2rem;
+            transition: all 0.3s;
+        }
+
+        .campus-item.collected {
+            background: #4CAF50;
+            color: white;
+            animation: itemGlow 2s infinite alternate;
+        }
+
+        .campus-item.locked {
+            background: #ccc;
+            color: #666;
+        }
+
+        @keyframes itemGlow {
+            from { box-shadow: 0 0 5px rgba(76, 175, 80, 0.3); }
+            to { box-shadow: 0 0 15px rgba(76, 175, 80, 0.6); }
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
         }
 
         /* Main Container */
@@ -347,6 +707,141 @@
             color: var(--slate-gray);
         }
 
+        /* Social Actions */
+        .profile-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .action-btn.primary {
+            background: var(--tan);
+            color: var(--space-cadet);
+        }
+
+        .action-btn.secondary {
+            background: var(--light-bg);
+            color: var(--space-cadet);
+            border: 2px solid var(--tan);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        /* Outreach Section */
+        .outreach-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .outreach-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .outreach-card {
+            background: var(--light-bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--tan);
+        }
+
+        .outreach-card h4 {
+            color: var(--space-cadet);
+            margin-bottom: 0.5rem;
+        }
+
+        .outreach-card p {
+            color: var(--slate-gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .outreach-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .outreach-btn {
+            padding: 0.4rem 0.8rem;
+            background: var(--tan);
+            color: var(--space-cadet);
+            border: none;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .outreach-btn:hover {
+            background: var(--coffee);
+            color: white;
+        }
+
+        /* Interaction Toggles */
+        .interaction-bar {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            align-items: center;
+        }
+
+        .interaction-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.4rem 0.8rem;
+            background: none;
+            border: 1px solid #e0e0e0;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+            color: var(--slate-gray);
+        }
+
+        .interaction-btn:hover {
+            background: var(--light-bg);
+            border-color: var(--tan);
+        }
+
+        .interaction-btn.active {
+            background: var(--tan);
+            color: var(--space-cadet);
+            border-color: var(--tan);
+        }
+
+        .interaction-btn.liked {
+            color: #e74c3c;
+            border-color: #e74c3c;
+        }
+
+        .interaction-btn.bookmarked {
+            color: var(--coffee);
+            border-color: var(--coffee);
+        }
+
         /* Bottom Nav (Mobile) */
         .bottom-nav {
             display: none;
@@ -395,27 +890,68 @@
     </style>
 </head>
 <body>
-    <!-- Navigation -->
+    <!-- Roblox Navigation -->
     <nav>
-        <div class="logo">AdmitHub</div>
+        <div class="logo">
+            🏛️ University of Roblox
+        </div>
         <div class="nav-links">
-            <a href="#" onclick="showView('home')">Home</a>
-            <a href="#" onclick="showView('essays')">Essays</a>
-            <a href="#" onclick="showView('forums')">Forums</a>
-            <a href="#" onclick="showView('profile')">Profile</a>
+            <a href="#" onclick="showView('home')">🏠 Home</a>
+            <a href="#" onclick="showView('campus')">🏛️ Campus</a>
+            <a href="#" onclick="showView('classes')">📚 Classes</a>
+            <a href="#" onclick="showView('library')">📖 Library</a>
+            <a href="progress-dashboard.html">📊 Progress</a>
+            <a href="#" onclick="showView('profile')">👤 Profile</a>
             <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
             </svg>
         </div>
+        <div class="currency-display">
+            <div class="coin">🎓 1,250 Credits</div>
+            <div class="robux">💎 45 Robux</div>
+        </div>
     </nav>
 
-    <!-- Hero Section -->
+    <!-- Roblox Hero Section -->
     <div class="hero">
-        <h1>Your College Journey Starts Here</h1>
-        <p>Connect with mentors, share essays, and get accepted together</p>
+        <div class="level-badge">Level 12 Scholar</div>
+        <h1>🏛️ University of Roblox (U RBLX)</h1>
+        <p>Explore the prestigious virtual campus, attend classes, and earn your degree in this immersive Roblox experience!</p>
+        
+        <!-- College Tier Badges -->
+        <div style="display: flex; justify-content: center; gap: 1rem; margin: 1.5rem 0; flex-wrap: wrap;">
+            <div style="background: var(--roblox-stone); border-radius: 12px; padding: 0.8rem; text-align: center; width: 120px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+                <div style="font-size: 1.5rem;">🏫</div>
+                <div style="font-weight: bold; color: var(--roblox-dark); margin-top: 0.3rem;">Freshman</div>
+                <div style="font-size: 0.8rem; color: #666;">500 Credits</div>
+            </div>
+            <div style="background: #ffe0b2; border-radius: 12px; padding: 0.8rem; text-align: center; width: 120px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+                <div style="font-size: 1.5rem;">🏛️</div>
+                <div style="font-weight: bold; color: var(--roblox-dark); margin-top: 0.3rem;">Junior</div>
+                <div style="font-size: 0.8rem; color: #666;">2,000 Credits</div>
+            </div>
+            <div style="background: var(--roblox-gold); border-radius: 12px; padding: 0.8rem; text-align: center; width: 120px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+                <div style="font-size: 1.5rem;">🎓</div>
+                <div style="font-weight: bold; color: var(--roblox-dark); margin-top: 0.3rem;">Graduate</div>
+                <div style="font-size: 0.8rem; color: #666;">5,000 Credits</div>
+            </div>
+        </div>
+        
         <div class="cta-buttons">
-            <button class="btn btn-primary">Join the Community</button>
-            <button class="btn btn-secondary">Browse Essays</button>
+            <button class="btn btn-primary" id="cta-join">🏛️ Tour Campus</button>
+            <button class="btn btn-secondary" id="cta-browse">📚 Enroll Now</button>
+            <button class="btn btn-game" onclick="openMiniGame()">🎓 Student Activities</button>
+        </div>
+
+        <!-- Point Earning Activities -->
+        <div style="margin-top: 2rem; background: rgba(255,255,255,0.1); border-radius: 15px; padding: 1.5rem; backdrop-filter: blur(10px);">
+            <h3 style="color: white; margin-bottom: 1rem; text-align: center;">🎓 Earn Academic Credits!</h3>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <button class="btn btn-primary" onclick="earnXP(10)" style="font-size: 0.9rem; padding: 0.8rem 1.5rem;">📚 Attend Lecture (50 Credits)</button>
+                <button class="btn btn-secondary" onclick="startQuizGame()" style="font-size: 0.9rem; padding: 0.8rem 1.5rem;">📝 Submit Assignment (25 Credits)</button>
+                <button class="btn btn-game" onclick="startEssayGame()" style="font-size: 0.9rem; padding: 0.8rem 1.5rem;">📝 Research Paper (100 Credits)</button>
+                <button class="btn btn-primary" onclick="exploreCampus()" style="font-size: 0.9rem; padding: 0.8rem 1.5rem;">🏛️ Campus Tour (75 Credits)</button>
+            </div>
         </div>
     </div>
 
@@ -423,89 +959,1186 @@
     <div class="container">
         <!-- Home View -->
         <div id="home" class="view active">
+            <!-- Achievements Section -->
+            <div style="margin-bottom: 2rem;">
+                <h3 style="color: var(--roblox-dark); margin-bottom: 1rem; text-align: center;">🏆 College Achievements</h3>
+                <div style="display: flex; gap: 1rem; overflow-x: auto; padding: 1rem 0;">
+                    <div class="achievement">
+                        <div class="achievement-icon">🎓</div>
+                        <div class="achievement-title">Campus Explorer</div>
+                        <div class="achievement-desc">Visited 5 campuses</div>
+                    </div>
+                    <div class="achievement">
+                        <div class="achievement-icon">📚</div>
+                        <div class="achievement-title">SAT Master</div>
+                        <div class="achievement-desc">1500+ SAT score</div>
+                    </div>
+                    <div class="achievement">
+                        <div class="achievement-icon">🏫</div>
+                        <div class="achievement-title">First Acceptance</div>
+                        <div class="achievement-desc">Got into State College</div>
+                    </div>
+                    <div class="achievement">
+                        <div class="achievement-icon">💰</div>
+                        <div class="achievement-title">Scholarship Winner</div>
+                        <div class="achievement-desc">Earned $10,000 award</div>
+                    </div>
+                </div>
+            </div>
+
             <div class="tabs">
-                <button class="tab active" onclick="switchTab(this, 'popular')">Popular</button>
-                <button class="tab" onclick="switchTab(this, 'recommended')">Recommended</button>
-                <button class="tab" onclick="switchTab(this, 'recent')">Recent Activity</button>
+                <button class="tab active" onclick="switchTab(this, 'popular')">🏛️ Main Campus</button>
+                <button class="tab" onclick="switchTab(this, 'recommended')">📚 Academic Halls</button>
+                <button class="tab" onclick="switchTab(this, 'recent')">🎓 Student Life</button>
             </div>
 
             <div class="cards-grid">
                 <div class="card">
                     <div class="card-header">
-                        <div class="avatar">SJ</div>
+                        <div class="avatar">🏛️</div>
                         <div class="user-info">
-                            <h3>Sarah Johnson</h3>
-                            <p>Harvard '27 • Computer Science</p>
-                            <span class="badge verified">✓ Verified Student</span>
+                            <h3>Gothic Library Hall</h3>
+                            <p>Academic • Historic Wing</p>
+                            <span class="badge verified">Featured Building</span>
                         </div>
                     </div>
                     <div class="card-content">
-                        <h4>How I Got Into Harvard: My Essay Strategy</h4>
-                        <p>Sharing my complete application journey including 3 successful essays, timeline, and lessons learned...</p>
+                        <h4>Building Features</h4>
+                        <p>Explore the grand reading room with arched ceilings, wooden study tables, and classic desk lamps. Perfect for quiet study.</p>
                     </div>
                     <div class="stats">
-                        <span class="stat-item">❤️ 234</span>
-                        <span class="stat-item">💬 45</span>
-                        <span class="stat-item">🔖 89</span>
+                        <span class="stat-item">🌟 4.9/5</span>
+                        <span class="stat-item">👥 2,450 Visits</span>
+                        <span class="stat-item">📚 Study +15</span>
                     </div>
                 </div>
 
                 <div class="card">
                     <div class="card-header">
-                        <div class="avatar">MC</div>
+                        <div class="avatar">🏛️</div>
                         <div class="user-info">
-                            <h3>Marcus Chen</h3>
-                            <p>Stanford Alumni • Engineering</p>
-                            <span class="badge">Alumni Mentor</span>
+                            <h3>Central Campus Quad</h3>
+                            <p>Outdoor • Main Campus</p>
+                            <span class="badge">Social Hub</span>
                         </div>
                     </div>
                     <div class="card-content">
-                        <h4>Live Q&A: Stanford Admissions Tips</h4>
-                        <p>Join me this Friday at 7pm EST for a live session about what Stanford really looks for in applicants...</p>
+                        <h4>Area Features</h4>
+                        <p>Beautiful green space surrounded by Gothic architecture, stone pathways, and benches. Meet other students and attend events.</p>
                     </div>
                     <div class="stats">
-                        <span class="stat-item">👥 156 RSVPs</span>
-                        <span class="stat-item">📅 Tomorrow</span>
+                        <span class="stat-item">🌟 4.7/5</span>
+                        <span class="stat-item">👥 15,230 Visits</span>
+                        <span class="stat-item">🤝 Social +20</span>
                     </div>
                 </div>
 
                 <div class="card">
                     <div class="card-header">
-                        <div class="avatar">EK</div>
+                        <div class="avatar">🏛️</div>
                         <div class="user-info">
-                            <h3>Emily Kim</h3>
-                            <p>MIT '26 • Physics</p>
-                            <span class="badge verified">✓ Verified Student</span>
+                            <h3>Cathedral Tower</h3>
+                            <p>Landmark • Historic</p>
+                            <span class="badge">Scenic View</span>
                         </div>
                     </div>
                     <div class="card-content">
-                        <h4>My Common App Essay (Accepted to MIT & Caltech)</h4>
-                        <p>Sharing my final draft with annotations about what worked. Feel free to ask questions!</p>
+                        <h4>Building Features</h4>
+                        <p>Climb the iconic twin towers for a breathtaking view of the entire campus. Perfect for screenshots and special events.</p>
                     </div>
                     <div class="stats">
-                        <span class="stat-item">❤️ 412</span>
-                        <span class="stat-item">💬 78</span>
-                        <span class="stat-item">🔖 203</span>
+                        <span class="stat-item">🌟 4.8/5</span>
+                        <span class="stat-item">👥 8,750 Visits</span>
+                        <span class="stat-item">📸 Photo +25</span>
                     </div>
                 </div>
 
-                <div class="card">
-                    <div class="card-header">
-                        <div class="avatar">JR</div>
-                        <div class="user-info">
-                            <h3>James Rodriguez</h3>
-                            <p>Yale '28 • Pre-Med</p>
-                            <span class="badge verified">✓ Accepted Student</span>
+            </div>
+            
+            <div id="recommended" class="tab-content" style="display: none;">
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="avatar">📚</div>
+                            <div class="user-info">
+                                <h3>Grand Study Hall</h3>
+                                <p>Academic • Main Building</p>
+                                <span class="badge verified">Premium Access</span>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h4>Interior Features</h4>
+                            <p>Magnificent hall with high ceilings, wooden beams, and rows of study tables with green reading lamps. Perfect for focused studying.</p>
+                        </div>
+                        <div class="stats">
+                            <span class="stat-item">🌟 5.0/5</span>
+                            <span class="stat-item">👥 3,750 Visits</span>
+                            <span class="stat-item">📚 Focus +25</span>
                         </div>
                     </div>
-                    <div class="card-content">
-                        <h4>International Student Guide to US Admissions</h4>
-                        <p>Complete breakdown of my application process from Mexico including financial aid tips...</p>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="avatar">📚</div>
+                            <div class="user-info">
+                                <h3>Lecture Hall A</h3>
+                                <p>Academic • East Wing</p>
+                                <span class="badge">Open Access</span>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h4>Room Features</h4>
+                            <p>Tiered seating with wooden desks facing a grand podium. Attend lectures and earn credits for your academic progress.</p>
+                        </div>
+                        <div class="stats">
+                            <span class="stat-item">🌟 4.6/5</span>
+                            <span class="stat-item">👥 12,430 Visits</span>
+                            <span class="stat-item">🎓 Learn +20</span>
+                        </div>
                     </div>
-                    <div class="stats">
-                        <span class="stat-item">❤️ 189</span>
-                        <span class="stat-item">💬 34</span>
-                        <span class="stat-item">🔖 67</span>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="avatar">📚</div>
+                            <div class="user-info">
+                                <h3>Research Laboratory</h3>
+                                <p>Academic • Science Building</p>
+                                <span class="badge">Junior+ Access</span>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h4>Room Features</h4>
+                            <p>Modern lab with scientific equipment and interactive experiments. Complete research projects to earn bonus credits.</p>
+                        </div>
+                        <div class="stats">
+                            <span class="stat-item">🌟 4.8/5</span>
+                            <span class="stat-item">👥 5,280 Visits</span>
+                            <span class="stat-item">🧪 Research +30</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="recent" class="tab-content" style="display: none;">
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="avatar">🎓</div>
+                            <div class="user-info">
+                                <h3>Student Union</h3>
+                                <p>Social • Central Campus</p>
+                                <span class="badge verified">All Access</span>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h4>Activity Center</h4>
+                            <p>Modern facility with game rooms, lounges, and a café. Join clubs, attend events, and connect with other students.</p>
+                        </div>
+                        <div class="stats">
+                            <span class="stat-item">🌟 4.9/5</span>
+                            <span class="stat-item">👥 18,750 Visits</span>
+                            <span class="stat-item">🤝 Friends +15</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="avatar">🎓</div>
+                            <div class="user-info">
+                                <h3>Dormitory Complex</h3>
+                                <p>Residential • West Campus</p>
+                                <span class="badge">Customizable</span>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h4>Living Spaces</h4>
+                            <p>Personalize your dorm room with furniture, decorations, and study equipment. Upgrade as you earn more credits.</p>
+                        </div>
+                        <div class="stats">
+                            <span class="stat-item">🌟 4.7/5</span>
+                            <span class="stat-item">👥 9,430 Visits</span>
+                            <span class="stat-item">🏠 Comfort +20</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="avatar">🎓</div>
+                            <div class="user-info">
+                                <h3>Campus Events Center</h3>
+                                <p>Activities • South Campus</p>
+                                <span class="badge">Weekly Events</span>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h4>Special Activities</h4>
+                            <p>Participate in graduation ceremonies, academic competitions, and seasonal festivals to earn exclusive rewards.</p>
+                        </div>
+                        <div class="stats">
+                            <span class="stat-item">🌟 4.8/5</span>
+                            <span class="stat-item">👥 7,280 Visits</span>
+                            <span class="stat-item">🏆 Rewards +25</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Campus Exploration View -->
+        <div id="campus" class="view">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h2 style="color: var(--roblox-dark); margin-bottom: 1rem;">🏛️ Virtual Campus Exploration</h2>
+                <p style="color: #666; font-size: 1.1rem;">Explore the University of Roblox campus in 3D! Visit buildings, collect items, and complete campus activities.</p>
+                
+                <!-- Campus Stats -->
+                <div style="display: flex; justify-content: center; gap: 2rem; margin: 1.5rem 0; flex-wrap: wrap;">
+                    <div style="background: white; padding: 1rem; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                        <div style="font-size: 1.5rem; font-weight: bold; color: var(--roblox-blue);">8/15</div>
+                        <div style="color: #666; font-size: 0.9rem;">Buildings Unlocked</div>
+                    </div>
+                    <div style="background: white; padding: 1rem; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                        <div style="font-size: 1.5rem; font-weight: bold; color: var(--roblox-orange);">23/50</div>
+                        <div style="color: #666; font-size: 0.9rem;">Hidden Items Found</div>
+                    </div>
+                    <div style="background: white; padding: 1rem; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                        <div style="font-size: 1.5rem; font-weight: bold; color: var(--roblox-green);">67%</div>
+                        <div style="color: #666; font-size: 0.9rem;">Campus Explored</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SAT Entrance Exam - Gateway to University -->
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; padding: 2.5rem; margin-bottom: 2rem; box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4); border: 4px solid #d4af37; position: relative; overflow: hidden;">
+                <div style="position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: 20px; backdrop-filter: blur(10px);">
+                    <span style="font-size: 1.2rem; font-weight: bold;">💎 <span id="gem-display">50</span> Gems</span>
+                </div>
+                
+                <div style="text-align: center; color: white;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">📝</div>
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">SAT Entrance Examination</h2>
+                    <p style="font-size: 1.2rem; margin-bottom: 1.5rem; opacity: 0.95;">Take the SAT to gain admission to University of Roblox!</p>
+                    
+                    <div style="background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); border-radius: 12px; padding: 1.5rem; margin: 1.5rem auto; max-width: 600px;">
+                        <h3 style="margin-bottom: 1rem;">🎯 How It Works:</h3>
+                        <div style="text-align: left; font-size: 1rem; line-height: 1.8;">
+                            • Take a 10-question SAT test (Math, Reading, Writing)<br>
+                            • Score 1000+ to gain admission<br>
+                            • Higher scores unlock better majors (Medicine, Engineering)<br>
+                            • Choose your Major & Minor based on your score<br>
+                            • Retake anytime for 25 💎 to improve your score<br>
+                            • Your score determines campus progression
+                        </div>
+                    </div>
+
+                    <div id="sat-status" style="margin: 1.5rem 0;"></div>
+                    
+                    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                        <a href="sat-test.html" class="btn" style="background: linear-gradient(135deg, #FFD700, #FFA500); color: #1a1a2e; padding: 1.2rem 2.5rem; font-size: 1.2rem; text-decoration: none; border-radius: 12px; font-weight: bold; box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4); border: 3px solid white;">
+                            📝 Take SAT Test
+                        </a>
+                        <a href="acceptance.html" id="acceptance-btn" class="btn" style="background: rgba(255,255,255,0.2); color: white; padding: 1.2rem 2.5rem; font-size: 1.2rem; text-decoration: none; border-radius: 12px; font-weight: bold; border: 3px solid rgba(255,255,255,0.5); display: none;">
+                            📧 View Acceptance Letter
+                        </a>
+                        <a href="major-selection.html" id="major-btn" class="btn" style="background: rgba(76, 175, 80, 0.9); color: white; padding: 1.2rem 2.5rem; font-size: 1.2rem; text-decoration: none; border-radius: 12px; font-weight: bold; border: 3px solid rgba(255,255,255,0.5); display: none;">
+                            🎓 Select Major
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Campus Map Grid -->
+            <div style="background: linear-gradient(135deg, #e3f2fd 0%, #f0f8ff 100%); border-radius: 15px; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                <h3 style="color: var(--roblox-dark); margin-bottom: 1.5rem; text-align: center;">📍 Campus Map</h3>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 1200px; margin: 0 auto;">
+                    
+                    <!-- Main Library -->
+                    <div class="college-card unlocked" style="cursor: pointer; transition: all 0.3s;">
+                        <div style="font-size: 3rem; text-align: center; margin-bottom: 0.5rem;">🏰</div>
+                        <div class="college-header">
+                            <div>
+                                <div class="college-name">Gothic Library Hall</div>
+                                <div style="color: #666; font-size: 0.9rem;">Main Campus</div>
+                            </div>
+                            <div style="background: var(--roblox-green); color: white; padding: 0.3rem 0.6rem; border-radius: 10px; font-size: 0.8rem;">OPEN</div>
+                        </div>
+                        <div style="margin: 1rem 0; color: #666; font-size: 0.9rem;">
+                            <p>🏰 Enter the magnificent Gothic cathedral library with ancient tomes containing ALL your study resources! AP courses, SAT prep, STEM mastery and more await!</p>
+                        </div>
+                        <div class="college-stats" style="grid-template-columns: 1fr;">
+                            <div class="stat">
+                                <span class="stat-label">Study Books</span>
+                                <span class="stat-value">50+ Available</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Study Bonus</span>
+                                <span class="stat-value">Up to 150 XP</span>
+                            </div>
+                        </div>
+                        <a href="library.html" class="btn btn-primary" style="width: 100%; margin-top: 1rem; padding: 0.8rem; display: block; text-decoration: none; text-align: center;">🏰 Enter Gothic Library</a>
+                    </div>
+
+                    <!-- Science Lab -->
+                    <div class="college-card unlocked" style="cursor: pointer; transition: all 0.3s;" onclick="exploreCampusBuilding('science')">
+                        <div style="font-size: 3rem; text-align: center; margin-bottom: 0.5rem;">🔬</div>
+                        <div class="college-header">
+                            <div>
+                                <div class="college-name">Science Laboratory</div>
+                                <div style="color: #666; font-size: 0.9rem;">Research Wing</div>
+                            </div>
+                            <div style="background: var(--roblox-green); color: white; padding: 0.3rem 0.6rem; border-radius: 10px; font-size: 0.8rem;">OPEN</div>
+                        </div>
+                        <div style="margin: 1rem 0; color: #666; font-size: 0.9rem;">
+                            <p>Conduct experiments, use equipment, and complete research challenges!</p>
+                        </div>
+                        <div class="college-stats" style="grid-template-columns: 1fr;">
+                            <div class="stat">
+                                <span class="stat-label">Experiments</span>
+                                <span class="stat-value">3/6</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Research Bonus</span>
+                                <span class="stat-value">+35 XP</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 1rem; padding: 0.8rem;">Enter Building</button>
+                    </div>
+
+                    <!-- Student Union -->
+                    <div class="college-card unlocked" style="cursor: pointer; transition: all 0.3s;" onclick="exploreCampusBuilding('union')">
+                        <div style="font-size: 3rem; text-align: center; margin-bottom: 0.5rem;">🎓</div>
+                        <div class="college-header">
+                            <div>
+                                <div class="college-name">Student Union</div>
+                                <div style="color: #666; font-size: 0.9rem;">Central Campus</div>
+                            </div>
+                            <div style="background: var(--roblox-green); color: white; padding: 0.3rem 0.6rem; border-radius: 10px; font-size: 0.8rem;">OPEN</div>
+                        </div>
+                        <div style="margin: 1rem 0; color: #666; font-size: 0.9rem;">
+                            <p>Hang out with other students, join clubs, and participate in social events!</p>
+                        </div>
+                        <div class="college-stats" style="grid-template-columns: 1fr;">
+                            <div class="stat">
+                                <span class="stat-label">Events Today</span>
+                                <span class="stat-value">4</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Social Bonus</span>
+                                <span class="stat-value">+20 XP</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary" style="width: 100%; margin-top: 1rem; padding: 0.8rem;">Enter Building</button>
+                    </div>
+
+                    <!-- Athletic Center -->
+                    <div class="college-card unlocked" style="cursor: pointer; transition: all 0.3s;" onclick="exploreCampusBuilding('gym')">
+                        <div style="font-size: 3rem; text-align: center; margin-bottom: 0.5rem;">🏋️</div>
+                        <div class="college-header">
+                            <div>
+                                <div class="college-name">Athletic Center</div>
+                                <div style="color: #666; font-size: 0.9rem;">Sports Complex</div>
+                            </div>
+                            <div style="background: var(--roblox-green); color: white; padding: 0.3rem 0.6px; border-radius: 10px; font-size: 0.8rem;">OPEN</div>
+                        </div>
+                        <div style="margin: 1rem 0; color: #666; font-size: 0.9rem;">
+                            <p>Work out, play sports, and compete in athletic tournaments!</p>
+                        </div>
+                        <div class="college-stats" style="grid-template-columns: 1fr;">
+                            <div class="stat">
+                                <span class="stat-label">Activities</span>
+                                <span class="stat-value">6</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Health Bonus</span>
+                                <span class="stat-value">+15 XP</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-game" style="width: 100%; margin-top: 1rem; padding: 0.8rem;">Enter Building</button>
+                    </div>
+
+                    <!-- Lecture Hall -->
+                    <div class="college-card unlocked" style="cursor: pointer; transition: all 0.3s;" onclick="exploreCampusBuilding('lecture')">
+                        <div style="font-size: 3rem; text-align: center; margin-bottom: 0.5rem;">🎙️</div>
+                        <div class="college-header">
+                            <div>
+                                <div class="college-name">Grand Lecture Hall</div>
+                                <div style="color: #666; font-size: 0.9rem;">Academic Building</div>
+                            </div>
+                            <div style="background: var(--roblox-orange); color: white; padding: 0.3rem 0.6rem; border-radius: 10px; font-size: 0.8rem;">IN SESSION</div>
+                        </div>
+                        <div style="margin: 1rem 0; color: #666; font-size: 0.9rem;">
+                            <p>Attend lectures, take notes, and participate in classroom discussions!</p>
+                        </div>
+                        <div class="college-stats" style="grid-template-columns: 1fr;">
+                            <div class="stat">
+                                <span class="stat-label">Lectures Today</span>
+                                <span class="stat-value">8</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Learning Bonus</span>
+                                <span class="stat-value">+30 XP</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 1rem; padding: 0.8rem;">Attend Lecture</button>
+                    </div>
+
+                    <!-- Dormitory -->
+                    <div class="college-card unlocked" style="cursor: pointer; transition: all 0.3s;" onclick="exploreCampusBuilding('dorm')">
+                        <div style="font-size: 3rem; text-align: center; margin-bottom: 0.5rem;">🏠</div>
+                        <div class="college-header">
+                            <div>
+                                <div class="college-name">Student Dormitory</div>
+                                <div style="color: #666; font-size: 0.9rem;">Residential Hall</div>
+                            </div>
+                            <div style="background: var(--roblox-green); color: white; padding: 0.3rem 0.6rem; border-radius: 10px; font-size: 0.8rem;">YOUR ROOM</div>
+                        </div>
+                        <div style="margin: 1rem 0; color: #666; font-size: 0.9rem;">
+                            <p>Customize your dorm room, rest, and invite friends over for study sessions!</p>
+                        </div>
+                        <div class="college-stats" style="grid-template-columns: 1fr;">
+                            <div class="stat">
+                                <span class="stat-label">Room Level</span>
+                                <span class="stat-value">5/10</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Comfort</span>
+                                <span class="stat-value">+10 XP</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary" style="width: 100%; margin-top: 1rem; padding: 0.8rem;">Enter Dorm</button>
+                    </div>
+
+                    <!-- Cafeteria -->
+                    <div class="college-card unlocked" style="cursor: pointer; transition: all 0.3s;" onclick="exploreCampusBuilding('cafeteria')">
+                        <div style="font-size: 3rem; text-align: center; margin-bottom: 0.5rem;">🍽️</div>
+                        <div class="college-header">
+                            <div>
+                                <div class="college-name">Grand Cafeteria</div>
+                                <div style="color: #666; font-size: 0.9rem;">Dining Hall</div>
+                            </div>
+                            <div style="background: var(--roblox-green); color: white; padding: 0.3rem 0.6px; border-radius: 10px; font-size: 0.8rem;">OPEN</div>
+                        </div>
+                        <div style="margin: 1rem 0; color: #666; font-size: 0.9rem;">
+                            <p>Grab meals, meet friends, and try different cuisines from around the world!</p>
+                        </div>
+                        <div class="college-stats" style="grid-template-columns: 1fr;">
+                            <div class="stat">
+                                <span class="stat-label">Meal Plan</span>
+                                <span class="stat-value">Unlimited</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Energy Bonus</span>
+                                <span class="stat-value">+12 XP</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-game" style="width: 100%; margin-top: 1rem; padding: 0.8rem;">Get Food</button>
+                    </div>
+
+                    <!-- Art Gallery (Locked) -->
+                    <div class="college-card locked" style="cursor: pointer; transition: all 0.3s;" onclick="showLockedBuilding('art')">
+                        <div style="font-size: 3rem; text-align: center; margin-bottom: 0.5rem; opacity: 0.5;">🎨</div>
+                        <div class="college-header">
+                            <div>
+                                <div class="college-name">Art Gallery</div>
+                                <div style="color: #666; font-size: 0.9rem;">Creative Arts Wing</div>
+                            </div>
+                            <div style="background: #888; color: white; padding: 0.3rem 0.6px; border-radius: 10px; font-size: 0.8rem;">LOCKED</div>
+                        </div>
+                        <div class="unlock-requirement">
+                            <h4>🔒 Unlock Requirements</h4>
+                            <p>Complete 5 creative challenges and reach Level 15 to unlock the Art Gallery!</p>
+                            <div style="margin-top: 0.5rem;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+                                    <span style="font-size: 0.9rem;">Creative Challenges:</span>
+                                    <span style="font-size: 0.9rem; color: var(--roblox-orange);">2/5</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span style="font-size: 0.9rem;">Level Required:</span>
+                                    <span style="font-size: 0.9rem; color: var(--roblox-orange);">12/15</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Observatory (Locked) -->
+                    <div class="college-card locked" style="cursor: pointer; transition: all 0.3s;" onclick="showLockedBuilding('observatory')">
+                        <div style="font-size: 3rem; text-align: center; margin-bottom: 0.5rem; opacity: 0.5;">🔭</div>
+                        <div class="college-header">
+                            <div>
+                                <div class="college-name">Observatory</div>
+                                <div style="color: #666; font-size: 0.9rem;">Astronomy Tower</div>
+                            </div>
+                            <div style="background: #888; color: white; padding: 0.3rem 0.6px; border-radius: 10px; font-size: 0.8rem;">LOCKED</div>
+                        </div>
+                        <div class="unlock-requirement">
+                            <h4>🔒 Unlock Requirements</h4>
+                            <p>Complete 3 STEM challenges and reach Level 18 to unlock the Observatory!</p>
+                            <div style="margin-top: 0.5rem;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+                                    <span style="font-size: 0.9rem;">STEM Challenges:</span>
+                                    <span style="font-size: 0.9rem; color: var(--roblox-orange);">1/3</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span style="font-size: 0.9rem;">Level Required:</span>
+                                    <span style="font-size: 0.9rem; color: var(--roblox-orange);">12/18</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Campus Activities -->
+            <div style="background: white; border-radius: 15px; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                <h3 style="color: var(--roblox-dark); margin-bottom: 1.5rem; text-align: center;">🎯 Campus Activities</h3>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                    <div style="background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); border-radius: 12px; padding: 1.5rem; text-align: center;">
+                        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🎯</div>
+                        <h4 style="color: var(--roblox-dark); margin-bottom: 0.5rem;">Campus Tour</h4>
+                        <p style="color: #666; font-size: 0.9rem; margin-bottom: 1rem;">Take a guided tour and earn 75 Credits!</p>
+                        <button class="btn btn-primary" onclick="exploreCampus()" style="padding: 0.6rem 1.2rem;">Start Tour</button>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); border-radius: 12px; padding: 1.5rem; text-align: center;">
+                        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🔍</div>
+                        <h4 style="color: var(--roblox-dark); margin-bottom: 0.5rem;">Item Hunt</h4>
+                        <p style="color: #666; font-size: 0.9rem; margin-bottom: 1rem;">Find hidden items across campus!</p>
+                        <button class="btn btn-secondary" onclick="startItemHunt()" style="padding: 0.6rem 1.2rem;">Begin Hunt</button>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 100%); border-radius: 12px; padding: 1.5rem; text-align: center;">
+                        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📸</div>
+                        <h4 style="color: var(--roblox-dark); margin-bottom: 0.5rem;">Photo Challenge</h4>
+                        <p style="color: #666; font-size: 0.9rem; margin-bottom: 1rem;">Take photos at iconic locations!</p>
+                        <button class="btn btn-game" onclick="startPhotoChallenge()" style="padding: 0.6rem 1.2rem;">Take Photos</button>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%); border-radius: 12px; padding: 1.5rem; text-align: center;">
+                        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🎓</div>
+                        <h4 style="color: var(--roblox-dark); margin-bottom: 0.5rem;">Orientation</h4>
+                        <p style="color: #666; font-size: 0.9rem; margin-bottom: 1rem;">Learn campus basics and traditions!</p>
+                        <button class="btn btn-primary" onclick="startOrientation()" style="padding: 0.6rem 1.2rem;">Start Orientation</button>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; padding: 1.5rem; text-align: center; grid-column: span 2;">
+                        <div style="font-size: 3rem; margin-bottom: 0.5rem;">🎓</div>
+                        <h4 style="color: white; margin-bottom: 0.5rem; font-size: 1.5rem;">University Explorer</h4>
+                        <p style="color: white; font-size: 1rem; margin-bottom: 1rem;">Visit 220+ Top Universities! Explore Harvard, MIT, Stanford & more!</p>
+                        <a href="universities.html" class="btn" style="background: white; color: #667eea; padding: 0.8rem 1.5rem; text-decoration: none; display: inline-block; border-radius: 8px; font-weight: bold;">🌎 Explore Universities</a>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%); border-radius: 12px; padding: 1.5rem; text-align: center; grid-column: span 2;">
+                        <div style="font-size: 3rem; margin-bottom: 0.5rem;">📚</div>
+                        <h4 style="color: white; margin-bottom: 0.5rem; font-size: 1.5rem;">SAT/ACT Training Center</h4>
+                        <p style="color: white; font-size: 1rem; margin-bottom: 1rem;">Master test-taking with interactive mini-games! 🎮 Math, Reading, Vocab & More!</p>
+                        <a href="training-center.html" class="btn" style="background: white; color: #4CAF50; padding: 0.8rem 1.5rem; text-decoration: none; display: inline-block; border-radius: 8px; font-weight: bold;">🎯 Start Training</a>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%); border-radius: 12px; padding: 1.5rem; text-align: center; grid-column: span 2;">
+                        <div style="font-size: 3rem; margin-bottom: 0.5rem;">📝</div>
+                        <h4 style="color: white; margin-bottom: 0.5rem; font-size: 1.5rem;">Common App Practice</h4>
+                        <p style="color: white; font-size: 1rem; margin-bottom: 1rem;">Practice application, essays & interviews! 🎙️ Get AI feedback!</p>
+                        <a href="common-app-practice.html" class="btn" style="background: white; color: #FF6B6B; padding: 0.8rem 1.5rem; text-decoration: none; display: inline-block; border-radius: 8px; font-weight: bold;">✍️ Start Practice</a>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); border-radius: 12px; padding: 1.5rem; text-align: center; grid-column: span 2;">
+                        <div style="font-size: 3rem; margin-bottom: 0.5rem;">🎮</div>
+                        <h4 style="color: white; margin-bottom: 0.5rem; font-size: 1.5rem;">Academic Mini-Games Arena</h4>
+                        <p style="color: white; font-size: 1rem; margin-bottom: 1rem;">SAT Jeopardy, AP Labs, Speed Runs & More! 🏆 Earn XP and climb leaderboards!</p>
+                        <a href="academic-minigames.html" class="btn" style="background: white; color: #1e3c72; padding: 0.8rem 1.5rem; text-decoration: none; display: inline-block; border-radius: 8px; font-weight: bold;">🎯 Play Games</a>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); border-radius: 12px; padding: 1.5rem; text-align: center;">
+                        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🏅</div>
+                        <h4 style="color: white; margin-bottom: 0.5rem;">Recent Acceptees Wall</h4>
+                        <p style="color: white; font-size: 0.9rem; margin-bottom: 1rem;">Read success stories & share yours!</p>
+                        <a href="acceptees-wall.html" class="btn" style="background: white; color: #6366f1; padding: 0.8rem 1.5rem; text-decoration: none; display: inline-block; border-radius: 8px; font-weight: bold;">📖 View Stories</a>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border-radius: 12px; padding: 1.5rem; text-align: center;">
+                        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📊</div>
+                        <h4 style="color: white; margin-bottom: 0.5rem;">Progress Dashboard</h4>
+                        <p style="color: white; font-size: 0.9rem; margin-bottom: 1rem;">Track your achievements & stats!</p>
+                        <button class="btn" onclick="switchView('progress')" style="background: white; color: #f59e0b; padding: 0.8rem 1.5rem; border-radius: 8px; font-weight: bold;">📈 View Progress</button>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%); border-radius: 12px; padding: 1.5rem; text-align: center;">
+                        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🍯️</div>
+                        <h4 style="color: white; margin-bottom: 0.5rem;">My Study Chamber</h4>
+                        <p style="color: white; font-size: 0.9rem; margin-bottom: 1rem;">Customize your aesthetic study space!</p>
+                        <a href="my-dorm.html" class="btn" style="background: white; color: #2c3e50; padding: 0.8rem 1.5rem; text-decoration: none; display: inline-block; border-radius: 8px; font-weight: bold;">🏠 Decorate Dorm</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hidden Items Collection -->
+            <div style="background: linear-gradient(135deg, #fafafa 0%, #eeeeee 100%); border-radius: 15px; padding: 2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                <h3 style="color: var(--roblox-dark); margin-bottom: 1rem; text-align: center;">🗝️ Campus Item Collection</h3>
+                <p style="color: #666; text-align: center; margin-bottom: 1.5rem;">Collect all hidden items to unlock exclusive campus secrets!</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem;">
+                    <div style="background: white; border-radius: 10px; padding: 1rem; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">📚</div>
+                        <div style="font-weight: bold; color: var(--roblox-dark);">Rare Book</div>
+                        <div style="font-size: 0.8rem; color: var(--roblox-green);">✓ Collected</div>
+                    </div>
+                    <div style="background: white; border-radius: 10px; padding: 1rem; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏆</div>
+                        <div style="font-weight: bold; color: var(--roblox-dark);">Trophy</div>
+                        <div style="font-size: 0.8rem; color: var(--roblox-green);">✓ Collected</div>
+                    </div>
+                    <div style="background: white; border-radius: 10px; padding: 1rem; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎨</div>
+                        <div style="font-weight: bold; color: var(--roblox-dark);">Painting</div>
+                        <div style="font-size: 0.8rem; color: var(--roblox-green);">✓ Collected</div>
+                    </div>
+                    <div style="background: #f5f5f5; border-radius: 10px; padding: 1rem; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1); opacity: 0.5;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔬</div>
+                        <div style="font-weight: bold; color: #888;">Beaker</div>
+                        <div style="font-size: 0.8rem; color: #888;">🔒 Locked</div>
+                    </div>
+                    <div style="background: #f5f5f5; border-radius: 10px; padding: 1rem; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1); opacity: 0.5;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">⚗️</div>
+                        <div style="font-weight: bold; color: #888;">Flask</div>
+                        <div style="font-size: 0.8rem; color: #888;">🔒 Locked</div>
+                    </div>
+                    <div style="background: #f5f5f5; border-radius: 10px; padding: 1rem; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1); opacity: 0.5;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎭</div>
+                        <div style="font-weight: bold; color: #888;">Mask</div>
+                        <div style="font-size: 0.8rem; color: #888;">🔒 Locked</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- College Discovery View -->
+        <div id="colleges" class="view">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h2 style="color: var(--roblox-dark); margin-bottom: 1rem;">🏛️ College Discovery & Admissions</h2>
+                <p style="color: #666; font-size: 1.1rem;">Explore colleges, collect campus items, and unlock prestigious universities as you level up!</p>
+                
+                <!-- Player Stats Display -->
+                <div style="display: flex; justify-content: center; gap: 2rem; margin: 1rem 0; flex-wrap: wrap;">
+                    <div style="background: white; padding: 1rem; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                        <div style="font-size: 1.5rem; font-weight: bold; color: var(--roblox-blue);">12</div>
+                        <div style="color: #666; font-size: 0.9rem;">Current Level</div>
+                    </div>
+                    <div style="background: white; padding: 1rem; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                        <div style="font-size: 1.5rem; font-weight: bold; color: var(--roblox-gold);">3/15</div>
+                        <div style="color: #666; font-size: 0.9rem;">Colleges Unlocked</div>
+                    </div>
+                    <div style="background: white; padding: 1rem; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                        <div style="font-size: 1.5rem; font-weight: bold; color: var(--roblox-purple);" class="campus-items">47/100</div>
+                        <div style="color: #666; font-size: 0.9rem;">Campus Items</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="college-filters">
+                <button class="filter-btn active" onclick="filterColleges('all')">All Colleges</button>
+                <button class="filter-btn" onclick="filterColleges('unlocked')">Unlocked</button>
+                <button class="filter-btn" onclick="filterColleges('locked')">Locked</button>
+                <button class="filter-btn" onclick="filterColleges('community')">Community</button>
+                <button class="filter-btn" onclick="filterColleges('state')">State</button>
+                <button class="filter-btn" onclick="filterColleges('private')">Private</button>
+                <button class="filter-btn" onclick="filterColleges('ivy')">Ivy League</button>
+                <button class="filter-btn" onclick="filterColleges('elite')">Elite</button>
+            </div>
+
+            <div class="college-grid">
+                <!-- Community College (Unlocked) -->
+                <div class="college-card unlocked" data-category="unlocked community">
+                    <div class="college-header">
+                        <div>
+                            <div class="college-name">🏫 Community College</div>
+                            <div style="color: #666; font-size: 0.9rem;">Starting Level</div>
+                        </div>
+                        <div class="college-level">Level 1</div>
+                    </div>
+                    
+                    <div class="college-stats">
+                        <div class="stat">
+                            <span class="stat-label">Acceptance Rate</span>
+                            <span class="stat-value">85%</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Avg SAT</span>
+                            <span class="stat-value">1000-1200</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Tuition</span>
+                            <span class="stat-value">$3,000/year</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Students</span>
+                            <span class="stat-value">15,000</span>
+                        </div>
+                    </div>
+
+                    <div class="campus-preview">
+                        <h4>🎓 Campus Life</h4>
+                        <p>Affordable education with flexible schedules. Perfect for starting your college journey and transferring to 4-year universities.</p>
+                    </div>
+
+                    <div class="campus-collection">
+                        <h4>📦 Campus Collection (5/10 items)</h4>
+                        <div style="display: flex; gap: 0.5rem; margin: 0.5rem 0; flex-wrap: wrap;">
+                            <span class="campus-item collected">📚 Library Card</span>
+                            <span class="campus-item collected">🎓 Cap & Gown</span>
+                            <span class="campus-item collected">🏃‍♂️ Student ID</span>
+                            <span class="campus-item collected">📝 Syllabus</span>
+                            <span class="campus-item collected">☕ Coffee Cup</span>
+                            <span class="campus-item locked">🔒 Textbooks</span>
+                            <span class="campus-item locked">🔒 Parking Pass</span>
+                            <span class="campus-item locked">🔒 Laptop</span>
+                            <span class="campus-item locked">🔒 Study Group</span>
+                            <span class="campus-item locked">🔒 Campus Map</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 1rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span style="font-weight: 600; color: var(--roblox-dark);">Application Progress</span>
+                            <span style="color: var(--roblox-blue); font-weight: bold;">100%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- State University (Unlocked) -->
+                <div class="college-card unlocked" data-category="unlocked state">
+                    <div class="college-header">
+                        <div>
+                            <div class="college-name">🏛️ State University</div>
+                            <div style="color: #666; font-size: 0.9rem;">Level 5 Required</div>
+                        </div>
+                        <div class="college-level">Level 5</div>
+                    </div>
+                    
+                    <div class="college-stats">
+                        <div class="stat">
+                            <span class="stat-label">Acceptance Rate</span>
+                            <span class="stat-value">65%</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Avg SAT</span>
+                            <span class="stat-value">1200-1400</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Tuition</span>
+                            <span class="stat-value">$12,000/year</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Students</span>
+                            <span class="stat-value">25,000</span>
+                        </div>
+                    </div>
+
+                    <div class="campus-preview">
+                        <h4>🎓 Campus Life</h4>
+                        <p>Large campus with diverse programs, strong athletics, and vibrant student life. Great value for money!</p>
+                    </div>
+
+                    <div class="campus-collection">
+                        <h4>📦 Campus Collection (8/12 items)</h4>
+                        <div style="display: flex; gap: 0.5rem; margin: 0.5rem 0; flex-wrap: wrap;">
+                            <span class="campus-item collected">🏈 Football Jersey</span>
+                            <span class="campus-item collected">🎓 Graduation Cap</span>
+                            <span class="campus-item collected">📚 Textbooks</span>
+                            <span class="campus-item collected">🏠 Dorm Key</span>
+                            <span class="campus-item collected">🍕 Meal Plan</span>
+                            <span class="campus-item collected">🎪 Student Org Badge</span>
+                            <span class="campus-item collected">🏃‍♂️ Gym Membership</span>
+                            <span class="campus-item collected">📱 Campus App</span>
+                            <span class="campus-item locked">🔒 Lab Coat</span>
+                            <span class="campus-item locked">🔒 Research Grant</span>
+                            <span class="campus-item locked">🔒 Internship</span>
+                            <span class="campus-item locked">🔒 Study Abroad</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 1rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span style="font-weight: 600; color: var(--roblox-dark);">Application Progress</span>
+                            <span style="color: var(--roblox-blue); font-weight: bold;">75%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Duke University (Locked) -->
+                <div class="college-card locked" data-category="locked private">
+                    <div class="college-header">
+                        <div>
+                            <div class="college-name">🏰 Duke University</div>
+                            <div style="color: #666; font-size: 0.9rem;">Level 8 Required</div>
+                        </div>
+                        <div class="college-level">Level 8</div>
+                    </div>
+                    
+                    <div class="college-stats">
+                        <div class="stat">
+                            <span class="stat-label">Acceptance Rate</span>
+                            <span class="stat-value">8%</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Avg SAT</span>
+                            <span class="stat-value">1500+</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Tuition</span>
+                            <span class="stat-value">$60,000/year</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Students</span>
+                            <span class="stat-value">16,000</span>
+                        </div>
+                    </div>
+
+                    <div class="unlock-requirement">
+                        <h4>🔒 Locked</h4>
+                        <p>Reach Level 8, complete 3 essay challenges, and collect 20 campus items to unlock Duke University!</p>
+                        <div style="margin-top: 0.5rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+                                <span style="font-size: 0.9rem;">Level Requirement:</span>
+                                <span style="font-size: 0.9rem; color: var(--roblox-blue);">8/8 ✓</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+                                <span style="font-size: 0.9rem;">Essay Challenges:</span>
+                                <span style="font-size: 0.9rem; color: var(--roblox-orange);">1/3</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="font-size: 0.9rem;">Campus Items:</span>
+                                <span style="font-size: 0.9rem; color: var(--roblox-purple);">47/20 ✓</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Harvard University (Elite) -->
+                <div class="college-card locked prestige" data-category="prestige ivy elite">
+                    <div class="prestige-badge">ELITE</div>
+                    <div class="college-header">
+                        <div>
+                            <div class="college-name">🎓 Harvard University</div>
+                            <div style="color: #666; font-size: 0.9rem;">Level 15 Required</div>
+                        </div>
+                        <div class="college-level">Level 15</div>
+                    </div>
+                    
+                    <div class="college-stats">
+                        <div class="stat">
+                            <span class="stat-label">Acceptance Rate</span>
+                            <span class="stat-value">3%</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Avg SAT</span>
+                            <span class="stat-value">1550+</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Tuition</span>
+                            <span class="stat-value">$55,000/year</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Students</span>
+                            <span class="stat-value">23,000</span>
+                        </div>
+                    </div>
+
+                    <div class="unlock-requirement">
+                        <h4>🔒 Elite Locked</h4>
+                        <p>Reach Level 15, complete 10 essay challenges, earn 5,000 coins, and collect 50 campus items to unlock Harvard!</p>
+                        <div style="margin-top: 0.5rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+                                <span style="font-size: 0.9rem;">Level Requirement:</span>
+                                <span style="font-size: 0.9rem; color: var(--roblox-orange);">12/15</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+                                <span style="font-size: 0.9rem;">Essay Challenges:</span>
+                                <span style="font-size: 0.9rem; color: var(--roblox-orange);">3/10</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+                                <span style="font-size: 0.9rem;">Coins Required:</span>
+                                <span style="font-size: 0.9rem; color: var(--roblox-orange);">1,250/5,000</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="font-size: 0.9rem;">Campus Items:</span>
+                                <span style="font-size: 0.9rem; color: var(--roblox-orange);">47/50</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MIT (Elite) -->
+                <div class="college-card locked prestige" data-category="prestige elite">
+                    <div class="prestige-badge">ELITE</div>
+                    <div class="college-header">
+                        <div>
+                            <div class="college-name">🔬 MIT</div>
+                            <div style="color: #666; font-size: 0.9rem;">Level 12 Required</div>
+                        </div>
+                        <div class="college-level">Level 12</div>
+                    </div>
+                    
+                    <div class="college-stats">
+                        <div class="stat">
+                            <span class="stat-label">Acceptance Rate</span>
+                            <span class="stat-value">4%</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Avg SAT</span>
+                            <span class="stat-value">1540+</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Tuition</span>
+                            <span class="stat-value">$55,000/year</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Students</span>
+                            <span class="stat-value">11,000</span>
+                        </div>
+                    </div>
+
+                    <div class="unlock-requirement">
+                        <h4>🔒 Elite Locked</h4>
+                        <p>Reach Level 12, complete 8 STEM challenges, earn 3,000 coins, and collect 40 campus items to unlock MIT!</p>
+                        <div style="margin-top: 0.5rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+                                <span style="font-size: 0.9rem;">Level Requirement:</span>
+                                <span style="font-size: 0.9rem; color: var(--roblox-blue);">12/12 ✓</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+                                <span style="font-size: 0.9rem;">STEM Challenges:</span>
+                                <span style="font-size: 0.9rem; color: var(--roblox-orange);">2/8</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+                                <span style="font-size: 0.9rem;">Coins Required:</span>
+                                <span style="font-size: 0.9rem; color: var(--roblox-orange);">1,250/3,000</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="font-size: 0.9rem;">Campus Items:</span>
+                                <span style="font-size: 0.9rem; color: var(--roblox-blue);">47/40 ✓</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stanford University (Elite) -->
+                <div class="college-card locked prestige" data-category="prestige elite">
+                    <div class="prestige-badge">ELITE</div>
+                    <div class="college-header">
+                        <div>
+                            <div class="college-name">🌲 Stanford University</div>
+                            <div style="color: #666; font-size: 0.9rem;">Level 10 Required</div>
+                        </div>
+                        <div class="college-level">Level 10</div>
+                    </div>
+                    
+                    <div class="college-stats">
+                        <div class="stat">
+                            <span class="stat-label">Acceptance Rate</span>
+                            <span class="stat-value">4%</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Avg SAT</span>
+                            <span class="stat-value">1520+</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Tuition</span>
+                            <span class="stat-value">$58,000/year</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Students</span>
+                            <span class="stat-value">17,000</span>
+                        </div>
+                    </div>
+
+                    <div class="unlock-requirement">
+                        <h4>🔒 Elite Locked</h4>
+                        <p>Reach Level 10, complete 6 leadership challenges, earn 2,500 coins, and collect 35 campus items to unlock Stanford!</p>
+                        <div style="margin-top: 0.5rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+                                <span style="font-size: 0.9rem;">Level Requirement:</span>
+                                <span style="font-size: 0.9rem; color: var(--roblox-blue);">12/10 ✓</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+                                <span style="font-size: 0.9rem;">Leadership Challenges:</span>
+                                <span style="font-size: 0.9rem; color: var(--roblox-orange);">1/6</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+                                <span style="font-size: 0.9rem;">Coins Required:</span>
+                                <span style="font-size: 0.9rem; color: var(--roblox-orange);">1,250/2,500</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="font-size: 0.9rem;">Campus Items:</span>
+                                <span style="font-size: 0.9rem; color: var(--roblox-blue);">47/35 ✓</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Yale University (Elite) -->
+                <div class="college-card locked prestige" data-category="prestige ivy elite">
+                    <div class="prestige-badge">ELITE</div>
+                    <div class="college-header">
+                        <div>
+                            <div class="college-name">🎭 Yale University</div>
+                            <div style="color: #666; font-size: 0.9rem;">Level 18 Required</div>
+                        </div>
+                        <div class="college-level">Level 18</div>
+                    </div>
+                    
+                    <div class="college-stats">
+                        <div class="stat">
+                            <span class="stat-label">Acceptance Rate</span>
+                            <span class="stat-value">4%</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Avg SAT</span>
+                            <span class="stat-value">1540+</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Tuition</span>
+                            <span class="stat-value">$62,000/year</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Students</span>
+                            <span class="stat-value">13,000</span>
+                        </div>
+                    </div>
+
+                    <div class="unlock-requirement">
+                        <h4>🔒 Elite Locked</h4>
+                        <p>Reach Level 18, complete 15 essay challenges, earn 8,000 coins, and collect 75 campus items to unlock Yale!</p>
+                        <div style="margin-top: 0.5rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+                                <span style="font-size: 0.9rem;">Level Requirement:</span>
+                                <span style="font-size: 0.9rem; color: var(--roblox-orange);">12/18</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+                                <span style="font-size: 0.9rem;">Essay Challenges:</span>
+                                <span style="font-size: 0.9rem; color: var(--roblox-orange);">3/15</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+                                <span style="font-size: 0.9rem;">Coins Required:</span>
+                                <span style="font-size: 0.9rem; color: var(--roblox-orange);">1,250/8,000</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="font-size: 0.9rem;">Campus Items:</span>
+                                <span style="font-size: 0.9rem; color: var(--roblox-orange);">47/75</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Group Server Games Section -->
+            <div style="margin-top: 3rem; background: white; border-radius: 15px; padding: 2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <h2 style="color: var(--roblox-dark); margin-bottom: 1rem;">🎮 Group Server Games</h2>
+                    <p style="color: #666; font-size: 1.1rem;">Join multiplayer games with other students to earn XP, coins, and unlock exclusive campus items!</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                    <!-- Essay Writing Competition -->
+                    <div style="background: linear-gradient(135deg, #f8f9ff 0%, #e8f0ff 100%); border-radius: 12px; padding: 1.5rem; border: 2px solid var(--roblox-blue);">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                            <div style="font-size: 2rem;">✍️</div>
+                            <div>
+                                <h3 style="color: var(--roblox-dark); margin-bottom: 0.3rem;">Essay Writing Competition</h3>
+                                <div style="background: var(--roblox-blue); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; font-weight: bold; display: inline-block;">LIVE NOW</div>
+                            </div>
+                        </div>
+                        <p style="color: #666; margin-bottom: 1rem; font-size: 0.9rem;">Compete with 50+ students in real-time essay writing. Best essays win exclusive campus items!</p>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; font-size: 0.9rem;">
+                            <span style="color: var(--roblox-dark); font-weight: 600;">Players Online:</span>
+                            <span style="color: var(--roblox-blue); font-weight: bold;">47/50</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; font-size: 0.9rem;">
+                            <span style="color: var(--roblox-dark); font-weight: 600;">Time Remaining:</span>
+                            <span style="color: var(--roblox-orange); font-weight: bold;">12:34</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="joinEssayCompetition()" style="width: 100%; margin-top: 1rem;">Join Competition</button>
+                    </div>
+
+                    <!-- Campus Scavenger Hunt -->
+                    <div style="background: linear-gradient(135deg, #fff8f0 0%, #ffe8d6 100%); border-radius: 12px; padding: 1.5rem; border: 2px solid var(--roblox-orange);">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                            <div style="font-size: 2rem;">🔍</div>
+                            <div>
+                                <h3 style="color: var(--roblox-dark); margin-bottom: 0.3rem;">Campus Scavenger Hunt</h3>
+                                <div style="background: var(--roblox-orange); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; font-weight: bold; display: inline-block;">STARTING SOON</div>
+                            </div>
+                        </div>
+                        <p style="color: #666; margin-bottom: 1rem; font-size: 0.9rem;">Work in teams to find hidden campus items. First team to collect all items wins!</p>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; font-size: 0.9rem;">
+                            <span style="color: var(--roblox-dark); font-weight: 600;">Teams Registered:</span>
+                            <span style="color: var(--roblox-orange); font-weight: bold;">8/12</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; font-size: 0.9rem;">
+                            <span style="color: var(--roblox-dark); font-weight: 600;">Starts In:</span>
+                            <span style="color: var(--roblox-orange); font-weight: bold;">5:23</span>
+                        </div>
+                        <button class="btn btn-secondary" onclick="joinScavengerHunt()" style="width: 100%; margin-top: 1rem;">Join Hunt</button>
+                    </div>
+
+                    <!-- Quiz Bowl Tournament -->
+                    <div style="background: linear-gradient(135deg, #f0f8ff 0%, #e0f0ff 100%); border-radius: 12px; padding: 1.5rem; border: 2px solid var(--roblox-purple);">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                            <div style="font-size: 2rem;">🧠</div>
+                            <div>
+                                <h3 style="color: var(--roblox-dark); margin-bottom: 0.3rem;">Quiz Bowl Tournament</h3>
+                                <div style="background: var(--roblox-purple); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; font-weight: bold; display: inline-block;">REGISTRATION</div>
+                            </div>
+                        </div>
+                        <p style="color: #666; margin-bottom: 1rem; font-size: 0.9rem;">Test your college knowledge in this elimination tournament. Winner gets exclusive admission tips!</p>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; font-size: 0.9rem;">
+                            <span style="color: var(--roblox-dark); font-weight: 600;">Participants:</span>
+                            <span style="color: var(--roblox-purple); font-weight: bold;">23/32</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; font-size: 0.9rem;">
+                            <span style="color: var(--roblox-dark); font-weight: 600;">Prize Pool:</span>
+                            <span style="color: var(--roblox-gold); font-weight: bold;">2,500 Coins</span>
+                        </div>
+                        <button class="btn btn-game" onclick="joinQuizBowl()" style="width: 100%; margin-top: 1rem;">Register Now</button>
+                    </div>
+
+                    <!-- Study Group Challenge -->
+                    <div style="background: linear-gradient(135deg, #f8fff8 0%, #e8f8e8 100%); border-radius: 12px; padding: 1.5rem; border: 2px solid var(--roblox-green);">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                            <div style="font-size: 2rem;">📚</div>
+                            <div>
+                                <h3 style="color: var(--roblox-dark); margin-bottom: 0.3rem;">Study Group Challenge</h3>
+                                <div style="background: var(--roblox-green); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; font-weight: bold; display: inline-block;">ONGOING</div>
+                            </div>
+                        </div>
+                        <p style="color: #666; margin-bottom: 1rem; font-size: 0.9rem;">Form study groups and complete academic challenges together. Teamwork makes the dream work!</p>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; font-size: 0.9rem;">
+                            <span style="color: var(--roblox-dark); font-weight: 600;">Active Groups:</span>
+                            <span style="color: var(--roblox-green); font-weight: bold;">15</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; font-size: 0.9rem;">
+                            <span style="color: var(--roblox-dark); font-weight: 600;">Challenges Completed:</span>
+                            <span style="color: var(--roblox-green); font-weight: bold;">47/100</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="joinStudyGroup()" style="width: 100%; margin-top: 1rem;">Join Study Group</button>
+                    </div>
+                </div>
+
+                <!-- Server Status -->
+                <div style="margin-top: 2rem; padding: 1rem; background: #f8f9fa; border-radius: 10px; border-left: 4px solid var(--roblox-green);">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="width: 12px; height: 12px; background: #4CAF50; border-radius: 50%; animation: pulse 2s infinite;"></div>
+                        <div>
+                            <h4 style="color: var(--roblox-dark); margin-bottom: 0.3rem;">Server Status: Online</h4>
+                            <p style="color: #666; font-size: 0.9rem; margin: 0;">All group games are running smoothly. 247 students online across all servers.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -682,6 +2315,48 @@
                                 <div class="profile-stat-label">Connections</div>
                             </div>
                         </div>
+                        <div class="profile-actions">
+                            <button class="action-btn primary" onclick="toggleFollow()">
+                                <span>👥</span> Follow
+                            </button>
+                            <button class="action-btn secondary" onclick="openMessage()">
+                                <span>💬</span> Message
+                            </button>
+                            <button class="action-btn secondary" onclick="shareProfile()">
+                                <span>📤</span> Share
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Outreach Section -->
+            <div class="outreach-section">
+                <h3 style="color: var(--space-cadet); margin-bottom: 1rem;">🎯 Outreach & Opportunities</h3>
+                <div class="outreach-grid">
+                    <div class="outreach-card">
+                        <h4>Mentorship Program</h4>
+                        <p>Connect with current Duke students for application guidance and campus insights.</p>
+                        <div class="outreach-actions">
+                            <button class="outreach-btn" onclick="joinMentorship()">Join Program</button>
+                            <button class="outreach-btn" onclick="viewMentors()">View Mentors</button>
+                        </div>
+                    </div>
+                    <div class="outreach-card">
+                        <h4>Upcoming Events</h4>
+                        <p>Duke Admissions Q&A - Tomorrow 7pm EST. RSVP to secure your spot!</p>
+                        <div class="outreach-actions">
+                            <button class="outreach-btn" onclick="rsvpEvent()">RSVP</button>
+                            <button class="outreach-btn" onclick="viewEvents()">View All</button>
+                        </div>
+                    </div>
+                    <div class="outreach-card">
+                        <h4>Scholarship Matches</h4>
+                        <p>3 scholarships match your profile. Deadlines approaching soon!</p>
+                        <div class="outreach-actions">
+                            <button class="outreach-btn" onclick="viewScholarships()">View Matches</button>
+                            <button class="outreach-btn" onclick="setReminders()">Set Reminders</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -707,6 +2382,17 @@
                         <span class="stat-item">👁️ 456 views</span>
                         <span class="stat-item">❤️ 89</span>
                     </div>
+                    <div class="interaction-bar">
+                        <button class="interaction-btn" onclick="toggleLike(this)">
+                            <span>❤️</span> Like
+                        </button>
+                        <button class="interaction-btn" onclick="toggleBookmark(this)">
+                            <span>🔖</span> Save
+                        </button>
+                        <button class="interaction-btn" onclick="shareEssay(this)">
+                            <span>📤</span> Share
+                        </button>
+                    </div>
                 </div>
                 <div class="card">
                     <div class="card-content">
@@ -716,6 +2402,17 @@
                     <div class="stats">
                         <span class="stat-item">👁️ 234 views</span>
                         <span class="stat-item">❤️ 56</span>
+                    </div>
+                    <div class="interaction-bar">
+                        <button class="interaction-btn" onclick="toggleLike(this)">
+                            <span>❤️</span> Like
+                        </button>
+                        <button class="interaction-btn" onclick="toggleBookmark(this)">
+                            <span>🔖</span> Save
+                        </button>
+                        <button class="interaction-btn" onclick="shareEssay(this)">
+                            <span>📤</span> Share
+                        </button>
                     </div>
                 </div>
             </div>
@@ -766,6 +2463,1026 @@
             tabs.forEach(tab => tab.classList.remove('active'));
             tabElement.classList.add('active');
         }
+
+        // Hash-based routing to support deep-links like index.html#essays
+        function handleHashChange() {
+            const hash = window.location.hash.replace('#', '') || 'home';
+            const validViews = ['home', 'colleges', 'essays', 'forums', 'profile'];
+            const target = validViews.includes(hash) ? hash : 'home';
+            showView(target);
+        }
+
+        window.addEventListener('hashchange', handleHashChange);
+        window.addEventListener('DOMContentLoaded', () => {
+            handleHashChange();
+            // Wire hero CTAs
+            const joinBtn = document.getElementById('cta-join');
+            const browseBtn = document.getElementById('cta-browse');
+            joinBtn?.addEventListener('click', () => {
+                window.location.hash = 'forums';
+            });
+            browseBtn?.addEventListener('click', () => {
+                window.location.hash = 'essays';
+            });
+        });
+
+        // Social interaction functions
+        function toggleFollow() {
+            const btn = event.target.closest('.action-btn');
+            const isFollowing = btn.classList.contains('active');
+            btn.textContent = isFollowing ? '👥 Follow' : '✓ Following';
+            btn.classList.toggle('active');
+            btn.style.background = isFollowing ? 'var(--tan)' : 'var(--coffee)';
+            btn.style.color = isFollowing ? 'var(--space-cadet)' : 'white';
+        }
+
+        function openMessage() {
+            alert('💬 Message feature coming soon! This will open a direct message interface.');
+        }
+
+        function shareProfile() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'John Doe - Duke Student Profile',
+                    text: 'Check out this verified Duke student\'s profile on CollegeCircle!',
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                alert('📤 Profile link copied to clipboard!');
+            }
+        }
+
+        function toggleLike(btn) {
+            btn.classList.toggle('liked');
+            const isLiked = btn.classList.contains('liked');
+            btn.innerHTML = isLiked ? '<span>❤️</span> Liked' : '<span>🤍</span> Like';
+        }
+
+        function toggleBookmark(btn) {
+            btn.classList.toggle('bookmarked');
+            const isBookmarked = btn.classList.contains('bookmarked');
+            btn.innerHTML = isBookmarked ? '<span>🔖</span> Saved' : '<span>🔖</span> Save';
+        }
+
+        function shareEssay(btn) {
+            const card = btn.closest('.card');
+            const title = card.querySelector('h4').textContent;
+            if (navigator.share) {
+                navigator.share({
+                    title: title,
+                    text: 'Check out this essay on CollegeCircle!',
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                alert('📤 Essay link copied to clipboard!');
+            }
+        }
+
+        // Outreach functions
+        function joinMentorship() {
+            alert('🎓 Mentorship program signup coming soon! Connect with verified Duke students.');
+        }
+
+        function viewMentors() {
+            alert('👥 Browse available mentors feature coming soon!');
+        }
+
+        function rsvpEvent() {
+            alert('📅 Event RSVP feature coming soon!');
+        }
+
+        function viewEvents() {
+            alert('📅 View all events feature coming soon!');
+        }
+
+        function viewScholarships() {
+            alert('💰 Scholarship matching feature coming soon!');
+        }
+
+        function setReminders() {
+            alert('⏰ Reminder setting feature coming soon!');
+        }
+
+        // Roblox Game Functions
+        function openMiniGame() {
+            const gameWindow = window.open('', 'minigame', 'width=800,height=600,scrollbars=yes,resizable=yes');
+            gameWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>🎮 Essay Writing Mini-Game</title>
+                    <style>
+                        body { 
+                            font-family: Arial, sans-serif; 
+                            background: linear-gradient(135deg, #00A2FF, #9C27B0);
+                            margin: 0; 
+                            padding: 20px;
+                            color: white;
+                        }
+                        .game-container {
+                            max-width: 600px;
+                            margin: 0 auto;
+                            text-align: center;
+                        }
+                        .word-cloud {
+                            display: flex;
+                            flex-wrap: wrap;
+                            gap: 10px;
+                            margin: 20px 0;
+                            justify-content: center;
+                        }
+                        .word {
+                            background: #FFD700;
+                            color: #2C3E50;
+                            padding: 10px 15px;
+                            border-radius: 20px;
+                            cursor: pointer;
+                            font-weight: bold;
+                            transition: all 0.3s;
+                        }
+                        .word:hover {
+                            transform: scale(1.1);
+                            background: #FF6B35;
+                            color: white;
+                        }
+                        .word.selected {
+                            background: #4CAF50;
+                            color: white;
+                        }
+                        .essay-area {
+                            background: white;
+                            color: #2C3E50;
+                            padding: 20px;
+                            border-radius: 10px;
+                            margin: 20px 0;
+                            min-height: 200px;
+                            text-align: left;
+                        }
+                        .score {
+                            font-size: 24px;
+                            font-weight: bold;
+                            margin: 20px 0;
+                        }
+                        .btn {
+                            background: #FF6B35;
+                            color: white;
+                            border: none;
+                            padding: 15px 30px;
+                            border-radius: 25px;
+                            font-size: 18px;
+                            cursor: pointer;
+                            margin: 10px;
+                        }
+                        .btn:hover {
+                            background: #E55A2B;
+                            transform: scale(1.05);
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="game-container">
+                        <h1>🎮 Essay Writing Challenge</h1>
+                        <p>Click words to build your college essay! Earn points for good word choices.</p>
+                        
+                        <div class="score">Score: <span id="score">0</span></div>
+                        
+                        <div class="word-cloud">
+                            <div class="word" onclick="addWord(this)">passion</div>
+                            <div class="word" onclick="addWord(this)">leadership</div>
+                            <div class="word" onclick="addWord(this)">community</div>
+                            <div class="word" onclick="addWord(this)">growth</div>
+                            <div class="word" onclick="addWord(this)">challenge</div>
+                            <div class="word" onclick="addWord(this)">opportunity</div>
+                            <div class="word" onclick="addWord(this)">experience</div>
+                            <div class="word" onclick="addWord(this)">dedication</div>
+                            <div class="word" onclick="addWord(this)">innovation</div>
+                            <div class="word" onclick="addWord(this)">collaboration</div>
+                        </div>
+                        
+                        <div class="essay-area" id="essay">
+                            Click words above to start building your essay...
+                        </div>
+                        
+                        <button class="btn" onclick="submitEssay()">Submit Essay</button>
+                        <button class="btn" onclick="window.close()">Close Game</button>
+                    </div>
+                    
+                    <script>
+                        let score = 0;
+                        let essayText = '';
+                        
+                        function addWord(element) {
+                            if (element.classList.contains('selected')) return;
+                            
+                            element.classList.add('selected');
+                            essayText += element.textContent + ' ';
+                            document.getElementById('essay').textContent = essayText;
+                            score += 10;
+                            document.getElementById('score').textContent = score;
+                            
+                            // Add some visual feedback
+                            element.style.animation = 'pulse 0.5s';
+                        }
+                        
+                        function submitEssay() {
+                            if (essayText.trim() === '') {
+                                alert('Write something first!');
+                                return;
+                            }
+                            
+                            alert('🎉 Great job! You earned ' + score + ' points! Your essay: "' + essayText.trim() + '"');
+                            
+                            // Send score back to parent window
+                            if (window.opener) {
+                                window.opener.postMessage({type: 'gameScore', score: score}, '*');
+                            }
+                        }
+                        
+                        // Add pulse animation
+                        const style = document.createElement('style');
+                        style.textContent = '@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }';
+                        document.head.appendChild(style);
+                    </script>
+                </body>
+                </html>
+            `);
+        }
+
+        // Listen for game score updates
+        window.addEventListener('message', function(event) {
+            if (event.data.type === 'gameScore') {
+                // Update currency display
+                const coinElement = document.querySelector('.coin');
+                const currentCoins = parseInt(coinElement.textContent.match(/\d+/)[0]);
+                const newCoins = currentCoins + event.data.score;
+                coinElement.textContent = `🪙 ${newCoins.toLocaleString()} Coins`;
+                
+                // Show achievement notification
+                showAchievement('🎮 Game Master', `Earned ${event.data.score} points in mini-game!`);
+            }
+        });
+
+        function showAchievement(title, description) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, #FFD700, #FFEB3B);
+                color: #2C3E50;
+                padding: 15px 20px;
+                border-radius: 10px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+                z-index: 1000;
+                animation: slideIn 0.5s ease-out;
+                max-width: 300px;
+            `;
+            notification.innerHTML = `
+                <div style="font-weight: bold; margin-bottom: 5px;">${title}</div>
+                <div style="font-size: 14px;">${description}</div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.5s ease-in forwards';
+                setTimeout(() => notification.remove(), 500);
+            }, 3000);
+        }
+
+        // Add slide animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // College Discovery Functions
+        function filterColleges(category) {
+            // Update filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Filter college cards
+            const cards = document.querySelectorAll('.college-card');
+            cards.forEach(card => {
+                if (category === 'all') {
+                    card.style.display = 'block';
+                } else if (category === 'unlocked') {
+                    card.style.display = card.classList.contains('unlocked') ? 'block' : 'none';
+                } else if (category === 'locked') {
+                    card.style.display = card.classList.contains('locked') ? 'block' : 'none';
+                } else if (category === 'community') {
+                    card.style.display = card.dataset.category.includes('community') ? 'block' : 'none';
+                } else if (category === 'state') {
+                    card.style.display = card.dataset.category.includes('state') ? 'block' : 'none';
+                } else if (category === 'private') {
+                    card.style.display = card.dataset.category.includes('private') ? 'block' : 'none';
+                } else if (category === 'prestige') {
+                    card.style.display = card.classList.contains('prestige') ? 'block' : 'none';
+                } else if (category === 'ivy') {
+                    card.style.display = card.dataset.category.includes('ivy') ? 'block' : 'none';
+                } else if (category === 'elite') {
+                    card.style.display = card.dataset.category.includes('elite') ? 'block' : 'none';
+                }
+            });
+        }
+
+        // Group Server Game Functions
+        function joinEssayCompetition() {
+            showAchievement('✍️ Essay Competition', 'Joined the live essay writing competition! Good luck!');
+            // Simulate joining a game
+            setTimeout(() => {
+                showAchievement('🎉 Competition Started!', 'You\'re now competing with 47 other students!');
+            }, 1000);
+        }
+
+        function joinScavengerHunt() {
+            showAchievement('🔍 Scavenger Hunt', 'Registered for the campus scavenger hunt! Team formation in progress...');
+            // Simulate team formation
+            setTimeout(() => {
+                showAchievement('👥 Team Formed!', 'You\'ve been assigned to Team Alpha! Hunt starts in 5 minutes.');
+            }, 2000);
+        }
+
+        function joinQuizBowl() {
+            showAchievement('🧠 Quiz Bowl', 'Registered for the Quiz Bowl Tournament! Study up for the competition.');
+            // Simulate registration
+            setTimeout(() => {
+                showAchievement('📚 Study Materials', 'Quiz Bowl study materials have been unlocked!');
+            }, 1500);
+        }
+
+        function joinStudyGroup() {
+            showAchievement('📚 Study Group', 'Joined a study group! Work together to complete challenges.');
+            // Simulate group joining
+            setTimeout(() => {
+                showAchievement('🤝 Group Challenge', 'New group challenge unlocked: Complete 5 essay reviews together!');
+            }, 1000);
+        }
+
+        // Level progression system
+        let currentLevel = 12;
+        let currentXP = 750;
+        let xpToNextLevel = 1000;
+        let totalCampusItems = 47;
+        let essaysCompleted = 3;
+
+        function updateLevelDisplay() {
+            const levelBadge = document.querySelector('.level-badge');
+            levelBadge.textContent = `Level ${currentLevel} Scholar`;
+            
+            // Update college unlock status based on level
+            updateCollegeUnlocks();
+        }
+
+        function updateCollegeUnlocks() {
+            const cards = document.querySelectorAll('.college-card');
+            cards.forEach(card => {
+                const levelRequired = parseInt(card.querySelector('.college-level').textContent.split(' ')[1]);
+                
+                if (currentLevel >= levelRequired) {
+                    card.classList.remove('locked');
+                    card.classList.add('unlocked');
+                    
+                    // Remove unlock requirement and add progress bar
+                    const unlockReq = card.querySelector('.unlock-requirement');
+                    if (unlockReq) {
+                        unlockReq.innerHTML = `
+                            <div style="margin-top: 1rem;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span style="font-weight: 600; color: var(--roblox-dark);">Application Progress</span>
+                                    <span style="color: var(--roblox-blue); font-weight: bold;">${Math.min(100, (currentLevel - levelRequired + 1) * 20)}%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: ${Math.min(100, (currentLevel - levelRequired + 1) * 20)}%;"></div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                }
+            });
+        }
+
+        function addXP(amount) {
+            currentXP += amount;
+            
+            // Check for level up
+            while (currentXP >= xpToNextLevel) {
+                currentXP -= xpToNextLevel;
+                currentLevel++;
+                xpToNextLevel = Math.floor(xpToNextLevel * 1.2); // Increase XP requirement
+                
+                // Show level up notification
+                showAchievement('🎉 Level Up!', `You reached Level ${currentLevel}!`);
+                
+                // Update level display
+                updateLevelDisplay();
+            }
+            
+            // Update XP display (if you add one)
+            console.log(`XP: ${currentXP}/${xpToNextLevel} (Level ${currentLevel})`);
+        }
+
+        // Game Functions
+        function earnXP(amount) {
+            addXP(amount);
+            showAchievement('📚 Study Session', `Earned ${amount} XP! Keep studying!`);
+        }
+
+        function startQuizGame() {
+            const gameWindow = window.open('', 'quizgame', 'width=600,height=500,scrollbars=yes,resizable=yes');
+            gameWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>🧠 College Quiz Game</title>
+                    <style>
+                        body { 
+                            font-family: Arial, sans-serif; 
+                            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                            margin: 0; 
+                            padding: 20px;
+                            color: white;
+                        }
+                        .game-container {
+                            max-width: 500px;
+                            margin: 0 auto;
+                            text-align: center;
+                        }
+                        .question {
+                            background: rgba(255,255,255,0.1);
+                            padding: 20px;
+                            border-radius: 15px;
+                            margin: 20px 0;
+                            backdrop-filter: blur(10px);
+                        }
+                        .options {
+                            display: grid;
+                            gap: 10px;
+                            margin: 20px 0;
+                        }
+                        .option {
+                            background: rgba(255,255,255,0.2);
+                            padding: 15px;
+                            border-radius: 10px;
+                            cursor: pointer;
+                            transition: all 0.3s;
+                            border: 2px solid transparent;
+                        }
+                        .option:hover {
+                            background: rgba(255,255,255,0.3);
+                            transform: scale(1.02);
+                        }
+                        .option.correct {
+                            background: #4CAF50;
+                            border-color: #2E7D32;
+                        }
+                        .option.wrong {
+                            background: #f44336;
+                            border-color: #c62828;
+                        }
+                        .score {
+                            font-size: 24px;
+                            font-weight: bold;
+                            margin: 20px 0;
+                        }
+                        .btn {
+                            background: #FF6B35;
+                            color: white;
+                            border: none;
+                            padding: 15px 30px;
+                            border-radius: 25px;
+                            font-size: 18px;
+                            cursor: pointer;
+                            margin: 10px;
+                        }
+                        .btn:hover {
+                            background: #E55A2B;
+                            transform: scale(1.05);
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="game-container">
+                        <h1>🧠 College Knowledge Quiz</h1>
+                        <div class="score">Score: <span id="score">0</span>/5</div>
+                        
+                        <div id="question-container">
+                            <div class="question" id="question">Loading question...</div>
+                            <div class="options" id="options"></div>
+                        </div>
+                        
+                        <button class="btn" onclick="nextQuestion()" id="next-btn" style="display: none;">Next Question</button>
+                        <button class="btn" onclick="window.close()">Close Game</button>
+                    </div>
+                    
+                    <script>
+                        let currentQuestion = 0;
+                        let score = 0;
+                        let questions = [
+                            {
+                                question: "What is the acceptance rate at Harvard University?",
+                                options: ["3%", "15%", "25%", "50%"],
+                                correct: 0
+                            },
+                            {
+                                question: "Which university is known for its strong STEM programs?",
+                                options: ["MIT", "Yale", "Duke", "Stanford"],
+                                correct: 0
+                            },
+                            {
+                                question: "What does SAT stand for?",
+                                options: ["Student Assessment Test", "Scholastic Assessment Test", "Standard Academic Test", "School Admission Test"],
+                                correct: 1
+                            },
+                            {
+                                question: "Which is typically the most expensive type of college?",
+                                options: ["Community College", "State University", "Private University", "Online College"],
+                                correct: 2
+                            },
+                            {
+                                question: "What is the Common Application used for?",
+                                options: ["Applying to multiple colleges", "Taking the SAT", "Getting financial aid", "Finding scholarships"],
+                                correct: 0
+                            }
+                        ];
+                        
+                        function loadQuestion() {
+                            const q = questions[currentQuestion];
+                            document.getElementById('question').textContent = q.question;
+                            
+                            const optionsContainer = document.getElementById('options');
+                            optionsContainer.innerHTML = '';
+                            
+                            q.options.forEach((option, index) => {
+                                const div = document.createElement('div');
+                                div.className = 'option';
+                                div.textContent = option;
+                                div.onclick = () => selectAnswer(index);
+                                optionsContainer.appendChild(div);
+                            });
+                        }
+                        
+                        function selectAnswer(selectedIndex) {
+                            const q = questions[currentQuestion];
+                            const options = document.querySelectorAll('.option');
+                            
+                            options.forEach((option, index) => {
+                                option.onclick = null;
+                                if (index === q.correct) {
+                                    option.classList.add('correct');
+                                } else if (index === selectedIndex && selectedIndex !== q.correct) {
+                                    option.classList.add('wrong');
+                                }
+                            });
+                            
+                            if (selectedIndex === q.correct) {
+                                score++;
+                                document.getElementById('score').textContent = score;
+                            }
+                            
+                            document.getElementById('next-btn').style.display = 'block';
+                        }
+                        
+                        function nextQuestion() {
+                            currentQuestion++;
+                            if (currentQuestion < questions.length) {
+                                loadQuestion();
+                                document.getElementById('next-btn').style.display = 'none';
+                            } else {
+                                finishQuiz();
+                            }
+                        }
+                        
+                        function finishQuiz() {
+                            document.getElementById('question-container').innerHTML = 
+                                '<div class="question"><h2>Quiz Complete!</h2><p>You scored ' + score + ' out of ' + questions.length + '!</p></div>';
+                            document.getElementById('next-btn').style.display = 'none';
+                            
+                            // Send score back to parent
+                            if (window.opener) {
+                                const xpEarned = score * 25;
+                                window.opener.postMessage({type: 'quizScore', score: score, xp: xpEarned}, '*');
+                            }
+                        }
+                        
+                        loadQuestion();
+                    </script>
+                </body>
+                </html>
+            `);
+        }
+
+        function startEssayGame() {
+            const gameWindow = window.open('', 'essaygame', 'width=700,height=600,scrollbars=yes,resizable=yes');
+            gameWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>✍️ Essay Writing Game</title>
+                    <style>
+                        body { 
+                            font-family: Arial, sans-serif; 
+                            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+                            margin: 0; 
+                            padding: 20px;
+                            color: #333;
+                        }
+                        .game-container {
+                            max-width: 600px;
+                            margin: 0 auto;
+                        }
+                        .prompt {
+                            background: white;
+                            padding: 20px;
+                            border-radius: 15px;
+                            margin: 20px 0;
+                            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+                        }
+                        .word-bank {
+                            display: flex;
+                            flex-wrap: wrap;
+                            gap: 10px;
+                            margin: 20px 0;
+                        }
+                        .word {
+                            background: #4CAF50;
+                            color: white;
+                            padding: 10px 15px;
+                            border-radius: 20px;
+                            cursor: pointer;
+                            transition: all 0.3s;
+                        }
+                        .word:hover {
+                            background: #45a049;
+                            transform: scale(1.05);
+                        }
+                        .word.used {
+                            background: #ccc;
+                            cursor: not-allowed;
+                        }
+                        .essay-area {
+                            background: white;
+                            padding: 20px;
+                            border-radius: 10px;
+                            margin: 20px 0;
+                            min-height: 200px;
+                            border: 2px solid #e0e0e0;
+                        }
+                        .btn {
+                            background: #FF6B35;
+                            color: white;
+                            border: none;
+                            padding: 15px 30px;
+                            border-radius: 25px;
+                            font-size: 18px;
+                            cursor: pointer;
+                            margin: 10px;
+                        }
+                        .btn:hover {
+                            background: #E55A2B;
+                            transform: scale(1.05);
+                        }
+                        .timer {
+                            font-size: 24px;
+                            font-weight: bold;
+                            color: #FF6B35;
+                            text-align: center;
+                            margin: 20px 0;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="game-container">
+                        <h1>✍️ Essay Writing Challenge</h1>
+                        <div class="timer">Time: <span id="timer">5:00</span></div>
+                        
+                        <div class="prompt">
+                            <h3>Prompt: "Describe a challenge you've overcome and how it shaped you."</h3>
+                            <p>Use the words below to build your essay. Click words to add them to your essay!</p>
+                        </div>
+                        
+                        <div class="word-bank" id="word-bank">
+                            <div class="word" onclick="addWord(this)">challenge</div>
+                            <div class="word" onclick="addWord(this)">overcome</div>
+                            <div class="word" onclick="addWord(this)">growth</div>
+                            <div class="word" onclick="addWord(this)">perseverance</div>
+                            <div class="word" onclick="addWord(this)">resilience</div>
+                            <div class="word" onclick="addWord(this)">determination</div>
+                            <div class="word" onclick="addWord(this)">experience</div>
+                            <div class="word" onclick="addWord(this)">learning</div>
+                            <div class="word" onclick="addWord(this)">success</div>
+                            <div class="word" onclick="addWord(this)">failure</div>
+                            <div class="word" onclick="addWord(this)">motivation</div>
+                            <div class="word" onclick="addWord(this)">confidence</div>
+                        </div>
+                        
+                        <div class="essay-area" id="essay-area">
+                            Click words above to start building your essay...
+                        </div>
+                        
+                        <button class="btn" onclick="submitEssay()">Submit Essay</button>
+                        <button class="btn" onclick="window.close()">Close Game</button>
+                    </div>
+                    
+                    <script>
+                        let timeLeft = 300; // 5 minutes
+                        let essayText = '';
+                        let wordsUsed = 0;
+                        
+                        function updateTimer() {
+                            const minutes = Math.floor(timeLeft / 60);
+                            const seconds = timeLeft % 60;
+                            document.getElementById('timer').textContent = 
+                                minutes + ':' + (seconds < 10 ? '0' : '') + seconds;
+                            
+                            if (timeLeft <= 0) {
+                                submitEssay();
+                                return;
+                            }
+                            
+                            timeLeft--;
+                            setTimeout(updateTimer, 1000);
+                        }
+                        
+                        function addWord(element) {
+                            if (element.classList.contains('used')) return;
+                            
+                            element.classList.add('used');
+                            essayText += element.textContent + ' ';
+                            document.getElementById('essay-area').textContent = essayText;
+                            wordsUsed++;
+                        }
+                        
+                        function submitEssay() {
+                            const score = Math.min(50, wordsUsed * 5);
+                            alert('Essay submitted! You used ' + wordsUsed + ' words and earned ' + score + ' XP!');
+                            
+                            if (window.opener) {
+                                window.opener.postMessage({type: 'essayScore', score: score, words: wordsUsed}, '*');
+                            }
+                        }
+                        
+                        updateTimer();
+                    </script>
+                </body>
+                </html>
+            `);
+        }
+
+        function exploreCampus() {
+            const items = [
+                '📚 Library Card', '🎓 Graduation Cap', '🏃‍♂️ Student ID', '📝 Syllabus', 
+                '☕ Coffee Cup', '🏈 Football Jersey', '🏠 Dorm Key', '🍕 Meal Plan',
+                '🎪 Student Org Badge', '🏃‍♂️ Gym Membership', '📱 Campus App', '🔬 Lab Coat'
+            ];
+            
+            const randomItem = items[Math.floor(Math.random() * items.length)];
+            totalCampusItems++;
+            
+            showAchievement('🏛️ Campus Exploration', `Found: ${randomItem}! Total items: ${totalCampusItems}`);
+            addXP(15);
+            awardGems(2, 'exploring campus');
+            awardExplorationPoints(3, 'campus tour');
+            
+            // Update campus items display
+            const campusItemsDisplay = document.querySelector('.campus-items');
+            if (campusItemsDisplay) {
+                campusItemsDisplay.textContent = `${totalCampusItems}/100`;
+            }
+        }
+
+        // Listen for game results
+        window.addEventListener('message', function(event) {
+            if (event.data.type === 'quizScore') {
+                addXP(event.data.xp);
+                showAchievement('🧠 Quiz Complete!', `Scored ${event.data.score}/5 and earned ${event.data.xp} XP!`);
+            } else if (event.data.type === 'essayScore') {
+                addXP(event.data.score);
+                essaysCompleted++;
+                showAchievement('✍️ Essay Complete!', `Used ${event.data.words} words and earned ${event.data.score} XP!`);
+            }
+        });
+
+        // Campus Building Exploration Functions
+        // Award exploration points wrapper
+        function awardExplorationPoints(amount, reason) {
+            let expPoints = parseInt(localStorage.getItem('explorationPoints') || '0');
+            expPoints += amount;
+            localStorage.setItem('explorationPoints', expPoints);
+            console.log(`+${amount} Exploration Points for ${reason}`);
+        }
+
+        function exploreCampusBuilding(building) {
+            const buildings = {
+                library: {
+                    name: 'Gothic Library Hall',
+                    icon: '📚',
+                    activity: 'studying in the reading room',
+                    xp: 25,
+                    gems: 5,
+                    items: ['📖 Ancient Tome', '🔖 Bookmark Collection', '🗝️ Archive Key']
+                },
+                science: {
+                    name: 'Science Laboratory',
+                    icon: '🔬',
+                    activity: 'conducting experiments',
+                    xp: 35,
+                    gems: 7,
+                    items: ['⚗️ Special Flask', '🧪 Test Tubes', '🔬 Microscope Slide']
+                },
+                union: {
+                    name: 'Student Union',
+                    icon: '🎓',
+                    activity: 'socializing with students',
+                    xp: 20,
+                    gems: 3,
+                    items: ['🎫 Event Ticket', '🎮 Game Token', '☕ Club Mug']
+                },
+                gym: {
+                    name: 'Athletic Center',
+                    icon: '🏋️',
+                    activity: 'working out',
+                    xp: 15,
+                    gems: 2,
+                    items: ['🏅 Medal', '⚽ Team Jersey', '🎽 Athletic Pass']
+                },
+                lecture: {
+                    name: 'Grand Lecture Hall',
+                    icon: '🎙️',
+                    activity: 'attending a lecture',
+                    xp: 30,
+                    gems: 6,
+                    items: ['📝 Lecture Notes', '📊 Presentation Slides', '🎓 Certificate']
+                },
+                dorm: {
+                    name: 'Student Dormitory',
+                    icon: '🏠',
+                    activity: 'resting in your room',
+                    xp: 10,
+                    gems: 1,
+                    items: ['🛏️ Pillow', '🖼️ Poster', '💡 Desk Lamp']
+                },
+                cafeteria: {
+                    name: 'Grand Cafeteria',
+                    icon: '🍽️',
+                    activity: 'having a meal',
+                    xp: 12,
+                    gems: 2,
+                    items: ['🍕 Pizza Slice', '🥤 Drink Cup', '🍪 Cookie']
+                }
+            };
+
+            const buildingData = buildings[building];
+            if (buildingData) {
+                const randomItem = buildingData.items[Math.floor(Math.random() * buildingData.items.length)];
+                showAchievement(`${buildingData.icon} ${buildingData.name}`, `You spent time ${buildingData.activity} and found: ${randomItem}!`);
+                addXP(buildingData.xp);
+                awardGems(buildingData.gems, 'exploring ' + buildingData.name);
+                awardExplorationPoints(5, 'exploring building');
+                totalCampusItems++;
+                
+                // Update campus items display
+                const campusItemsDisplay = document.querySelector('.campus-items');
+                if (campusItemsDisplay) {
+                    campusItemsDisplay.textContent = `${totalCampusItems}/100`;
+                }
+            }
+        }
+
+        function showLockedBuilding(building) {
+            const messages = {
+                art: 'Complete creative challenges to unlock the Art Gallery!',
+                observatory: 'Complete STEM challenges to unlock the Observatory!'
+            };
+            showAchievement('🔒 Building Locked', messages[building] || 'This building is currently locked.');
+        }
+
+        function startItemHunt() {
+            showAchievement('🔍 Item Hunt Started!', 'Explore campus buildings to find hidden items!');
+            awardGems(3, 'starting Item Hunt');
+            awardExplorationPoints(4, 'item hunt');
+            const buildings = ['library', 'science', 'union', 'gym'];
+            const randomBuilding = buildings[Math.floor(Math.random() * buildings.length)];
+            
+            setTimeout(() => {
+                exploreCampusBuilding(randomBuilding);
+            }, 2000);
+        }
+
+        function startPhotoChallenge() {
+            const locations = [
+                '🏛️ Main Quad',
+                '📚 Library Steps',
+                '⛲ Fountain Plaza',
+                '🌳 Oak Tree Grove',
+                '🏰 Clock Tower'
+            ];
+            const randomLocation = locations[Math.floor(Math.random() * locations.length)];
+            showAchievement('📸 Photo Challenge', `Take a photo at: ${randomLocation}`);
+            
+            setTimeout(() => {
+                showAchievement('📸 Photo Captured!', `Great shot at ${randomLocation}! Earned 20 XP!`);
+                addXP(20);
+                awardGems(4, 'Photo Challenge');
+                awardExplorationPoints(3, 'photo challenge');
+            }, 1500);
+        }
+
+        function startOrientation() {
+            showAchievement('🎓 Orientation Started', 'Welcome to University of Roblox! Let\'s learn the basics...');
+            
+            setTimeout(() => {
+                showAchievement('📚 Campus Tour', 'You\'ve learned about campus buildings and facilities!');
+                addXP(50);
+                awardGems(10, 'completing Orientation');
+                awardExplorationPoints(10, 'orientation');
+            }, 2000);
+            
+            setTimeout(() => {
+                showAchievement('🎉 Orientation Complete!', 'You\'re now ready to explore campus! Earned 50 XP!');
+            }, 4000);
+        }
+
+        // Update SAT Status and Gem Display
+        function updateSATStatus() {
+            const satScore = parseInt(localStorage.getItem('satScore') || '0');
+            const accepted = localStorage.getItem('accepted') === 'true';
+            const gems = parseInt(localStorage.getItem('gems') || '50');
+            const selectedMajor = JSON.parse(localStorage.getItem('selectedMajor') || 'null');
+            
+            // Update gem display
+            const gemDisplay = document.getElementById('gem-display');
+            if (gemDisplay) {
+                gemDisplay.textContent = gems;
+            }
+            
+            // Update SAT status
+            const statusDiv = document.getElementById('sat-status');
+            const acceptanceBtn = document.getElementById('acceptance-btn');
+            const majorBtn = document.getElementById('major-btn');
+            
+            if (satScore > 0) {
+                statusDiv.innerHTML = `
+                    <div style="background: rgba(255,255,255,0.2); padding: 1rem; border-radius: 10px; backdrop-filter: blur(10px);">
+                        <strong style="font-size: 1.3rem;">✅ SAT Score: ${satScore}/1600</strong><br>
+                        <span style="font-size: 0.95rem;">${accepted ? '✨ ACCEPTED to U RBLX!' : '⚠️ Score below admission threshold - Retake test'}</span>
+                        ${selectedMajor ? `<br><span style="font-size: 0.95rem;">🎓 Major: ${selectedMajor.name}</span>` : ''}
+                    </div>
+                `;
+                
+                if (accepted) {
+                    acceptanceBtn.style.display = 'inline-block';
+                    majorBtn.style.display = 'inline-block';
+                }
+            } else {
+                statusDiv.innerHTML = `
+                    <div style="background: rgba(255,255,255,0.2); padding: 1rem; border-radius: 10px; backdrop-filter: blur(10px);">
+                        <strong>📝 Ready to begin your journey?</strong><br>
+                        <span style="font-size: 0.9rem;">Take the SAT test to unlock your academic potential!</span>
+                    </div>
+                `;
+            }
+        }
+        
+        // Award gems for activities
+        function awardGems(amount, reason) {
+            let gems = parseInt(localStorage.getItem('gems') || '50');
+            gems += amount;
+            localStorage.setItem('gems', gems);
+            
+            const gemDisplay = document.getElementById('gem-display');
+            if (gemDisplay) {
+                gemDisplay.textContent = gems;
+            }
+            
+            showAchievement('💎 Gems Earned!', `+${amount} gems for ${reason}! Total: ${gems}`);
+        }
+
+        // Initialize college system
+        document.addEventListener('DOMContentLoaded', function() {
+            updateLevelDisplay();
+            updateSATStatus();
+            
+            // Add XP when user interacts with content
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('interaction-btn') || 
+                    e.target.classList.contains('btn') ||
+                    e.target.classList.contains('achievement')) {
+                    addXP(5); // Small XP gain for interactions
+                }
+            });
+        });
     </script>
 </body>
 </html>

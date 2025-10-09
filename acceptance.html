@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📧 Acceptance Letter - University of Roblox</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .letter-container {
+            max-width: 700px;
+            background: #f4e8d0;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            border: 8px solid #d4af37;
+            position: relative;
+        }
+
+        .letter-container::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, #d4af37, #b8942c);
+            border-radius: 15px;
+            z-index: -1;
+        }
+
+        .seal {
+            text-align: center;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .university-name {
+            text-align: center;
+            font-size: 2rem;
+            color: #1a1a2e;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .motto {
+            text-align: center;
+            font-style: italic;
+            color: #555;
+            margin-bottom: 2rem;
+        }
+
+        .letter-content {
+            color: #2a2a2a;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .letter-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight {
+            background: #fffacd;
+            padding: 0.2rem 0.4rem;
+            font-weight: bold;
+            color: #d4af37;
+        }
+
+        .signature {
+            margin-top: 2rem;
+            text-align: right;
+        }
+
+        .signature-name {
+            font-style: italic;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .signature-title {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .stats-box {
+            background: white;
+            border: 2px solid #d4af37;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+
+        .stat-label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .stat-value {
+            color: #d4af37;
+            font-weight: bold;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            text-align: center;
+            display: block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        @media (max-width: 768px) {
+            .letter-container {
+                padding: 2rem;
+            }
+            .university-name {
+                font-size: 1.5rem;
+            }
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="letter-container">
+        <div class="seal">🏛️</div>
+        <h1 class="university-name">UNIVERSITY OF ROBLOX</h1>
+        <p class="motto">"Knowledge Through Play, Excellence Through Study"</p>
+
+        <div class="letter-content">
+            <p><strong>Dear Future Scholar,</strong></p>
+
+            <p>It is with great pleasure that we inform you of your <span class="highlight">ACCEPTANCE</span> to the University of Roblox!</p>
+
+            <div class="stats-box">
+                <h3 style="text-align: center; margin-bottom: 1rem; color: #d4af37;">📊 Your Admission Profile</h3>
+                <div class="stat-row">
+                    <span class="stat-label">SAT Score:</span>
+                    <span class="stat-value" id="sat-score">-</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Correct Answers:</span>
+                    <span class="stat-value" id="correct-answers">-</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Admission Tier:</span>
+                    <span class="stat-value" id="tier">-</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Scholarship Eligible:</span>
+                    <span class="stat-value" id="scholarship">-</span>
+                </div>
+            </div>
+
+            <p>Based on your exceptional performance, you have been granted access to <strong id="major-access">-</strong>.</p>
+
+            <p>You may now proceed to:</p>
+            <ul style="margin-left: 2rem; margin-bottom: 1.5rem;">
+                <li>Select your Major and Minor fields of study</li>
+                <li>Take placement tests for advanced major selection</li>
+                <li>Access specialized courses based on your score</li>
+                <li>Begin your academic journey at U RBLX!</li>
+            </ul>
+
+            <p><strong>Important:</strong> Your SAT score determines which majors you can access. Higher scores unlock more competitive and selective programs. You may retake the SAT at any time to improve your score and access more majors!</p>
+
+            <div class="signature">
+                <div class="signature-name">Dr. Alexandria Buildsworth</div>
+                <div class="signature-title">Dean of Admissions</div>
+                <div class="signature-title">University of Roblox</div>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="major-selection.html" class="btn btn-primary">🎓 Choose Your Major</a>
+            <a href="index.html#campus" class="btn btn-secondary">🏛️ Explore Campus</a>
+        </div>
+    </div>
+
+    <script>
+        const satScore = parseInt(localStorage.getItem('satScore') || '0');
+        const correct = parseInt(localStorage.getItem('satCorrect') || '0');
+        const total = parseInt(localStorage.getItem('satTotal') || '10');
+        const tier = localStorage.getItem('tier') || 'standard';
+
+        document.getElementById('sat-score').textContent = satScore;
+        document.getElementById('correct-answers').textContent = `${correct}/${total}`;
+
+        let tierName = '';
+        let majorAccess = '';
+        let scholarship = 'No';
+
+        if (satScore >= 1500) {
+            tierName = '🌟 ELITE (Ivy League)';
+            majorAccess = 'ALL majors including Medicine, Law, and Engineering';
+            scholarship = 'Yes - Full Merit Scholarship!';
+        } else if (satScore >= 1350) {
+            tierName = '⭐ PRESTIGIOUS (Top Universities)';
+            majorAccess = 'Most majors including STEM and Business';
+            scholarship = 'Yes - Partial Merit Scholarship';
+        } else if (satScore >= 1200) {
+            tierName = '✓ COMPETITIVE (Strong Universities)';
+            majorAccess = 'Wide range of majors in Arts and Sciences';
+            scholarship = 'Possible - Apply for grants';
+        } else if (satScore >= 1000) {
+            tierName = '📚 STANDARD (General Admission)';
+            majorAccess = 'Standard major selection available';
+            scholarship = 'Financial aid available';
+        } else {
+            tierName = '⚠️ CONDITIONAL';
+            majorAccess = 'Limited majors - improve score for more options';
+            scholarship = 'Not eligible';
+        }
+
+        document.getElementById('tier').textContent = tierName;
+        document.getElementById('major-access').textContent = majorAccess;
+        document.getElementById('scholarship').textContent = scholarship;
+
+        // Redirect if not accepted
+        if (localStorage.getItem('accepted') !== 'true') {
+            alert('Please complete the SAT test first!');
+            window.location.href = 'sat-test.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📝 Common App Practice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 2rem;
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-btn {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+            margin-bottom: 2rem;
+        }
+
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea.form-input {
+            min-height: 150px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .character-count {
+            text-align: right;
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 0.3rem;
+        }
+
+        .character-count.warning {
+            color: #ff9800;
+            font-weight: bold;
+        }
+
+        .character-count.error {
+            color: #f44336;
+            font-weight: bold;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-secondary {
+            background: #4CAF50;
+        }
+
+        .btn-export {
+            background: #FF9800;
+        }
+
+        .feedback-box {
+            background: #f5f5f5;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            border-left: 5px solid #4CAF50;
+        }
+
+        .feedback-box.warning {
+            border-left-color: #ff9800;
+            background: #fff3e0;
+        }
+
+        .feedback-box.error {
+            border-left-color: #f44336;
+            background: #ffebee;
+        }
+
+        .feedback-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .feedback-item {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .feedback-item:last-child {
+            border-bottom: none;
+        }
+
+        .score-display {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .score-number {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .score-label {
+            font-size: 1.2rem;
+            color: #555;
+        }
+
+        .profile-card {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .profile-item {
+            padding: 0.5rem 0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .profile-label {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .profile-value {
+            color: #666;
+        }
+
+        .prompt-box {
+            background: #f0f8ff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border-left: 5px solid #667eea;
+        }
+
+        .upgrade-banner {
+            background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab {
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .rubric-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .rubric-table th,
+        .rubric-table td {
+            padding: 1rem;
+            border: 1px solid #e0e0e0;
+            text-align: left;
+        }
+
+        .rubric-table th {
+            background: #667eea;
+            color: white;
+        }
+
+        .rubric-table tr:nth-child(even) {
+            background: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-btn">← Back to Campus</a>
+
+        <div class="header">
+            <h1>📝 Common App Practice Builder</h1>
+            <p>Practice your college application with AI-powered feedback!</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('application')">📋 Application</button>
+            <button class="tab" onclick="switchTab('essay')">✍️ Personal Statement</button>
+            <button class="tab" onclick="switchTab('interview')">🎙️ Interview Simulator</button>
+        </div>
+
+        <!-- Application Tab -->
+        <div id="application-tab" class="tab-content active">
+            <!-- Pre-Generated Profile -->
+            <div class="section">
+                <h2 class="section-title">👤 Your Mock Profile</h2>
+                <p style="margin-bottom: 1rem; color: #666;">We've pre-generated a realistic student profile for practice:</p>
+                <div class="profile-card" id="profile-card"></div>
+                <button class="btn btn-secondary" onclick="generateNewProfile()">🔄 Generate New Profile</button>
+            </div>
+
+            <!-- Application Form -->
+            <div class="section">
+                <h2 class="section-title">📋 Personal Information</h2>
+                
+                <div class="form-group">
+                    <label class="form-label">Activities & Extracurriculars (Top 5)</label>
+                    <textarea id="activities" class="form-input" placeholder="List your top 5 activities with brief descriptions..."></textarea>
+                    <div class="character-count" id="activities-count">0/1000 characters</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Honors & Awards</label>
+                    <textarea id="honors" class="form-input" placeholder="List academic honors, awards, or recognitions..."></textarea>
+                    <div class="character-count" id="honors-count">0/500 characters</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Why This College? (Short Answer)</label>
+                    <textarea id="why-college" class="form-input" placeholder="Why do you want to attend this university? (250 words max)"></textarea>
+                    <div class="character-count" id="why-count">0/1500 characters</div>
+                </div>
+
+                <button class="btn" onclick="analyzeApplication()">🔍 Get Feedback</button>
+                <button class="btn btn-export" onclick="exportApplication()">💾 Export Application</button>
+
+                <div id="app-feedback"></div>
+            </div>
+        </div>
+
+        <!-- Essay Tab -->
+        <div id="essay-tab" class="tab-content">
+            <div class="section">
+                <h2 class="section-title">✍️ Personal Statement Essay</h2>
+
+                <div class="prompt-box">
+                    <strong>Choose a prompt:</strong>
+                    <select id="essay-prompt" class="form-input" style="margin-top: 0.5rem;">
+                        <option value="background">Some students have a background, identity, interest, or talent that is so meaningful they believe their application would be incomplete without it.</option>
+                        <option value="failure">The lessons we take from obstacles we encounter can be fundamental to later success. Recount a time when you faced a challenge, setback, or failure.</option>
+                        <option value="belief">Reflect on a time when you questioned or challenged a belief or idea. What prompted your thinking?</option>
+                        <option value="problem">Describe a problem you've solved or a problem you'd like to solve.</option>
+                        <option value="accomplishment">Discuss an accomplishment, event, or realization that sparked a period of personal growth.</option>
+                    </select>
+                </div>
+
+                <div class="upgrade-banner" id="word-limit-banner">
+                    <h3>📝 Free Version: 500 Words</h3>
+                    <p>Upgrade to Premium for 650-word essays with advanced grading!</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Your Personal Statement</label>
+                    <textarea id="essay-text" class="form-input" style="min-height: 300px;" placeholder="Write your personal statement here..."></textarea>
+                    <div class="character-count" id="essay-count">0 / 500 words (Free)</div>
+                </div>
+
+                <button class="btn" onclick="analyzeEssay()">🔍 Get AI Feedback</button>
+                <button class="btn btn-export" onclick="exportEssay()">💾 Save Essay</button>
+
+                <div id="essay-feedback"></div>
+            </div>
+        </div>
+
+        <!-- Interview Tab -->
+        <div id="interview-tab" class="tab-content">
+            <div class="section">
+                <h2 class="section-title">🎙️ Mock Admissions Interview</h2>
+                <p style="margin-bottom: 1.5rem; color: #666;">Practice with our AI interviewer and get real-time feedback!</p>
+
+                <div class="profile-card" style="background: linear-gradient(135deg, #fff9e6, #ffe6b3);">
+                    <h3 style="text-align: center; margin-bottom: 1rem;">👨‍💼 Your Interviewer</h3>
+                    <div class="profile-item">
+                        <span class="profile-label">Name:</span>
+                        <span class="profile-value">Dr. Jennifer Martinez</span>
+                    </div>
+                    <div class="profile-item">
+                        <span class="profile-label">Role:</span>
+                        <span class="profile-value">Senior Admissions Officer</span>
+                    </div>
+                    <div class="profile-item">
+                        <span class="profile-label">Experience:</span>
+                        <span class="profile-value">15 years in admissions</span>
+                    </div>
+                </div>
+
+                <div id="interview-container"></div>
+
+                <button class="btn" onclick="startInterview()" id="start-interview-btn">🎙️ Start Interview</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="progress-dashboard.js"></script>
+    <script src="common-app-practice.js"></script>
+</body>
+</html>
